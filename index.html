@@ -1,0 +1,1441 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Aman &amp; Prachi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#080b1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hind:wght@300;400;500;600&family=Kalam:wght@300;400;700&display=swap">
+<style>
+/* Aman & Prachi — a story told in pinned, scroll-driven scenes.
+   Colour temperature carries the feeling: warm = together, cool = apart, dawn = hope. */
+:root{
+  --night:#0a0d24; --night-2:#10153a; --indigo:#1a1f52;
+  --lav:#b9a7ee; --lav-soft:#ddd3fa;
+  --gold:#f2c47f; --rose:#e4607f; --rose-deep:#9b2f57;
+  --cream:#f6eee3; --ink:#2b2338;
+  --text:#ece7f8; --muted:#a8a0c6; --line:rgba(185,167,238,.22);
+  --f-display:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --f-hand:'Kalam','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+  --f-body:'Hind','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --side:max(20px,env(safe-area-inset-left,0px));
+  --sideR:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--night);color:var(--text);font:400 clamp(1rem,.94rem + .35vw,1.16rem)/1.7 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color 1.6s ease}
+body[data-mood="rain"]{background:#08101f}
+body[data-mood="cool"]{background:#070b1a}
+body[data-mood="glow"]{background:#120d28}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+main{position:relative;z-index:1;isolation:isolate;overflow-x:clip}
+p{margin:0}
+
+/* ---------- buttons & fixed controls ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border:0;cursor:pointer;padding:.95rem 1.8rem;border-radius:999px;font:600 1rem/1 var(--f-body);letter-spacing:.02em;color:#20102e;background:linear-gradient(135deg,var(--gold),var(--rose));box-shadow:0 10px 34px -10px rgba(228,96,127,.7);transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(242,196,127,.7)}
+.btn:active{transform:translateY(0)}
+.ico{width:1.15em;height:1.15em;flex:none}
+.fab{position:fixed;z-index:60;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--lav-soft);background:rgba(16,21,58,.62);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,color .3s,transform .3s}
+.fab:hover{background:rgba(26,31,82,.9);color:#fff;transform:scale(1.06)}
+.fab-l{top:calc(env(safe-area-inset-top,0px) + 14px);left:max(14px,env(safe-area-inset-left,0px))}
+.fab-r{top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px,env(safe-area-inset-right,0px))}
+.fab-r[aria-pressed="true"]{color:var(--gold);animation:ping 2.6s ease-out infinite}
+.fab[hidden]{display:none}
+.topbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;pointer-events:none}
+.topbar i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lav),var(--rose),var(--gold))}
+#dots{position:fixed;z-index:55;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:.8rem}
+@media(min-width:1180px){#dots{display:flex}}
+#dots a{position:relative;display:block;width:9px;height:9px;border-radius:50%;background:rgba(185,167,238,.35);transition:background .3s,transform .3s}
+#dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:400 .78rem var(--f-body);letter-spacing:.08em;color:var(--lav-soft);opacity:0;pointer-events:none;transition:opacity .3s}
+#dots a:hover span,#dots a:focus-visible span{opacity:1}
+#dots a.on{background:var(--gold);transform:scale(1.5);box-shadow:0 0 12px rgba(242,196,127,.8)}
+
+/* ---------- veil ---------- */
+#veil{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));text-align:center;overflow:auto;background:radial-gradient(120% 90% at 50% 25%,rgba(30,36,96,.72),rgba(6,8,20,.97));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:opacity 1.3s ease,visibility 1.3s}
+#veil.gone{opacity:0;visibility:hidden;pointer-events:none}
+.veil-in{max-width:30rem;display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.veil-in>*{opacity:0;animation:veilIn 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k,0)*.45s + .2s)}
+.v-eyebrow{--k:0;font:500 .78rem/1 var(--f-body);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 1.2rem}
+.v-name{--k:1;margin:0;min-height:1.2em;font:italic 300 clamp(3.4rem,15vw,6rem)/1.1 var(--f-display);color:#fff;text-shadow:0 0 40px rgba(185,167,238,.6)}
+.v-name::after{content:"";display:inline-block;width:2px;height:.8em;margin-left:.08em;vertical-align:-.05em;background:var(--gold);animation:caret 1s steps(1) infinite}
+.v-line{--k:2;font:italic 300 clamp(1.25rem,3.6vw,1.6rem)/1.4 var(--f-display);color:var(--lav-soft);margin:.2rem 0 1.4rem}
+.v-hint{--k:3;color:var(--muted);font-size:.98rem;margin:0 0 1.8rem}
+#open{--k:4}
+.v-fine{--k:5;margin:1.6rem 0 0;font-size:.82rem;color:var(--muted);line-height:1.6}
+#hide{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0c0d11;cursor:pointer;color:#4a4d57;font:400 .85rem var(--f-body)}
+#hide[hidden]{display:none}
+
+/* ---------- scene engine ---------- */
+.scene{position:relative;height:calc(var(--len,8)*100vh);height:calc(var(--len,8)*100svh)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capzone{position:absolute;left:0;right:0;bottom:0;height:44%;pointer-events:none;background:linear-gradient(0deg,rgba(6,8,22,.9) 0,rgba(6,8,22,.62) 52%,transparent 100%)}
+.capzone.soft{background:linear-gradient(0deg,rgba(6,8,22,.6) 0,rgba(6,8,22,.3) 55%,transparent 100%)}
+.capzone.none{background:none}
+
+/* a beat fades/rises in with scroll; --v (0..1) is written by JS */
+[data-a]{--v:0}
+.beat{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);padding:0 var(--sideR) 0 var(--side);text-align:center;opacity:var(--v);transform:translate3d(0,calc((1 - var(--v))*22px),0);filter:blur(calc((1 - var(--v))*5px));pointer-events:none}
+.beat.mid{bottom:auto;top:44%;transform:translate3d(0,calc(-50% + (1 - var(--v))*22px),0)}
+.beat>*{margin-inline:auto;max-width:31rem}
+.beat>*+*{margin-top:.7rem}
+.t-date{font:500 .76rem/1.3 var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.t-head{font:italic 300 clamp(1.55rem,5.2vw,2.6rem)/1.2 var(--f-display);color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(5,6,20,.9)}
+.t-line{font:italic 300 clamp(1.12rem,3.5vw,1.45rem)/1.5 var(--f-display);color:var(--lav-soft);text-wrap:balance;text-shadow:0 2px 20px rgba(5,6,20,.9)}
+.t-small{font:400 .92rem/1.6 var(--f-body);color:var(--muted);text-wrap:balance}
+.t-hand{font:400 clamp(1.15rem,3.4vw,1.4rem)/1.5 var(--f-hand);color:var(--gold)}
+.t-huge{font:italic 300 clamp(3.4rem,17vw,8rem)/1 var(--f-display);color:#fff;text-shadow:0 0 60px rgba(228,96,127,.7)}
+.beat em,.t-head em{font-style:normal;color:var(--gold)}
+.beat strong{font-weight:400;color:#fff}
+.t-num{font:italic 300 clamp(3.4rem,15vw,6.4rem)/1 var(--f-display);color:#fff;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-num small{font:500 .22em var(--f-body);letter-spacing:.25em;text-transform:uppercase;color:var(--gold);-webkit-text-fill-color:var(--gold);margin-left:.5em}
+
+.cue{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;align-items:center;gap:.5rem;font:500 .72rem var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--cue,0)*3);pointer-events:none}
+.cue i{position:relative;width:1px;height:38px;background:var(--line);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:0;width:1px;height:14px;background:var(--gold);animation:drip 2.2s ease-in infinite}
+
+/* ---------- 1 · map ---------- */
+#sc-map .stage{background:radial-gradient(90% 60% at 50% 36%,#161c52 0,#0b0f2e 62%,#080a1d 100%)}
+#sc-map .stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(185,167,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(185,167,238,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(70% 55% at 50% 38%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 38%,#000,transparent)}
+#mapsvg{--u:1px}
+#mapsvg .glow{fill:none;stroke:rgba(242,196,127,.14);stroke-width:calc(var(--u)*9);stroke-linejoin:round}
+#mapsvg .land{fill:rgba(185,167,238,.06);stroke:none}
+#mapsvg .state{fill:transparent;stroke:rgba(185,167,238,.26);stroke-width:calc(var(--u)*.8);stroke-linejoin:round;transition:fill .9s ease,stroke .9s ease}
+#mapsvg .state.a{fill:rgba(242,196,127,.2);stroke:rgba(242,196,127,.85)}
+#mapsvg .state.p{fill:rgba(185,167,238,.26);stroke:rgba(185,167,238,.95)}
+#mapsvg .outline{fill:none;stroke:#ffe7b3;stroke-width:calc(var(--u)*1.6);stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1)}
+#mapsvg .air0{fill:none;stroke:rgba(255,255,255,.22);stroke-width:calc(var(--u)*1.2);stroke-dasharray:calc(var(--u)*3) calc(var(--u)*7)}
+#mapsvg .air{fill:none;stroke:url(#airg);stroke-width:calc(var(--u)*2.4);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1)}
+#mapsvg .route0{fill:none;stroke:rgba(242,196,127,.22);stroke-width:calc(var(--u)*3);stroke-linecap:round;stroke-linejoin:round}
+#mapsvg .route{fill:none;stroke:var(--gold);stroke-width:calc(var(--u)*3.2);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1)}
+.pin{position:absolute;left:0;top:0;pointer-events:none;opacity:var(--v,0);will-change:transform}
+.pin .dot{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 26%,var(--c) 62%);box-shadow:0 0 22px 6px var(--cg)}
+.pin .ring{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--c);animation:ringp 2.8s ease-out infinite}
+.pin .ring+.ring{animation-delay:1.4s}
+.pin .tag{position:absolute;left:0;bottom:26px;transform:translateX(-50%);white-space:nowrap;text-align:center;font:500 .88rem/1.25 var(--f-body);color:#fff;text-shadow:0 2px 14px #05061a,0 0 2px #05061a}
+.pin .tag small{display:block;margin-top:.1rem;font:400 .72rem/1.2 var(--f-body);letter-spacing:.1em;color:var(--c);opacity:var(--t,1)}
+.pin.g{--c:#f2c47f;--cg:rgba(242,196,127,.6)}
+.pin.l{--c:#b9a7ee;--cg:rgba(185,167,238,.6)}
+.pin.w{--c:#cfd6f5;--cg:rgba(200,210,245,.35)}
+.pin.w .dot{width:9px;height:9px;left:-4.5px;top:-4.5px;box-shadow:0 0 10px 2px var(--cg)}
+.pin.w .tag{bottom:12px;font-size:.74rem;color:#cdd3ee;opacity:.9}
+.pin.below .tag{bottom:auto;top:26px}
+.kmtag{position:absolute;left:0;top:0;pointer-events:none;opacity:var(--v,0);transform-origin:0 0}
+.kmtag span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;padding:.28rem .8rem;border-radius:999px;font:600 .9rem/1 var(--f-body);color:#20102e;background:linear-gradient(120deg,var(--gold),#f4a7b8);box-shadow:0 8px 26px -8px rgba(228,96,127,.8)}
+.birth{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.8rem 1rem;margin:0 auto;width:max-content;max-width:100%;border-radius:22px;background:rgba(16,21,58,.72);border:1px solid rgba(242,196,127,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.birth.p{border-color:rgba(185,167,238,.5)}
+.clock{width:clamp(66px,19vw,84px);height:clamp(66px,19vw,84px);flex:none}
+.clock .face{fill:rgba(8,10,30,.7);stroke:rgba(255,255,255,.3);stroke-width:1.5}
+.clock .tk{stroke:rgba(255,255,255,.45);stroke-width:1.4;stroke-linecap:round}
+.clock .h{stroke:#fff;stroke-width:3.2;stroke-linecap:round}
+.clock .m{stroke:var(--c,#f2c47f);stroke-width:2.2;stroke-linecap:round}
+.clock .pivot{fill:var(--c,#f2c47f)}
+.birth.g{--c:#f2c47f}.birth.p{--c:#b9a7ee}
+.bt{text-align:left}
+.bt .d{font:500 .66rem/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.bt .tm{font:italic 300 2.1rem/1.05 var(--f-display);color:#fff;font-variant-numeric:tabular-nums;margin:.15rem 0}
+.bt .tm small{font:500 .38em var(--f-body);letter-spacing:.2em;margin-left:.35em;color:var(--c)}
+.bt .pl{font:400 .88rem/1.35 var(--f-body);color:var(--lav-soft)}
+
+/* ---------- 2 · school ---------- */
+#sc-school .stage{background:radial-gradient(90% 60% at 50% 30%,#2a1f4e 0,#14123a 60%,#0a0b22 100%)}
+.board{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);width:min(82vw,420px);height:clamp(70px,13svh,104px);border-radius:10px;background:linear-gradient(160deg,#1f3b36,#17302c);border:5px solid #6b4a2e;box-shadow:0 18px 40px -14px rgba(0,0,0,.8),inset 0 0 40px rgba(0,0,0,.35)}
+.chalk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 clamp(1.5rem,6vw,2.3rem)/1.1 var(--f-hand);color:#f1f5ee;opacity:var(--v);text-shadow:0 0 6px rgba(255,255,255,.3);clip-path:inset(0 calc((1 - var(--v))*100%) 0 0)}
+.chalk small{display:block;font-size:.5em;color:var(--gold);margin-top:.2rem}
+.room{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px + clamp(70px,13svh,104px) + 26px);transform:translateX(-50%);width:min(88vw,520px);display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,2.2vh,20px) clamp(4px,1.4vw,14px)}
+.kid{position:relative;aspect-ratio:1/1.1;opacity:var(--ko,0);transform:translateY(calc((1 - var(--ko,0))*16px));transition:filter .4s}
+.kid i{position:absolute;left:50%;transform:translateX(-50%);background:var(--kc,rgba(185,167,238,.42))}
+.kid .hd{top:6%;width:42%;aspect-ratio:1;border-radius:50%}
+.kid .bd{top:48%;width:78%;height:46%;border-radius:999px 999px 8px 8px}
+.kid.her{--kc:#c9b8ff}
+.kid.me{--kc:#f2c47f;opacity:var(--mo,0);transform:translateY(calc((1 - var(--mo,0))*120px))}
+.kid.her.lit i{box-shadow:0 0 22px 6px rgba(185,167,238,.8)}
+.room.blur .kid:not(.her):not(.me){filter:blur(calc(var(--bl,0)*3.2px));opacity:calc(var(--ko,0)*(1 - var(--bl,0)*.55))}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,40%),transparent calc(var(--r,300px)*.55),rgba(5,6,18,calc(var(--dk,0)*.82)) var(--r,300px))}
+.gaze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.gaze path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1);filter:drop-shadow(0 0 5px rgba(242,196,127,.9))}
+.hpop{position:absolute;left:0;top:0;width:26px;height:26px;margin:-40px 0 0 -13px;color:var(--rose);opacity:0;filter:drop-shadow(0 0 10px rgba(228,96,127,.9))}
+.hpop.on{animation:hpop 2.4s ease-out infinite}
+.hpop svg{width:100%;height:100%}
+.kismat{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+
+/* ---------- 3 · parallel lanes ---------- */
+#sc-silence .stage{background:radial-gradient(90% 60% at 50% 30%,#10163f 0,#0a0e2c 60%,#070a1d 100%)}
+.lanebox{position:absolute;left:0;right:0;top:14%;height:38%}
+.lanebox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lanebox path{fill:none;vector-effect:non-scaling-stroke}
+.lanebox .rail{stroke:rgba(185,167,238,.2);stroke-width:1.4}
+.lanebox .trail.a{stroke:var(--gold);stroke-width:2.4;opacity:.8}
+.lanebox .trail.p{stroke:var(--lav);stroke-width:2.4;opacity:.8}
+.ld{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%}
+.ld.a{background:radial-gradient(circle,#fff 0 24%,var(--gold) 58%,transparent 74%);box-shadow:0 0 24px 7px rgba(242,196,127,.55)}
+.ld.p{background:radial-gradient(circle,#fff 0 24%,var(--lav) 58%,transparent 74%);box-shadow:0 0 24px 7px rgba(185,167,238,.55)}
+.ld b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:400 .95rem var(--f-hand);color:var(--muted);white-space:nowrap}
+.ld.p b{top:22px}
+.tick{position:absolute;top:50%;width:0;height:0;opacity:.45;transition:opacity .6s}
+.tick::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--lav-soft)}
+.tick span{position:absolute;left:0;top:12px;transform:translateX(-50%);font:500 .7rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--lav-soft);white-space:nowrap}
+.tick.lit{opacity:1}
+.tick.lit::before{background:var(--gold);box-shadow:0 0 12px 3px rgba(242,196,127,.7)}
+.bb{position:absolute;opacity:var(--v);padding:.15rem .7rem .35rem;border-radius:16px;background:rgba(221,211,250,.14);border:1px solid rgba(221,211,250,.3);font:700 1.1rem/1 var(--f-body);letter-spacing:.2em;color:var(--lav-soft);transform:translate(-50%,calc(-100% + (1 - var(--v))*10px))}
+.bb.dn{transform:translate(-50%,calc(0% - (1 - var(--v))*10px))}
+.meet{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 40px 18px rgba(228,96,127,.7);opacity:var(--m,0);transform:scale(calc(.4 + var(--m,0)*1.6))}
+
+/* ---------- 4 · snap ---------- */
+#sc-snap .stage{background:radial-gradient(90% 60% at 50% 28%,#2a1d54 0,#15123a 58%,#0b0b24 100%)}
+.datebig{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);text-align:center;pointer-events:none}
+.datebig .wd{font:500 .76rem var(--f-body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.datebig .dt{font:italic 300 clamp(1.7rem,6vw,2.6rem)/1.15 var(--f-display);color:#fff;font-variant-numeric:tabular-nums}
+.phone{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px + 74px);width:min(66vw,282px);height:min(calc(100svh*.45),400px);transform:translate(-50%,calc((1 - var(--pv,1))*60px));opacity:var(--pv,1);border-radius:30px;padding:9px;background:#0a0b1c;border:1.5px solid rgba(255,255,255,.22);box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 60px -10px rgba(185,167,238,.4)}
+.ph-in{height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#14152f,#0e0f26)}
+.ph-top{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.ph-top .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 .85rem var(--f-body);color:#20102e;background:linear-gradient(135deg,var(--lav),var(--rose))}
+.ph-top b{display:block;font:600 .88rem/1.1 var(--f-body)}
+.ph-top small{display:block;font:400 .68rem/1.2 var(--f-body);color:var(--muted)}
+.chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.bub{max-width:76%;padding:.5rem .7rem;border-radius:16px;display:none;flex-direction:column;gap:5px;animation:bubIn .5s cubic-bezier(.2,.8,.2,1)}
+.bub.show{display:flex}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,#f2c47f,#e4607f);border-bottom-right-radius:5px}
+.bub.her{align-self:flex-start;background:rgba(185,167,238,.22);border:1px solid rgba(185,167,238,.35);border-bottom-left-radius:5px}
+.bub .sk{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.5)}
+.bub.me .sk{background:rgba(32,16,46,.35)}
+.typing{align-self:flex-start;display:none;gap:4px;padding:.55rem .75rem;border-radius:16px;background:rgba(185,167,238,.22)}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--lav-soft);animation:dotb 1.1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.ph-bar{margin:8px 10px 10px;padding:.5rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);font:400 .75rem var(--f-body);color:var(--muted)}
+
+/* ---------- 5 · heartbeat ---------- */
+#sc-yes .stage{background:radial-gradient(90% 60% at 50% 30%,#2b1850 0,#150f38 58%,#0a0a22 100%)}
+#ecg{position:absolute;left:0;top:7%;width:100%;height:46%}
+.hug{position:absolute;left:50%;top:34%;width:0;height:0;opacity:var(--hv,0)}
+.hug i{position:absolute;width:min(46vw,210px);aspect-ratio:1;border-radius:50%;left:calc(var(--hx,0px) - min(23vw,105px));top:calc(min(23vw,105px) * -1);mix-blend-mode:screen}
+.hug i+i{left:calc(var(--hx,0px)*-1 - min(23vw,105px))}
+.hug .ga{background:radial-gradient(circle,rgba(242,196,127,.9) 0,rgba(242,196,127,.4) 48%,rgba(242,196,127,0) 70%)}
+.hug .gp{background:radial-gradient(circle,rgba(185,167,238,.9) 0,rgba(185,167,238,.4) 48%,rgba(185,167,238,0) 70%)}
+.hug .core{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 60px 30px rgba(255,200,215,calc(var(--core,0)*.8));opacity:var(--core,0);mix-blend-mode:normal}
+
+/* ---------- 6 · roller coaster ---------- */
+#sc-year .stage{background:linear-gradient(180deg,#1c1450 0,#4d2a70 38%,#a2476c 66%,#e98a63 90%,#f6c07a 100%)}
+#far{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,236,190,.95) 0 1.2px,transparent 2.4px),radial-gradient(circle,rgba(255,236,190,.6) 0 1px,transparent 2px);background-size:110px 90px,70px 130px;background-position:calc(var(--fx,0)*1px) 0,calc(var(--fx,0)*.6px + 30px) 40px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 40%,#000 80%,transparent)}
+#cstSvg{position:absolute;inset:0;width:100%;height:100%}
+#cstSvg .tr{fill:none;stroke:#fff3d6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#cstSvg .tr2{fill:none;stroke:rgba(255,243,214,.5);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#cstSvg .tie{stroke:rgba(255,243,214,.55);stroke-width:2.4}
+#cstSvg .sup{stroke:rgba(43,20,66,.55);stroke-width:3}
+#cstSvg .gnd{fill:url(#gndg)}
+.hud{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;pointer-events:none;font:500 .78rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:#ffe9c4;opacity:var(--hv,0)}
+.hud b{display:block;font:italic 300 1.7rem/1.1 var(--f-display);letter-spacing:0;text-transform:none;color:#fff;font-variant-numeric:tabular-nums}
+.hud span{display:block;margin-top:.15rem;font-variant-numeric:tabular-nums}
+.st{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 86px);width:min(74vw,260px);opacity:var(--v,0);transform:translate3d(-50%,calc((1 - var(--v,0))*-26px),0) scale(calc(.94 + var(--v,0)*.06));pointer-events:none}
+.st .in{position:relative;width:100%;text-align:center;padding:.75rem .9rem .85rem;border-radius:20px;background:rgba(24,12,48,.74);border:1px solid rgba(255,226,170,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.st svg{width:30px;height:30px;color:var(--gold);margin-bottom:.15rem}
+.st b{display:block;font:500 .7rem/1.2 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.st span{display:block;margin-top:.25rem;font:italic 300 1.05rem/1.35 var(--f-display);color:#fff}
+.st.pol{width:min(58vw,214px)}
+.st.pol .in{padding:.5rem .5rem .7rem;background:var(--cream);border:0;transform:rotate(var(--rot,-3deg))}
+.st.pol img{width:100%;height:auto;aspect-ratio:1/.72;object-fit:cover;object-position:50% 38%;border-radius:2px}
+.st.pol b{color:#8a3350;margin-top:.5rem}
+.st.pol span{color:var(--ink);font:400 1rem/1.3 var(--f-hand)}
+#sc-year .capzone{background:linear-gradient(0deg,rgba(22,8,40,.88) 0,rgba(22,8,40,.5) 55%,transparent 100%)}
+
+/* ---------- 7 · apart ---------- */
+#sc-apart .stage{background:radial-gradient(90% 60% at 50% 30%,#162247 0,#0a1128 58%,#070a1a 100%)}
+.pair{position:absolute;left:50%;top:32%;width:0;height:0}
+.pair .ga,.pair .gp{position:absolute;width:clamp(56px,16vw,84px);aspect-ratio:1;border-radius:50%;margin:calc(clamp(56px,16vw,84px)/-2) 0 0 calc(clamp(56px,16vw,84px)/-2)}
+.pair .ga{background:radial-gradient(circle,#fff 0 14%,var(--gold) 38%,rgba(242,196,127,0) 70%);box-shadow:0 0 50px 8px rgba(242,196,127,.45);transform:translate(var(--ax,0px),var(--ay,0px)) scale(var(--as,1));opacity:var(--ao,1)}
+.pair .gp{background:radial-gradient(circle,#fff 0 14%,var(--lav) 38%,rgba(185,167,238,0) 70%);box-shadow:0 0 50px 8px rgba(185,167,238,.45);transform:translate(var(--px,0px),var(--py,0px)) scale(var(--ps,1));opacity:var(--po,1);filter:blur(var(--pb,0px))}
+.pair .th{position:absolute;left:0;top:0;height:3px;margin:-1.5px 0 0;border-radius:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--gold),var(--rose),var(--lav));box-shadow:0 0 16px rgba(228,96,127,.7)}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd9a0;box-shadow:0 0 10px 2px rgba(255,200,130,.8);opacity:0}
+.pair-name{position:absolute;top:34px;font:400 1rem var(--f-hand);color:var(--muted);white-space:nowrap;transform:translateX(-50%)}
+.fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 40%,transparent 30%,rgba(10,17,40,calc(var(--fg,0)*.9)) 100%)}
+
+/* ---------- 8 · star trails ---------- */
+#sc-years .stage{background:radial-gradient(100% 70% at 50% 36%,#0b1233 0,#070a1d 70%)}
+#trails{position:absolute;inset:0}
+.yr{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 64px);text-align:center;pointer-events:none}
+.yr b{display:block;font:italic 300 clamp(3.4rem,15vw,6.4rem)/1 var(--f-display);color:rgba(255,255,255,.9);font-variant-numeric:tabular-nums;text-shadow:0 0 50px rgba(120,150,255,.5)}
+.yr span{display:block;margin-top:.3rem;font:500 .74rem var(--f-body);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* ---------- 9 · august 2026 ---------- */
+#sc-aug .stage{background:radial-gradient(100% 70% at 50% 36%,#10143a 0,#080a1e 70%)}
+#storm{position:absolute;inset:0}
+.flash{position:absolute;inset:0;pointer-events:none;background:#cfe0ff;opacity:var(--fl,0)}
+.msg{position:absolute;left:50%;top:26%;width:min(66vw,260px);transform:translate(-50%,-50%) scale(calc(.9 + var(--v,0)*.1));padding:.9rem 1.1rem;border-radius:22px;background:rgba(185,167,238,.16);border:1px solid rgba(185,167,238,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:var(--v,0);text-align:center}
+.msg .dots{display:flex;gap:6px;justify-content:center}
+.msg .dots i{width:8px;height:8px;border-radius:50%;background:var(--lav-soft);animation:dotb 1.1s ease-in-out infinite}
+.msg .dots i:nth-child(2){animation-delay:.15s}.msg .dots i:nth-child(3){animation-delay:.3s}
+.msg small{display:block;margin-top:.55rem;font:500 .68rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- 10 · dawn ---------- */
+#sc-today .stage{background:#0a0d24}
+.sun{position:absolute;left:50%;top:0;width:clamp(120px,34vw,220px);aspect-ratio:1;margin-left:calc(clamp(120px,34vw,220px)/-2);border-radius:50%;background:radial-gradient(circle,#fff6dc 0,#ffd9a0 30%,rgba(255,170,120,.55) 52%,rgba(255,140,110,0) 70%);transform:translateY(var(--sy,100vh))}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+.hills path{vector-effect:none}
+.lantern{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:.55rem auto 0;padding:.55rem 1rem;border-radius:16px;max-width:26rem;background:rgba(242,196,127,.1);border:1px solid rgba(242,196,127,.4);color:#fff;font:italic 300 clamp(1.02rem,3.3vw,1.28rem)/1.35 var(--f-display);opacity:var(--v);transform:translateY(calc((1 - var(--v))*14px));box-shadow:0 0 36px -8px rgba(242,196,127,.45)}
+.lantern svg{width:1.1em;height:1.1em;flex:none;color:var(--gold)}
+
+/* ---------- 11 · constellation ---------- */
+#sc-stars .stage{background:radial-gradient(100% 70% at 50% 34%,#14103a 0,#090a20 70%)}
+#heart{position:absolute;left:0;top:0;width:100%;height:62%;overflow:visible}
+#heart .ln{fill:none;stroke:#e9e1ff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1);opacity:.85}
+#heart .gold{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1);filter:drop-shadow(0 0 7px rgba(242,196,127,.9))}
+#heart .st2{fill:#fff}
+#heart text{font:400 17px var(--f-hand);fill:var(--lav-soft);text-anchor:middle}
+
+/* ---------- reply / moon / sign ---------- */
+.after{position:relative;padding-block:clamp(4rem,12vh,8rem);text-align:center}
+.wrap{max-width:900px;margin-inline:auto;padding-left:var(--side);padding-right:var(--sideR)}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:0 0 .6rem;font:500 .78rem/1.2 var(--f-body);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.title{margin:.5rem auto 1.2rem;max-width:20em;font:italic 300 clamp(2rem,5vw,3.4rem)/1.12 var(--f-display);text-wrap:balance}
+.after p.lead{max-width:34em;margin:0 auto 1.15rem;text-wrap:pretty}
+.fine{font-size:.86rem;color:var(--muted);line-height:1.6}
+.rv{opacity:.2;transform:translateY(22px);filter:blur(3px);transition:opacity 1.1s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter 1.1s ease var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.reply{max-width:40rem;margin:2rem auto 0;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.1rem}
+.chip{cursor:pointer;padding:.55rem 1.1rem;border-radius:999px;font-size:.96rem;line-height:1.35;text-align:left;background:rgba(185,167,238,.08);border:1px solid var(--line);color:var(--lav-soft);transition:background .3s,border-color .3s,transform .3s}
+.chip:hover{background:rgba(185,167,238,.18);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:rgba(242,196,127,.18);border-color:rgba(242,196,127,.6);color:#fff}
+#reply{display:block;width:100%;min-height:8.5rem;resize:vertical;padding:1rem 1.2rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);font:400 1.05rem/1.6 var(--f-body)}
+#reply::placeholder{color:#8780a8}
+#reply:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,196,127,.18)}
+.row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.1rem 0 .8rem}
+#copyNote{margin:0;max-width:22em}
+.moon{margin:clamp(3.4rem,10vh,6rem) auto 0;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.moon svg{width:120px;height:120px;overflow:visible;filter:drop-shadow(0 0 26px rgba(240,232,205,.45))}
+.moon-name{margin:0;font:500 .8rem var(--f-body);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.moon-text{max-width:28em;color:var(--lav-soft);font-size:1.05rem}
+.sign{margin:3rem auto 0;display:inline-block;font:400 clamp(2.4rem,7vw,3.6rem)/1.2 var(--f-hand);color:#fff;clip-path:inset(-10px 100% -10px 0);transition:clip-path 2.4s cubic-bezier(.4,.1,.2,1) .2s;text-shadow:0 0 30px rgba(228,96,127,.6)}
+.sign.in{clip-path:inset(-10px 0 -10px 0)}
+.again{margin-top:2.4rem}
+.again .btn{background:transparent;color:var(--lav-soft);border:1px solid var(--line);box-shadow:none}
+.again .btn:hover{background:rgba(185,167,238,.12)}
+.tap{position:fixed;z-index:65;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none;color:var(--rose);filter:drop-shadow(0 0 8px rgba(228,96,127,.8));animation:floatUp 1.7s ease-out forwards}
+.tap svg{width:100%;height:100%}
+
+@keyframes veilIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes caret{50%{opacity:0}}
+@keyframes drip{0%{transform:translateY(-20px)}100%{transform:translateY(50px)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,196,127,.45)}70%,100%{box-shadow:0 0 0 16px rgba(242,196,127,0)}}
+@keyframes ringp{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.2) rotate(12deg)}}
+@keyframes bubIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes dotb{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes hpop{0%{opacity:0;transform:translateY(8px) scale(.4)}25%{opacity:1;transform:translateY(-4px) scale(1.1)}100%{opacity:0;transform:translateY(-34px) scale(.9)}}
+
+/* ---------- polish ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(3,4,14,.55) 100%)}
+.t-head em,.title em{text-shadow:0 0 26px rgba(242,196,127,.5)}
+.title em{font-style:normal;color:var(--gold)}
+.t-line,.t-head{letter-spacing:.005em}
+.birth,.st .in{box-shadow:0 18px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.moon{position:relative}
+.moon svg{width:clamp(160px,46vw,200px);height:auto;animation:moonf 8s ease-in-out infinite;filter:drop-shadow(0 0 34px rgba(240,232,205,.55)) drop-shadow(0 0 90px rgba(185,167,238,.35))}
+.halo{position:absolute;top:0;left:50%;width:clamp(160px,46vw,200px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none}
+.halo i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(240,232,205,.26);animation:halo 7s ease-out infinite}
+.halo i:nth-child(2){animation-delay:2.3s}.halo i:nth-child(3){animation-delay:4.6s}
+.moon-name{margin-top:.6rem}
+.sign{text-shadow:0 0 34px rgba(228,96,127,.7)}
+@keyframes halo{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes moonf{50%{transform:translateY(-9px)}}
+.autoBtn{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 20px);left:50%;transform:translateX(-50%);padding:.42rem .95rem;border-radius:999px;cursor:pointer;font:500 .72rem/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--lav-soft);background:rgba(16,21,58,.62);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .6s,background .3s}
+.autoBtn.show{opacity:1;pointer-events:auto}
+.autoBtn[aria-pressed="true"]{color:var(--gold);border-color:rgba(242,196,127,.45)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .veil-in>*{opacity:1;transform:none;filter:none}
+  .sign{clip-path:none}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.6-4.7-9.7-9.3C.8 8.3 2.6 4.4 6.3 4.4c2.1 0 3.8 1.2 5.7 3.2 1.9-2 3.6-3.2 5.7-3.2 3.7 0 5.5 3.9 4 7.3C19.6 16.3 12 21 12 21z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6-.5 1-1.6 2.5-3.2 3.7M6.3 7.6C4.3 9 3 11 2.5 12c1 2 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.8M9.9 10a3 3 0 0 0 4.1 4.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4.5c0 8 6.5 14.5 14.5 14.5l1-3.4-4-1.6-1.6 1.6c-2.2-.9-4.5-3.2-5.4-5.4l1.6-1.6-1.6-4z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M15 4.5a5 5 0 0 1 4.5 4.5M14.5 8a2 2 0 0 1 1.5 1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="12.5" cy="10.5" r="1" fill="currentColor"/><circle cx="16" cy="10.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 5.5c3-1.2 6-1 9 .8 3-1.8 6-2 9-.8V19c-3-1.2-6-1-9 .8-3-1.8-6-2-9-.8zM12 6.3v13"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21v-6M12 15c-4 0-6-2.4-6-5 0-2 1.4-3.3 3-3.5C9.4 4.8 10.6 3 12 3s2.6 1.8 3 3.5c1.6.2 3 1.5 3 3.5 0 2.6-2 5-6 5z"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 14l4-4 3 1 3-3 3 2 5 5M7 16l2 2M10 15l2 2M13 14l2 2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.4 6.6L21 9.5l-5 4.6L17.5 21 12 17.4 6.5 21 8 14.1 3 9.5l6.6-.9z"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 3h6M10 3v2.5C7 6.5 6 9 6 12c0 3 1.5 5.5 4 6.5V21h4v-2.5c2.5-1 4-3.5 4-6.5 0-3-1-5.5-4-6.5V3M12 8v8"/></symbol>
+</svg>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="topbar" aria-hidden="true"><i id="bar"></i></div>
+<button id="hideBtn" class="fab fab-l" type="button" aria-label="Page chhupao" title="Koi aa jaaye toh ek tap mein page chhupa de"><svg class="ico" aria-hidden="true"><use href="#i-hide"/></svg></button>
+<button id="musicBtn" class="fab fab-r" type="button" aria-label="Music chalu ya band" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg></button>
+<button id="autoBtn" class="autoBtn" type="button" aria-pressed="true">Auto &middot; chalu</button>
+<nav id="dots" aria-label="Kahaani ke hisse"></nav>
+
+<div id="veil" role="dialog" aria-modal="true" aria-label="Shuruaat">
+  <div class="veil-in">
+    <p class="v-eyebrow">Sirf tere liye</p>
+    <h2 class="v-name" id="vname" aria-label="Prachi">&nbsp;</h2>
+    <p class="v-line">ek chhoti si kahaani hai. Teri aur meri.</p>
+    <p class="v-hint">Andhere mein, headphones ke saath, aaram se, dheere-dheere scroll karte hue dekhna.</p>
+    <button id="open" class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Kahaani shuru karo</button>
+    <p class="v-fine">Halka sa music chalega, upar-right ke button se band ho jaata hai. Agar koi paas aa jaaye, toh upar-left ka button page ek tap mein chhupa deta hai.</p>
+  </div>
+</div>
+<div id="hide" hidden role="button" tabindex="0" aria-label="Page wapas kholo">tap karke wapas aao</div>
+
+<main id="story">
+
+<!-- 1 · BHARAT, 2003, 2005, distance, 2008 -->
+<section class="scene" id="sc-map" style="--len:12" data-mood="warm" data-nav="Bharat" aria-label="Bharat ka naksha: Aliganj, Ahmedabad aur dono ke beech ka faasla">
+  <div class="stage">
+    <svg id="mapsvg" class="layer" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><linearGradient id="airg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2c47f"/><stop offset=".5" stop-color="#f4a7b8"/><stop offset="1" stop-color="#b9a7ee"/></linearGradient></defs>
+      <g id="mapg">
+        <path id="mGlow" class="glow"/>
+        <path id="mLand" class="land"/>
+        <g id="mStates"></g>
+        <path id="mOutline" class="outline" pathLength="1"/>
+        <path id="mAir0" class="air0"/>
+        <path id="mAir" class="air" pathLength="1"/>
+        <path id="mRoute0" class="route0"/>
+        <path id="mRoute" class="route" pathLength="1"/>
+      </g>
+    </svg>
+    <div id="pins" aria-hidden="true">
+      <div class="pin w" id="pinD"><i class="dot"></i><div class="tag">Delhi</div></div>
+      <div class="pin g" id="pinA"><i class="dot"></i><b class="ring"></b><b class="ring"></b><div class="tag">Aliganj, Etah<small>Uttar Pradesh</small></div></div>
+      <div class="pin l" id="pinP"><i class="dot"></i><b class="ring"></b><b class="ring"></b><div class="tag">Ahmedabad<small>Gujarat</small></div></div>
+      <div class="pin g below" id="pinT"><i class="dot"></i><b class="ring"></b><div class="tag" id="tTag">2008</div></div>
+      <div class="kmtag" id="kmTag"><span>&asymp; 829 km</span></div>
+    </div>
+    <div class="capzone">
+      <div class="beat" data-a="0" data-b=".075" data-f=".02">
+        <p class="t-date">Sabse pehle</p>
+        <h2 class="t-head">Yeh desh. <em>Bharat.</em></h2>
+        <p class="t-line">140 crore se zyada kahaaniyaan. Hum sirf do dhoondhne chale hain.</p>
+      </div>
+      <div class="beat" data-a=".175" data-b=".375">
+        <div class="birth g" id="cardA">
+          <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle class="face" cx="50" cy="50" r="46"/><g class="tks"></g><line class="h" x1="50" y1="50" x2="50" y2="29"/><line class="m" x1="50" y1="50" x2="50" y2="14"/><circle class="pivot" cx="50" cy="50" r="3.4"/></svg>
+          <div class="bt"><div class="d">15 July 2003</div><div class="tm"><span>12:15</span><small>AM</small></div><div class="pl">Aliganj, Etah &middot; Uttar Pradesh</div></div>
+        </div>
+        <p class="t-line">Aadhi raat ke 12:15 par, Aliganj ke ek ghar mein ek kilkaari goonji. Naam mila &mdash; <em>Aman.</em> Matlab: sukoon.</p>
+        <p class="t-small">Us raat chaand lagbhag poora tha.</p>
+      </div>
+      <div class="beat" data-a=".445" data-b=".63">
+        <div class="birth p" id="cardP">
+          <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle class="face" cx="50" cy="50" r="46"/><g class="tks"></g><line class="h" x1="50" y1="50" x2="50" y2="29"/><line class="m" x1="50" y1="50" x2="50" y2="14"/><circle class="pivot" cx="50" cy="50" r="3.4"/></svg>
+          <div class="bt"><div class="d">21 May 2005</div><div class="tm"><span>9:45</span><small>PM</small></div><div class="pl">Ahmedabad &middot; Gujarat</div></div>
+        </div>
+        <p class="t-line">Lagbhag do saal baad, Ahmedabad mein, raat ke 9:45 par ek aur roshni jali. Naam mila &mdash; <em>Prachi.</em> Matlab: poorab, jahan se subah hoti hai.</p>
+        <p class="t-small">Us raat bhi chaand lagbhag poora tha.</p>
+      </div>
+      <div class="beat" data-a=".665" data-b=".745">
+        <p class="t-date">Dono ke beech</p>
+        <p class="t-num"><span id="kmNum">0</span><small>km</small></p>
+        <p class="t-small">seedhi udaan se. Sadak ke raaste lagbhag 950 km.</p>
+      </div>
+      <div class="beat" data-a=".755" data-b=".805">
+        <h2 class="t-head">Aur hum dono &mdash; ek doosre ke wajood se <em>bilkul anjaan.</em></h2>
+        <p class="t-line">Beech mein Chambal ke beehad, Aravalli ki pahaadiyaan, aur ek poora &lsquo;abhi nahi&rsquo;.</p>
+        <p class="t-small">Roshni yeh doori 0.003 second mein paar kar leti hai. Hamein ek-doosre tak pahunchne mein saalon lage.</p>
+      </div>
+      <div class="beat" data-a=".81" data-b=".86" data-f=".02">
+        <p class="t-date">2008</p>
+        <h2 class="t-head">Ek train. Ek naya shehar. <em>Aman Ahmedabad aa gaya.</em></h2>
+        <p class="t-small">Alag school. Alag class.</p>
+      </div>
+      <div class="beat" data-a=".865" data-b=".935" data-f=".02">
+        <p class="t-num"><span id="kmLeft">829</span><small>km baaki</small></p>
+        <p class="t-line">Kismat ne beech ke raaste ek-ek karke chhote kar diye.</p>
+      </div>
+      <div class="beat" data-a=".945" data-b="1">
+        <h2 class="t-head">Ab hum <em>ek hi shehar</em> mein the.</h2>
+        <p class="t-line">Par alag school, alag class &mdash; aur ab bhi, ek doosre se bekhabar.</p>
+        <p class="t-hand">Kismat ko bas thoda aur waqt chahiye tha.</p>
+      </div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true">neeche scroll karo<i></i></div>
+  </div>
+</section>
+
+<!-- 2 · 2011 · same school -->
+<section class="scene" id="sc-school" style="--len:8" data-mood="warm" data-nav="2011" aria-label="2011: Prachi ke school mein">
+  <div class="stage">
+    <div class="spot" id="spot" aria-hidden="true"></div>
+    <div class="board" aria-hidden="true">
+      <div class="chalk" data-a=".05" data-b=".2" data-f=".03">Class 2<small>pehli baar &middot; purana school</small></div>
+      <div class="chalk" data-a=".2" data-b=".47" data-f=".03">Class 2<small>&hellip;phir se! &middot; tera school</small></div>
+      <div class="chalk" data-a=".47" data-b="1" data-f=".03">Class 3</div>
+    </div>
+    <div class="room" id="room" aria-hidden="true"></div>
+    <svg class="gaze" id="gaze" aria-hidden="true"><path id="gazeP" pathLength="1"/></svg>
+    <div class="hpop" id="hpop" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+    <div class="capzone">
+      <div class="beat" data-a="0" data-b=".1" data-f=".02">
+        <p class="t-date">2011</p>
+        <h2 class="t-head">Ek naya school. <em>Wahi school, jahan tu thi.</em></h2>
+      </div>
+      <div class="beat" data-a=".12" data-b=".3">
+        <h2 class="t-head">Mujhe <em>second class</em> mein dobara admission mila.</h2>
+        <p class="t-line">Pehli baar purane school mein. Doosri baar &mdash; tere school mein.</p>
+        <p class="t-hand">Shayad kismat mein hi likha tha.</p>
+      </div>
+      <div class="beat" data-a=".32" data-b=".46">
+        <p class="t-line">Par second class mein, maine tujhe <strong>notice hi nahi kiya.</strong></p>
+        <p class="t-small">Meri nazar mein, bheed ke beech tu bas ek aur chehra thi.</p>
+      </div>
+      <div class="beat" data-a=".5" data-b=".64">
+        <h2 class="t-head">Phir <em>third class</em> aayi. Aur achanak&hellip; tu dikhi.</h2>
+        <p class="t-small">Jaise baaki sab dheere-dheere dhundhla pad gaye.</p>
+      </div>
+      <div class="beat" data-a=".66" data-b=".82">
+        <p class="t-line">Phir dheere-dheere&hellip; ek <strong>crush.</strong></p>
+        <p class="t-small">Chhota sa. Masoom sa. Bina kisi naam ke.</p>
+      </div>
+      <div class="beat" data-a=".84" data-b="1">
+        <h2 class="t-head">Log kehte hain ek saal <em>waste</em> hua.<br>Main kehta hoon &mdash; us ek saal ne mujhe <em>tujh tak</em> pahuncha diya.</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · class 3 to 10 -->
+<section class="scene" id="sc-silence" style="--len:6" data-mood="cool" data-nav="Class 3&ndash;10" aria-label="Teesri se dasvin class tak: ek hi school, lagbhag koi baat nahi">
+  <div class="stage">
+    <div class="lanebox" id="lanebox" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="rail" id="railA"/><path class="rail" id="railP"/><path class="trail a" id="trA"/><path class="trail p" id="trP"/></svg>
+      <div id="ticks"></div>
+      <div class="bb" data-bx="26" data-lane="a" data-v="0">&hellip;</div>
+      <div class="bb dn" data-bx="49" data-lane="p" data-v="0">&hellip;</div>
+      <div class="bb" data-bx="66" data-lane="a" data-v="0">&hellip;</div>
+      <div class="ld a" id="ldA"><b>Aman</b></div>
+      <div class="ld p" id="ldP"><b>Prachi</b></div>
+      <i class="meet" id="meet"></i>
+    </div>
+    <div class="capzone">
+      <div class="beat" data-a="0" data-b=".12" data-f=".02">
+        <p class="t-date">Class 3 &rarr; Class 10</p>
+        <h2 class="t-head">Saat saal. <em>Ek hi school.</em></h2>
+      </div>
+      <div class="beat" data-a=".14" data-b=".4">
+        <p class="t-line">Ek hi corridor, ek hi assembly&hellip; par baat <strong>lagbhag nahi ke barabar.</strong></p>
+      </div>
+      <div class="beat" data-a=".42" data-b=".66">
+        <p class="t-line">Kuch rishte shuru hone se pehle <em>bahut lamba intezaar</em> karte hain.</p>
+        <p class="t-small">Aur kabhi-kabhi ek adhoori si &lsquo;hi&rsquo; hawa mein hi reh jaati hai.</p>
+      </div>
+      <div class="beat" data-a=".7" data-b=".9">
+        <h2 class="t-head">Phir dasvin class tak aate-aate&hellip; <em>raaste mudne lage.</em></h2>
+      </div>
+      <div class="beat" data-a=".92" data-b="1">
+        <p class="t-date">October 2020</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · 21 Oct 2020 -->
+<section class="scene" id="sc-snap" style="--len:7" data-mood="glow" data-nav="21 Oct 2020" aria-label="21 October 2020: Snap par pehli baat">
+  <div class="stage">
+    <div class="datebig" aria-hidden="true"><div class="wd" id="sWd">Budhvaar</div><div class="dt" id="sDt">21 October 2020</div></div>
+    <div class="phone" id="phone" aria-hidden="true">
+      <div class="ph-in">
+        <div class="ph-top"><span class="av">P</span><div><b>Prachi</b><small id="phStat">active now</small></div></div>
+        <div class="chat" id="chat"></div>
+        <div class="ph-bar">Message&hellip;</div>
+      </div>
+    </div>
+    <div class="capzone">
+      <div class="beat" data-a="0" data-b=".14" data-f=".02">
+        <h2 class="t-head">Phir ek din, <em>ek chhota sa message.</em></h2>
+        <p class="t-small">Snap par.</p>
+      </div>
+      <div class="beat" data-a=".16" data-b=".42">
+        <p class="t-line">Kya likha tha &mdash; shayad hum dono ko yaad hai. Par us &lsquo;send&rsquo; ke baad, <em>kuch bhi pehle jaisa nahi raha.</em></p>
+      </div>
+      <div class="beat" data-a=".46" data-b=".65">
+        <p class="t-small">Yahin se shuru hui&hellip;</p>
+        <h2 class="t-head">humari sabse <em>unique, roller-coaster</em> type relationship.</h2>
+      </div>
+      <div class="beat" data-a=".69" data-b="1">
+        <p class="t-num"><span id="dayNum">0</span><small>din</small></p>
+        <p class="t-line">baad&hellip; ek &lsquo;haan&rsquo; ne sab badal diya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · 2 Jan 2021 -->
+<section class="scene" id="sc-yes" style="--len:7" data-mood="glow" data-nav="2 Jan 2021" aria-label="2 January 2021: tune haan kaha">
+  <div class="stage">
+    <canvas id="ecg" aria-hidden="true"></canvas>
+    <div class="hug" id="hug" aria-hidden="true"><i class="ga"></i><i class="gp"></i><b class="core"></b></div>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b=".13" data-f=".02">
+        <p class="t-date">Shaniwar</p>
+        <h2 class="t-head">2 January 2021</h2>
+        <p class="t-small">73 din ka intezaar.</p>
+      </div>
+      <div class="beat" data-a=".14" data-b=".36">
+        <p class="t-line">Do dil. Do alag-alag rhythm. Dono apni-apni dhadkan mein <em>akele.</em></p>
+      </div>
+      <div class="beat" data-a=".38" data-b=".56">
+        <p class="t-line">Phir tune <em>kuch kaha&hellip;</em></p>
+        <p class="t-small">aur dono dhadkanein ek-doosre ko sunne lagi.</p>
+      </div>
+      <div class="beat mid" data-a=".57" data-b=".7">
+        <p class="t-huge">Haan.</p>
+        <p class="t-line">Tere ek &lsquo;haan&rsquo; mein meri poori duniya samaa gayi.</p>
+      </div>
+      <div class="beat" data-a=".72" data-b=".88">
+        <h2 class="t-head">Aur usi din, humne <em>pehli baar gale lagaaya.</em></h2>
+        <p class="t-small">Duniya ek pal ke liye ruk si gayi.</p>
+      </div>
+      <div class="beat" data-a=".9" data-b="1">
+        <p class="t-line">Ek &lsquo;haan&rsquo;. Ek hug. Aur ek poora saal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · 2021 roller coaster -->
+<section class="scene" id="sc-year" style="--len:10" data-mood="warm" data-nav="2021" aria-label="2021: humari roller-coaster, aur meri zindagi ka sabse achha saal">
+  <div class="stage">
+    <div id="far" aria-hidden="true"></div>
+    <svg id="cstSvg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><linearGradient id="gndg" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="560"><stop offset="0" stop-color="#2a1442" stop-opacity="0"/><stop offset=".45" stop-color="#2a1442" stop-opacity=".92"/><stop offset="1" stop-color="#190b2e"/></linearGradient></defs><g id="cstW"><path id="gnd" class="gnd"/><g id="sups"></g><g id="ties"></g><path id="cst2" class="tr2"/><path id="cst" class="tr"/>
+        <g id="car">
+          <g transform="translate(0,-14)">
+            <rect x="-34" y="-8" width="68" height="20" rx="8" fill="#e4607f" stroke="#fff3d6" stroke-width="2"/>
+            <circle cx="-12" cy="-16" r="7.5" fill="#f2c47f"/><circle cx="12" cy="-16" r="7.5" fill="#b9a7ee"/>
+            <path id="armA" d="M-12 -8 L-18 -24" stroke="#f2c47f" stroke-width="3.2" stroke-linecap="round"/>
+            <path id="armP" d="M12 -8 L18 -24" stroke="#b9a7ee" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="-20" cy="14" r="5" fill="#2a1442" stroke="#fff3d6" stroke-width="1.6"/><circle cx="20" cy="14" r="5" fill="#2a1442" stroke="#fff3d6" stroke-width="1.6"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <div id="stations" aria-hidden="true">
+      <div class="st"><div class="in"><svg><use href="#i-heart"/></svg><b>2 January</b><span>Haan. Aur ek hug jisne saal shuru kiya.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-phone"/></svg><b>Regular calling</b><span>Raat-raat bhar baatein. Teri awaaz hi mera ghar ban gayi.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-chat"/></svg><b>Texting</b><span>Ek message ka intezaar. Phir poora din muskaan.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-book"/></svg><b>School mein milna</b><span>Bheed mein bhi, ek nazar sirf tere liye.</span></div></div>
+      <div class="st pol" style="--rot:-3deg"><div class="in"><img src="img/field-dance.jpg" width="736" height="869" alt="" loading="lazy" decoding="async"><b>Garden mein milna</b><span>Ek bench. Aur hum.</span></div></div>
+      <div class="st pol" style="--rot:3deg"><div class="in"><img src="img/holding-hands.jpg" width="736" height="1239" alt="" loading="lazy" decoding="async"><b>Pehli-pehli baatein</b><span>Jo sirf hum jaante hain.</span></div></div>
+      <div class="st pol" style="--rot:-2deg"><div class="in"><img src="img/rooftop-moon.jpg" width="688" height="1223" alt="" loading="lazy" decoding="async"><b>Chaand ke neeche</b><span>Tere saath, sab kuch poora.</span></div></div>
+    </div>
+    <div class="hud" id="hud" aria-hidden="true"><b id="hudD">2 January 2021</b><span id="hudN">din 0</span></div>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b=".09" data-f=".02">
+        <p class="t-date">2021</p>
+        <h2 class="t-head">Roller-coaster ki <em>sabse oonchi chadhai.</em></h2>
+      </div>
+      <div class="beat" data-a=".46" data-b=".58">
+        <p class="t-line">Kabhi ladaai, kabhi manaana. Kabhi hansi, kabhi aankhein nam. Par <em>har mod par &mdash; tu.</em></p>
+      </div>
+      <div class="beat" data-a=".9" data-b="1" data-f=".025">
+        <p class="t-num">324<small>din</small></p>
+        <h2 class="t-head">Meri zindagi ka <em>sabse achha saal.</em></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · 22 Nov & 28 Dec 2021 -->
+<section class="scene" id="sc-apart" style="--len:8" data-mood="rain" data-nav="22 Nov 2021" aria-label="22 November 2021: hum alag ho gaye. 28 December 2021: aakhri baar dekha">
+  <div class="stage">
+    <div class="pair" id="pair" aria-hidden="true">
+      <i class="th" id="th"></i>
+      <i class="ga" id="ga"></i><i class="gp" id="gp"></i>
+      <span class="pair-name" id="nmA">Aman</span><span class="pair-name" id="nmP">Prachi</span>
+      <i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i>
+    </div>
+    <div class="fog" id="fog" aria-hidden="true"></div>
+    <div class="capzone">
+      <div class="beat" data-a="0" data-b=".14" data-f=".02">
+        <p class="t-date">Somvaar</p>
+        <h2 class="t-head">22 November 2021.</h2>
+        <p class="t-line">Aur phir&hellip; <em>hum alag ho gaye.</em></p>
+      </div>
+      <div class="beat" data-a=".16" data-b=".34">
+        <p class="t-line">Families ko pata chal gaya. Main apne parents ko convince nahi kar paaya &mdash; aur tere liye woh stand nahi le paaya, jo mujhe lena chahiye tha.</p>
+      </div>
+      <div class="beat" data-a=".36" data-b=".52">
+        <p class="t-line">Is judaai ka asar hum dono par pada. Par tune <strong>zyada jhela</strong> &mdash; family ka dabaav, sawaal, aur woh akelapan.</p>
+      </div>
+      <div class="beat" data-a=".54" data-b=".72">
+        <p class="t-line">Meri taraf regret raha. Aur ek guilt &mdash; ki jab tujhe meri sabse zyada zaroorat thi, main tere saath poori tarah nahi tha.</p>
+        <p class="t-small">Yeh maafi maangne ka tareeka nahi hai. Bas yeh maanna hai, ki tune zyada jhela.</p>
+      </div>
+      <div class="beat" data-a=".75" data-b=".89">
+        <p class="t-date">Mangalvaar</p>
+        <h2 class="t-head">28 December 2021.</h2>
+        <p class="t-line">Tujhe <em>aakhri baar</em> dekha.</p>
+      </div>
+      <div class="beat" data-a=".91" data-b="1">
+        <p class="t-line">Us din shayad pata nahi tha. Phir woh taara &mdash; door&hellip; aur door&hellip;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · the long quiet -->
+<section class="scene" id="sc-years" style="--len:8" data-mood="cool" data-nav="Paanch saal" aria-label="28 December 2021 se 17 August 2026 tak: lagbhag paanch saal">
+  <div class="stage">
+    <canvas id="trails" aria-hidden="true"></canvas>
+    <div class="yr" aria-hidden="true"><b id="yrB">2022</b><span id="yrS">din 0</span></div>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b=".1" data-f=".02">
+        <p class="t-date">28 December 2021 ke baad</p>
+        <h2 class="t-head">Na ek call. <em>Na ek message.</em></h2>
+      </div>
+      <div class="beat" data-a=".12" data-b=".3">
+        <p class="t-line">Main apni life, studies aur career banane mein laga raha.</p>
+      </div>
+      <div class="beat" data-a=".32" data-b=".5">
+        <p class="t-line">Par meri feelings <em>kabhi poori tarah khatam nahi hui.</em></p>
+      </div>
+      <div class="beat" data-a=".52" data-b=".7">
+        <p class="t-line">Tere saath judi yaadein, aur dobara baat kar paane ki ek chhoti si hope &mdash; <em>kahin na kahin rahi.</em></p>
+      </div>
+      <div class="beat" data-a=".72" data-b=".88">
+        <p class="t-line">Hum door the. Par aasman ek hi tha. Do taare, ek hi <em>dhruv-tara</em> ki taraf dekhte hue.</p>
+      </div>
+      <div class="beat" data-a=".9" data-b="1">
+        <p class="t-num"><span>1693</span><small>din</small></p>
+        <p class="t-line">Lagbhag paanch saal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · 17 Aug 2026 -->
+<section class="scene" id="sc-aug" style="--len:9" data-mood="rain" data-nav="17 Aug 2026" aria-label="17 August 2026: paanch saal baad pehli baat">
+  <div class="stage">
+    <canvas id="storm" aria-hidden="true"></canvas>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="msg" data-a=".02" data-b=".24" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><small>17 August 2026</small></div>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b=".13" data-f=".02">
+        <p class="t-date">Somvaar</p>
+        <h2 class="t-head">17 August 2026.</h2>
+        <p class="t-line">1693 din baad &mdash; hum <em>phir baat kar rahe the.</em></p>
+      </div>
+      <div class="beat" data-a=".15" data-b=".3">
+        <p class="t-line">Tujhme <strong>bahut gussa</strong> tha. Bahut frustration.</p>
+      </div>
+      <div class="beat" data-a=".32" data-b=".44">
+        <h2 class="t-head">Aur woh <em>tera haq tha.</em></h2>
+        <p class="t-small">Main chahta hoon ki tu bina rok-tok, jo bhi mehsoos karti hai, keh sake.</p>
+      </div>
+      <div class="beat" data-a=".46" data-b=".58">
+        <p class="t-line">Hum dono <em>bahut badal gaye</em> hain.</p>
+      </div>
+      <div class="beat" data-a=".6" data-b=".72">
+        <p class="t-line">Par ek cheez&hellip; <em>wahi rahi.</em></p>
+      </div>
+      <div class="beat" data-a=".74" data-b=".9">
+        <h2 class="t-head">Ek doosre ke liye <em>pyaar.</em></h2>
+        <p class="t-line">Meri taraf se, aakhri saans tak waisa hi rehne wala.</p>
+      </div>
+      <div class="beat" data-a=".92" data-b="1">
+        <p class="t-small">Iska jawab dene ki tujhe koi jaldi nahi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · aaj / sunrise -->
+<section class="scene" id="sc-today" style="--len:8" data-mood="calm" data-nav="Aaj" aria-label="Aaj: ek complicated jagah, aur meri wish">
+  <div class="stage" id="todayStage">
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 C60 70 110 90 170 112 C230 134 300 70 400 100 L400 200 L0 200 Z" fill="#1d1b4a" opacity=".65"/>
+      <path d="M0 150 C70 110 140 140 210 128 C280 116 340 104 400 138 L400 200 L0 200 Z" fill="#14123a" opacity=".9"/>
+      <path d="M0 178 C90 156 170 176 250 166 C320 158 370 164 400 172 L400 200 L0 200 Z" fill="#0b0a26"/>
+    </svg>
+    <div class="capzone none">
+      <div class="beat" data-a="0" data-b=".1" data-f=".02">
+        <p class="t-date">Aaj</p>
+        <h2 class="t-head">Hum ek <em>complicated</em> jagah par khade hain.</h2>
+      </div>
+      <div class="beat" data-a=".12" data-b=".28">
+        <p class="t-line">Main ab bhi tujhe <em>genuinely care</em> karta hoon. Aur apni galtiyon ko samajhkar, ek behtar insaan banna chahta hoon.</p>
+      </div>
+      <div class="beat" data-a=".3" data-b=".44">
+        <p class="t-line">Par jaanta hoon &mdash; sirf meri feelings ya promises se, <strong>past undo nahi hota.</strong></p>
+      </div>
+      <div class="beat" data-a=".46" data-b=".6">
+        <p class="t-line">Tera trust, aur future mein saath rehne ka tera faisla &mdash; main demand nahi kar sakta. <em>Woh poori tarah tera hai.</em></p>
+      </div>
+      <div class="beat" data-a=".62" data-b=".72">
+        <p class="t-line">Aur tu &mdash; apni feelings, apne hurt, apni expectations ke saath &mdash; is kahaani ka utna hi zaroori hissa hai.</p>
+      </div>
+      <div class="beat" data-a=".74" data-b=".9">
+        <p class="t-date">Meri wish bas itni</p>
+        <div class="lantern" data-a=".74" data-b=".9"><svg><use href="#i-lantern"/></svg>Hum honestly baat karein.</div>
+        <div class="lantern" data-a=".78" data-b=".9"><svg><use href="#i-lantern"/></svg>Ek doosre ki feelings ko samjhein.</div>
+        <div class="lantern" data-a=".82" data-b=".9"><svg><use href="#i-lantern"/></svg>Anjaane mein bhi, dobara hurt na karein.</div>
+      </div>
+      <div class="beat" data-a=".92" data-b="1">
+        <h2 class="t-head">Future kya hoga &mdash; woh <em>hum dono ki choice</em> decide karegi.</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · the heart that mends -->
+<section class="scene" id="sc-stars" style="--len:6" data-mood="glow" data-nav="Nakshatra" aria-label="Ek tuta hua dil, sone se jodta hua">
+  <div class="stage">
+    <svg id="heart" aria-hidden="true"></svg>
+    <div class="capzone soft">
+      <div class="beat" data-a=".05" data-b=".26" data-f=".025">
+        <h2 class="t-head">Hum ek doosre ko kabhi <em>deeply love</em> karte the.</h2>
+      </div>
+      <div class="beat" data-a=".28" data-b=".46">
+        <h2 class="t-head">Phir ek doosre ko <em>hurt bhi kiya.</em></h2>
+        <p class="t-small">Dil mein ek darar aa gayi.</p>
+      </div>
+      <div class="beat" data-a=".48" data-b=".68">
+        <h2 class="t-head">Aur ab, dobara ek doosre ko <em>samajhne ki koshish</em> kar rahe hain.</h2>
+        <p class="t-small">Tute bartan ko sone se jodne ki ek kala hoti hai &mdash; kintsugi. Jodne ke baad woh pehle se zyada khoobsurat dikhta hai.</p>
+      </div>
+      <div class="beat" data-a=".7" data-b=".86">
+        <p class="t-line">Aman, yaani <em>sukoon.</em> Prachi, yaani <em>poorab</em> &mdash; jahan se roz subah hoti hai.</p>
+        <p class="t-hand">Sukoon ne hamesha usi disha mein dekha, jahan se subah aati hai.</p>
+      </div>
+      <div class="beat" data-a=".88" data-b="1">
+        <h2 class="t-head">Tera jo bhi faisla ho &mdash; <em>woh mere liye sabse zyada mayne rakhta hai.</em></h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- reply -->
+<section class="after" id="s-jawab" data-mood="calm" data-nav="Chaand">
+  <div class="wrap">
+    <p class="eyebrow rv">Aaj raat</p>
+    <h2 class="title rv">Hum kitne bhi door hon, <em>aasman ek hi hai.</em></h2>
+    <div class="moon rv" style="--d:.15s"><div class="halo"><i></i><i></i><i></i></div>
+      <div id="moonSvg" role="img" aria-label="Aaj raat ka chaand"></div>
+      <p class="moon-name" id="moonName"></p>
+      <p class="moon-text" id="moonText">Chaand ki roshni hum tak sirf 1.3 second mein pahunchti hai. Hum kitne bhi door ho, aasman ek hi hai.</p>
+    </div>
+    <div class="sign" id="sign">&mdash; Aman</div>
+    <div class="again"><button class="btn" id="again" type="button">Phir se dekhna</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(()=>{
+'use strict';
+const INDIA={"viewBox":[0,0,989,1110],"outline":"M385,140.4L390.5,144.1L400.5,144.6L401.6,145.6L399,150.7L399.8,153.8L398,154.3L400.3,155.9L406.6,164.9L401.1,172.1L399.9,172.3L399.1,170.5L397.2,169.9L396.2,172.1L390.7,174.3L389.5,178.1L385.4,178.9L380.1,174.6L379,168.4L374.4,170.5L368,171.3L370,175.8L370.1,183.1L371.9,183.9L379,193L376.7,199.5L378.2,203.7L381.2,206.2L377.4,209.7L379.3,212.2L378.7,217.2L384.3,218.7L389,211.7L390.9,212.5L394.3,216.6L394.6,219.3L399.7,228L401.7,228.3L404.5,230.9L410,229.6L413,230.3L420.2,236.8L423.6,236.8L425.3,238.7L423.5,241.4L424.6,243.4L424.2,244.5L434.3,248.7L437.1,248.8L441.1,251.3L443,253.9L449.8,257.4L449.8,258.5L447.4,259.2L445.7,258.4L444.5,261.4L441.2,264.9L436.8,267.4L433.3,272.9L429.9,274.6L429.4,276.6L430.4,280.3L424.9,287.2L427.1,291.8L426.3,295L424.9,295.3L425.1,297.8L422.3,298.4L421.5,302.7L419.3,304.9L419.1,308.4L424.9,311.9L429.2,316.4L431.1,316.2L433.7,318.5L434,314.6L435.8,314.3L443.1,320.3L445.6,320.7L447.1,323L455.6,325.9L460.1,334.5L463,333.2L465.5,336.6L477.9,344.4L481.8,341.9L483.5,342.1L495.7,350.6L504.5,349.7L507.2,357.1L519.6,358.7L524.5,362.8L527.1,360.7L526.8,358.3L527.8,357.6L534.4,358L542.9,361.7L543.7,360.6L543,358.4L548,358.3L550.9,355.4L557.2,360.4L567.6,362.5L569.4,366.4L568.5,372.5L574.8,373.3L582.3,379.2L586.2,378.8L587.3,382.1L590.4,382.8L600.4,378.2L603.8,380.2L604.4,385.4L608.8,388.4L614.1,385L619.9,387.4L623.1,386.2L636.8,392.8L640.9,391.9L647.9,386.4L650.3,392.7L654,392.4L656.8,394.5L660.4,391.4L666.1,392.9L674.6,389.5L679.8,392.5L681.9,389.4L684.4,379.3L683.3,373.7L677.3,365.2L679,357.7L678.3,351.4L682.2,341L682.3,338.8L680.2,337.2L679.9,335.4L688.8,333L692.7,331.1L695.5,328.1L702.5,331.2L704.5,336.6L703.3,344.2L701.5,348.8L702.8,353.3L706.8,356.4L705.9,358.1L703.2,359.4L701.9,362.8L705.2,364.5L706.3,370L708,368.6L708.9,370.8L711.9,370.9L714.5,374.1L718.3,374.2L722.4,372.4L725.8,374.3L730.5,374.5L731.4,375.1L731.1,376.8L736.4,377.2L748.3,374.6L749.7,371.5L755.1,368.8L763.2,372.5L767.4,372.7L778.6,370.6L786.3,371.1L789.6,367.4L791.4,367.2L794.1,369.6L799.4,369.1L803.3,366.7L805.2,368.6L805.4,365.7L810.1,366.3L811.2,365L810.7,361.2L807.9,357.4L810.4,349.8L808,344.8L806.4,344L798.4,345L794.2,342.7L793,339.6L794.6,333.5L792.2,332.2L792.1,331.1L800.6,332.1L802.1,334.8L804.9,334.8L806,333.1L808.5,333.2L813.8,328.9L815.6,331.5L816.8,329.9L818.1,330.9L819.2,328.9L820.4,330L824.7,328.7L828,326.1L829.5,323.2L826,320.4L827.2,318L829.9,315.6L832.5,315.4L834.6,312.8L843.6,309L843.7,307L842.6,305.7L845.5,302.2L846.2,299.1L850.2,296.2L863.4,293.8L865.6,294.4L867.1,288.3L872.6,284.7L875,284.3L877.8,280.7L875.1,278.3L875.5,276.4L878.8,273.9L882.9,272.6L884.9,269.3L888.3,270.1L890.6,272.5L890.5,274L899.8,274.3L904.5,275.4L905.7,276.7L910.4,277.1L914.1,275.5L914.4,270.7L915.6,269.1L920.8,269.3L921.3,264.8L922.8,264.1L925.1,265L927.8,263.4L933.8,262.4L937.3,266.7L940.8,265.1L940.4,268.6L936.1,271.2L937.2,277.8L938.9,277.5L942.3,273.7L945.3,275L949.9,281.3L951,284.9L947.9,286L948.2,287.6L942.6,296.4L945,297.8L950.8,294.6L955.9,294.4L964.3,297.4L968.9,295.5L976.2,300.2L975.7,304.8L978.4,308.2L977.3,312.3L974.3,312.1L963.9,324.4L966.1,331.2L974.6,340.6L973.9,342.3L965.7,339.9L964.9,339.4L965.3,337.4L960.4,333.7L956,334.3L953.8,336.8L942,339.3L938.1,342.2L934.7,348.6L931.2,350.1L925.8,357L922.6,357.8L920.4,362L916.3,364.3L914.4,363.8L911.4,366.3L909.2,371.5L910.2,374.4L909.9,378.3L911.8,381.8L912.1,384.8L914.3,386.6L909.7,392.6L910.5,398.7L909.3,399.3L906.5,405.1L900.3,409.8L898.9,412.2L897.7,419.3L902.4,421.2L903.5,425.3L900.5,435.8L898.2,437.5L892.1,452.4L888.4,469.5L880.8,467.2L877.2,467.7L873.9,465.4L870.6,465.6L869.6,467L866.2,467.9L862.3,463.8L860.4,464.5L860.4,467L862.6,470.6L863.6,476.1L865.8,479.3L865.5,497.8L863.4,502.5L861.7,503.2L859.8,501.5L858,502.5L859.7,507.2L856.8,512.1L856.7,515L858.4,518.4L858.3,521.5L860.9,525.9L861.4,531L860.2,531.6L860.7,533.2L856.7,533L856.9,536L855.2,538.2L855.8,540.6L853.3,540.1L852.9,541.9L850.8,539.2L845.4,535.7L844.7,540.7L842.5,542.3L840.5,537L841.7,535.5L837.4,516.5L835.1,513.1L834.6,510.3L831.9,507.3L830.4,499.7L831,495.3L826.6,484L826.6,480.4L825.9,480.1L824.6,482.7L822.9,479.8L818.8,483.5L815.3,480.7L816.6,488.9L812.7,492.7L810.6,497.5L812.7,504.4L809.7,508L806.2,509.9L804,508.2L801.5,501.5L798.9,498.8L797.8,500.3L798.7,506.1L796.7,504.9L795,496L789.6,486.7L790.3,483.9L789,482.7L791,481.3L791.8,478.7L791.3,475.7L793,472.7L794.8,472.5L795.7,468.4L802.9,468L804.1,464L806.2,465.9L807.4,465.7L807.6,462.6L809.7,462.9L812.2,465.3L813.2,461.2L812.8,459L813.5,458.1L815.3,459L814.4,457.3L818.1,456.7L819.5,455.4L819.2,452.1L820.9,449.6L822.6,441.5L821.9,437.4L824.1,437.2L827,438.9L830.4,437.7L830.1,435.1L824.3,430.7L814.9,427.3L805.4,428.5L802,430.4L799.5,429.3L795.1,430.4L788.5,428.6L775,431.7L768.4,431.1L759.9,432.5L744.5,428.1L742.1,428.8L740.6,425.5L741.3,415.9L739.2,409.5L740.6,405.1L739.2,404.6L740.3,403.4L737.8,401.6L735.9,397.3L734.3,397.2L734.2,395.4L732.7,395.1L731.2,398L732,398.6L731.5,399.6L733,400.4L731.2,404.3L725.9,403L724.1,403.7L717.1,399.1L715,394.2L715.5,391.9L714,390.5L710.2,388.3L708.7,390.4L713.7,394.5L713.2,395.7L711.8,396.1L708.4,394.4L706.3,396.1L704.2,394.1L701.5,395.2L700.9,394.9L703,392.8L702.4,392.1L698.4,388L692.7,385.5L691.7,382.6L689.7,388.5L694.5,388.7L695.9,392.3L693.6,392.3L690.8,395.2L690,398L685.4,400.7L685.2,404.7L682.9,409.3L683.5,411.7L685.5,414L689.2,413.3L694.7,418L695,420.2L698.7,423.4L703.2,424.5L705.6,422.5L706.6,422.9L708.1,424.4L707.7,426.5L709.3,428.9L714.1,430.4L712.6,432.1L712.3,434.8L708.5,434L708,435.1L696.4,434.9L696.1,439.9L693.1,446.6L690.8,446.5L688.3,444.2L686.1,445.4L686.8,448.4L684.7,451.2L683.5,455.4L685.6,457L686.7,460.5L699.2,466.7L704.5,467.2L705.3,465.5L708,467.2L708.1,470.5L706.3,472.2L706.5,475.2L708.1,476.3L708,479.8L706.4,482.2L703.5,483.3L702.7,490.8L709,497.1L710.7,496.2L708.3,503.5L708.7,505L717.4,506.2L714.3,511.2L714.2,515.2L718,519.8L716.9,523.2L718.8,528.8L717.9,530.2L720.5,533.6L721.6,540.4L723.8,544.4L722.6,546.9L723.7,552.2L722,553.5L718.6,550.7L718.6,552.2L722.4,555.4L725.3,563.2L722.4,564.5L718.8,563L717.2,558.8L717,564.1L715.4,563.6L716,562.2L714.8,563.2L715.5,565.6L714.4,566.7L712.5,566L711.5,556.5L712,552.3L713.3,550.5L711.7,547.4L713.2,545.8L711.2,547.1L712.1,550.1L711.1,552.6L709.6,552.9L709.1,547.2L710.4,543.9L709.6,543.2L707.2,556.3L707.3,559.2L709.6,559.9L708.1,566.5L706.7,566.4L707,567.9L705.3,568L706.1,558.4L704.6,552.8L704,555L704.8,558.1L703.5,561.2L704.2,564L702.3,565.8L701.4,564.6L701.6,562.2L699.5,561.5L700.2,564L698.9,565.6L697.3,558.8L698.8,566.6L697.6,567.7L694.8,564.6L695,558.6L693.1,555.7L693,551.9L695.1,548.7L694.3,546L689.9,543L687.6,543.1L685.2,537.6L683.8,536.6L686.1,543L691.9,545.1L693.1,548.3L689.3,551L687.4,557.2L682.6,562L678.3,564.9L661.8,569.4L656.9,572.5L652.2,578.1L649.7,583.8L650.1,587.2L654.7,597.1L654.3,598L651.7,598.1L655.2,598.9L656,600.2L654.2,600.7L655.7,601.7L657.5,600.9L647.9,609L647,613.4L649.3,612.5L649.5,610.8L650,611.6L648.7,614.3L646.4,615.8L648.2,615.3L639.5,620.5L636.2,626.6L637.5,627.3L636.5,627.9L632.2,625L629.9,625.1L628.2,622.7L628.5,625L635.7,628.6L626.1,633.4L617.8,635.5L605.4,640.7L603.5,639.6L608,638L608.2,632.9L603.8,632.3L598,636.8L594.1,643L594.2,644.9L592.6,646.1L593.5,647.6L596,646.4L597.4,641.4L599.6,641.7L602.3,639.9L602.9,641.5L602,642.7L598.9,643.3L600.4,644.1L608.7,639.7L597.3,646.4L585,657.6L582.3,661.4L580.2,661.1L580.4,662.8L581.9,662.2L580.7,664.8L570.1,679.4L567,682.5L564.2,683.7L564.9,684.5L567.6,682.5L560.9,688.9L559.6,692.1L548,698.1L542.5,701.7L537.4,707.1L536.9,706.3L535.8,710.6L533.2,713.9L531.7,714.9L529.9,714L531.4,716.1L528.8,717L529.2,718.8L517.9,725.5L511.7,727.8L500.2,736.1L495.6,743.4L496.1,745.7L497.9,746.4L499.1,746.4L498.9,742.4L499.6,744.1L498.9,751.6L497.8,755.2L496.8,755.2L497.6,756.2L489.3,761.3L478.6,765.8L476.2,766.1L470.7,764L471,764.8L466.3,765.3L466.2,763.7L460.8,765.6L457.2,778.4L451.7,783.5L451.9,786L448.3,782.6L448,776.7L447.3,777.2L447.8,781.7L445.4,787.9L443.8,782.1L440.1,781.3L430.3,785.3L426.2,788.9L423.8,796.4L419.5,803.4L418.2,811.2L420.1,825.2L422.6,829.2L421.3,830.5L423.1,831.1L422.4,838.8L421.1,841.6L417.8,843.9L421,843.1L421.5,850.5L425,858.9L424,862.7L427.3,872.2L421.6,861.9L421,865.6L419.5,862.8L418,865.6L420.8,870.2L425.6,871.2L427.1,873.2L427.8,872.6L428.6,875.6L425.1,897.3L422.6,905.3L419.4,912.2L414.2,917L416.1,916.6L411.2,924.2L408.1,934.1L406.8,941.3L408,946.9L408.5,946.3L409.3,948.2L407,948.7L404.3,951.1L407,949.4L409.4,949.9L410.5,956.8L410.4,989.1L408.8,989.9L406.7,988.5L401.5,988.5L407.3,990.3L399.4,988.9L401.1,987.8L400.5,987.2L395.8,988.5L393.1,988L389.4,990.5L387.5,993.7L389.1,998.6L378,1012.3L375.4,1019.5L377.1,1022.9L381.3,1026.1L387.8,1026.6L391.2,1025.6L391.4,1028.1L395.3,1031.5L389.3,1028.1L378.1,1026.9L366.5,1030.3L364.9,1031.8L356.7,1033.3L350.2,1038.3L348,1041.6L347.2,1046.2L349,1044.9L349.2,1045.8L347.4,1047L346.4,1049.8L345.4,1049.8L346.4,1052.2L345.8,1056.2L343.3,1060.5L332.2,1067.5L325.7,1069L324.5,1071.1L322.5,1071.3L315.2,1069.2L303.5,1059.8L287.2,1038.9L289.7,1038.8L288.4,1037.8L291.5,1037L290.9,1036.3L291.9,1035.8L288.8,1035.7L288.1,1037.1L288.1,1035.9L287.1,1037.9L284.4,1031.3L285.2,1029.2L284.7,1029.9L283.3,1026.3L283.9,1029.6L281,1023.3L279.2,1016.9L277.5,999.3L278.9,1001.4L277.9,1001.2L277.8,1002.2L278.7,1002L278.8,1003.1L279.5,1002.5L280.5,1009.2L280.4,1002.8L282.5,1010.1L280.8,1015.4L284.7,1016.9L286.4,1015.6L282.8,1014.2L282.7,1003.9L278.5,998.8L277.4,994.1L276.4,992.7L277,997.7L275.1,993.9L275,992L277.4,989L275.8,987.8L276,990.4L274.4,990.1L270.8,978.5L266.9,970.4L260.2,946.2L255.7,941.8L252.3,932.7L245.9,926.1L245.4,924.8L248.7,925.4L248.2,923.9L245.2,923.5L244.4,922.1L245.7,922L245.4,920.7L243.9,921.7L244.3,923.5L241.1,920.6L239.7,913.1L238.4,913.8L229.2,891.1L233.1,889.7L228.9,889.7L224.9,868L224.8,867.1L225.2,869.1L224.6,861.3L227.1,860.3L225.4,858.1L224.4,860L223,853.4L219,846L217,838.2L217.2,837.4L219.3,838L216.6,836L214.7,827.4L215.9,830L217.3,829.5L215,825.9L213.1,827.8L212.7,825.2L214.3,824.6L211.8,824L211.4,820.3L209.3,820.3L205.8,816.7L211,814.5L206.6,815.4L204,812.5L203.6,809.5L199.9,806.5L201.6,804.2L199.6,796.8L195.8,794.2L201.1,794.9L201.8,796L201.3,794.4L196.7,792.6L199,789.8L195.4,790.9L194.4,787.6L195.4,786L198.2,785.3L194.4,786.2L193.5,785.4L193.5,782.5L191.6,781.9L190.3,776.6L186.5,772.2L187.4,771.4L185.2,769.8L186.7,765L185.2,767.8L185.1,764.5L182.5,758.3L183.5,757.1L180.8,752.1L180.9,751.3L183.5,752.8L181.4,750.1L182.9,749L183.1,749.9L183.2,748.7L181.4,748L180.3,739.5L181.2,735.6L180,733.4L180.6,733.8L180.9,732.1L178.4,724.1L180.3,724.5L177.8,720.5L178.3,717.3L176.7,715L176.6,714L179.2,713.4L176.7,712.3L176.7,707.8L173.5,699.7L174.1,698.2L173.2,697.9L174.6,695.5L173.3,696.5L172.6,695.4L172.2,690.7L170.8,689.6L171.4,687.3L175.1,689.6L174.9,691.1L175.9,689.8L175.4,687.7L172.7,687L172.7,685.9L170.6,684.5L170,682L171.3,678.2L174.1,681.4L174.3,680.7L170.7,676.6L169.1,671.3L169.8,668.4L171.9,667.5L174.1,671.1L173.9,666L171,665L174.3,662.6L173.1,662.5L176.8,660.9L174.4,661.4L174.2,655.3L172.6,660L171,661.4L170.9,660.2L170.3,660.7L168.1,664.7L168,663.1L166.9,663.2L168.8,659.1L169,655L167.6,654.8L169,652.2L167.9,653L167.6,650L169.9,649.4L174,650.5L176.1,653.9L176.9,653.5L174.9,650.3L169.8,648.3L169.2,648.9L167.4,647L167,643.8L171.6,641.7L168.8,641.7L167,639.7L167.1,642.2L166.2,641.2L165.4,634.3L166.7,635.1L166.9,631.9L165.5,633.4L164.3,630L168.6,616.9L168.6,614.1L173.5,605.9L174.6,597.9L176,597L174.1,594.3L174.9,593L172.6,594L172.8,590.6L174.7,588.8L172.8,589.1L170.8,587.1L173.3,586.7L172.5,583.6L169.7,583.8L168.5,585.1L169.1,581.9L167.1,584.2L165.6,583.8L169.9,580.6L165.6,577.9L165.2,575.5L166.9,574.7L164.5,573.9L170.8,571.4L170.9,570.4L165.2,572.4L166.5,569.9L171.9,566.8L173.3,564.9L177.6,564.2L183.5,561.8L184.2,560.6L177.3,563.2L164.5,563.2L163.8,562.2L165.3,557L167.3,553.9L169.8,553.6L171.4,551.9L167.6,552.4L165.3,554.2L163.6,551.2L166.4,544L168.4,543.6L172.2,545.5L174.5,543L177.9,543.6L178.2,542.5L177.7,541.5L172.6,542.6L166.5,540.6L162.5,542.3L162.3,541.2L160.3,541.6L160.1,539.4L161.1,538L159.8,537.8L158.2,541.2L155.3,539.5L152.6,540.1L153.5,541.3L155.3,540L155,541.6L157.4,542.3L157.1,547.8L155.3,550.1L152,551.3L150.4,549.9L150.9,550.9L149.1,550.9L150,551.7L147.4,552.3L151.2,553.1L151.8,555.7L148.3,553.9L149.8,556.2L146.4,555.2L146,556.9L146.9,558.1L151.8,557.9L155.9,564L153.7,569.4L149.1,575L148,579.7L130.2,587.2L128.6,586.9L125.9,589.6L109.2,594.9L100.9,594.1L87.7,585.6L78.7,576.7L71.2,564.7L59.1,552.2L58.3,549.2L56.3,549L52.4,544.9L44.3,532.3L45.9,527.9L49.1,525.8L48.6,528.5L52.8,528.1L53.4,529.2L52,532.4L55.8,533.6L57.9,532.2L62,532.1L63.9,530.8L64.4,528.3L65.5,531.1L66.6,531.5L69.8,530.2L71,528.1L73,529.8L79.2,526.1L86.5,525.7L94,513.7L98.2,511.5L99.4,509.7L99.1,507.2L98.2,506L95.6,507.1L94.9,512.2L92.9,512.4L89.5,509.8L88.4,511.5L86.7,511.3L86,509.8L85.5,512.3L75.7,514L71.9,517.6L67.1,517L54.5,512.7L43.7,505.7L36.1,498.8L35.4,497.5L36.3,496L33.9,496.1L34.4,494.1L35.7,494L33.2,492.1L34,490.6L31.8,490.7L31.6,489.1L30.2,489L32.5,486.7L31.1,485.6L30.6,487.3L29.8,486.7L30.2,482.6L32.3,482.9L33,481.2L38.3,478.1L39.5,476.2L44.7,474.4L38.3,475.5L36.6,477.5L31.1,479.3L27.4,483.6L22.5,483L21.6,481.5L26.1,479.9L23.8,479.3L23.6,476.4L22.6,476.4L24.3,472.7L26.7,470.7L27.9,471.6L28.6,469.8L41.7,470.9L43.6,457.7L45.3,457.9L46.3,461.4L48.3,458.5L51.1,461.1L53.4,460.2L56.6,461.4L61.1,460.8L70.5,461.8L75.2,466.1L83.7,466.8L86.5,465.7L88.7,462L102.6,458.6L104.4,459.7L103.5,462.3L104.3,464.8L109.9,466.2L113.4,464.9L113.5,463L115.6,461.8L118.6,461.9L120.9,460.7L121,459.4L117.8,458.2L117.4,453.8L118.3,451.8L121.2,450.4L116.9,440.5L115.2,432.4L111.7,428.4L109.4,423.5L110.1,413.4L108.1,412L104.3,412.9L97.3,411.7L92.9,404.6L91.5,400.9L92.1,397.2L94.8,392.5L96,381.1L92.8,378.7L84.9,378.4L75.2,372.1L74.1,369.3L77.2,357.9L93.3,342.7L97.5,334.2L105.7,327.4L110.1,326.8L112,327.7L114.6,330.5L116.9,338.1L120.8,339.8L133.9,335.4L144.7,335.2L154.6,332.8L156.5,326.1L164.8,318.5L168.8,308.1L172.2,303.8L191.2,294.5L201.8,277L206.9,262.9L213,260.1L218.9,259L225.6,254.2L225.4,251.5L223,247.3L229.3,242.2L230.2,238.8L233.1,237.1L238.3,229.1L241.2,228.9L249.6,222.2L246.3,221.1L245,219.3L246,213.9L248.9,208.3L245.5,199.2L247,195.2L252.1,190.3L254.8,190.6L256.3,187.6L260.3,187.5L262.5,185.3L266.8,185.7L268,184.2L271.1,183.6L273.2,179.5L269.4,175L263,171.6L259.4,172.2L257.3,171L252.6,171L250.9,166.6L253,157.7L252,157.4L249.4,160.4L247.1,160.6L244.6,159L242.4,159.6L231.4,151.6L230.2,149.8L225.9,149.7L220.4,145.4L221.5,143.6L219.8,141.5L220.2,137.6L219.4,135.5L221.2,133.2L221.5,129.3L219.9,126.7L220.8,123L219.9,120.1L220.5,116.1L218.8,112.4L217.9,102.7L215.8,98.6L217.1,93.4L218.1,91.4L223.5,91.1L225.5,85.3L226.9,83.8L231.4,83.1L235.4,80.8L238.1,76.2L237.7,73.6L239.2,72.6L238.5,71L230.2,67.3L227.1,67.7L226.5,62.1L229.4,59.1L229.2,56.3L218.2,54.9L217.4,53.3L215.2,52.8L210.1,48.2L210.8,44.4L209.1,42.3L202.5,41.8L200.2,43.1L191.7,40.2L194.1,36.2L192.6,33.2L194.3,27.3L197.4,26.7L203.4,22.9L204.3,19.9L206.9,19.6L209.5,16.8L210.6,14.6L210.1,11.7L213.1,10.1L216.9,10.9L220.5,9.7L228.4,11.9L231.7,11.1L234.3,11.9L234.8,9.7L229.7,6.2L229.7,4.8L239.3,8.2L241.1,7.7L242.3,5.2L245.5,5.2L251.6,1.7L254.2,3.4L255.5,0.8L258.5,0L263.3,2.5L264.5,5.4L266.3,3.5L271.6,2.8L279.1,6L281.2,13.3L283.1,13.5L285.5,11.8L290.2,13.6L294.5,17.7L297.3,23.7L302.5,25.2L305.1,29.2L309.6,29.8L312,33.2L319.5,35.6L321.2,40.2L321.1,45.1L322.8,47L328,48.6L330.3,51.7L334,52.9L338.2,52.6L340.4,55.6L341.8,55.2L343.2,61.5L347.5,62.6L351,61.1L354.5,61.8L356.5,58.9L361,59.8L362.9,56.7L371.3,51.6L380.5,47.7L387.6,47.1L392.5,49.1L394.4,47.2L394.1,45.1L397.3,43.8L400.7,44.4L402.5,47.3L410.9,50.5L415.1,51.1L419,49.1L422.2,55.1L427.7,57.8L428.8,62.7L427.5,63.9L426.8,70.5L424.5,74.9L423.7,82.4L421.1,86.6L420.2,92.7L418.6,93.7L414.6,93.3L413,96.7L409.9,97.8L409.5,99.1L410.6,101.2L409.8,102.3L404,101.9L404.8,109.9L403.2,110.8L403.2,113.2L400.3,116.9L391.9,116.6L384.8,118.2L384.6,121L387.4,126.8L388,131.2L384.4,131.7ZM450.6,785.4L450.7,787L449.7,787.4L447.1,784.8L447.5,783.8ZM937.9,1089.2L938,1097L936.4,1097.7L935.6,1100L930.4,1091.1L927.8,1090.5L928.2,1084.1L933.8,1081.5ZM929.6,1076.8L929.7,1078L925.8,1081.3L924.7,1079.3L928.1,1074.1ZM916.4,1055.8L917.7,1058.5L914.4,1058.9L911.9,1056.8L912,1054.9L914,1053.6ZM921.4,1053.7L921.9,1056.4L919.4,1054L920.6,1053ZM920,1052.5L918.7,1054L918,1052.8L919.3,1051.7L917,1050.6L916.4,1048.2L918.3,1045.3L919.4,1045.8L918.6,1048.3ZM904.5,1046L906.2,1046.9L902.6,1046.1L901.8,1042.2L902.7,1041.8ZM921.1,1032.9L922,1035.2L921.2,1037.1L921,1032.2ZM889.4,1009.9L890.5,1013.1L889.4,1014.5L886.8,1013.9L885.7,1011.3L887.5,1008.8ZM876.4,953.2L877,956.6L875.5,958.4L875.3,960L876.5,960.3L875.3,962.5L869.7,962.8L870.6,959L868.7,953.7L870.4,950.7L873.9,948.8ZM877.7,929.1L878.1,930.6L874.8,930.6L876.2,928.6L875.9,925.7L878,927ZM862.3,923.8L863.1,924.7L861.9,926L860.5,923.6ZM889.3,907.7L890.4,909.9L886,907.2L886.1,906.2L888,904.9ZM890.8,899L890.8,902.7L889.3,899.8L889.6,898.7ZM875,871.2L874.1,877.6L873.3,872.4L874,870.7ZM885.5,858.8L886.4,859.3L885.6,867L883.7,868.4L883.1,866.9L882,867.1L882.9,870.6L881.1,870.4L880.4,872.3L883.6,874.5L885.7,887.2L884,891L882.4,889.9L882.7,890.6L880.7,890.8L883.5,894.1L882.4,895.5L883.2,899.1L881.2,902.5L878.6,904.2L880,905.7L878.4,907.3L878.5,911.7L879.2,909.3L880.7,910.7L879.8,917.9L877.3,920.8L878.2,921.5L878.2,919.9L879.9,919.2L878.9,926L875.6,922.9L874.1,918L872.6,917.9L872.5,914.1L870.9,913.3L872,910.3L874,911.3L873.9,912.3L874.2,902.4L875.4,899.2L877.7,900.5L879.5,899.3L878.2,897.4L879.2,896L877,895.4L876.3,893.8L875.7,885L877.7,882.4L876.7,882.1L875.6,877.3L878,874.3L878.4,869.6L877.5,868.3L878.9,861.1L877.9,857.2L880.9,849.8L882.9,848.4L885.2,849.4L885.3,854.2L886.1,853.9L885,856.1L882.6,856.8ZM718.1,565L719.5,566.7L717.8,567.7L716.7,565.8L716.9,564.4ZM690,562.5L692.9,556.4L693.8,560.1L693.1,565.1L690.5,565ZM709.4,553.6L710.5,554.7L710,558.5L707.8,557.2ZM690.7,557.2L690.5,555.2L691.8,553.7L692.2,555.7Z","states":{"Arunachal Pradesh":"M940.1,275.6L942.3,273.7L945.3,275L951,284.9L947.9,286L948.2,287.6L942.6,296.4L945,297.8L950.8,294.6L955.9,294.4L964.3,297.4L967.7,295.3L976.2,300.2L975.7,304.8L978.4,308.2L977.9,311.2L974,312.5L964.9,322.4L964,325.1L966.1,331.2L973.1,338.4L974.4,341.8L971.7,342.4L965.7,339.9L965.1,337.2L960.4,333.7L956,334.3L953.8,336.8L942,339.3L938.1,342.2L934.7,348.6L931.2,350.1L925.3,357.3L922.6,357.8L920.4,362L915.3,364.5L912.9,357L913.8,353.7L911.6,350.7L919.2,346L922.3,340.9L925.3,342L930.8,339.5L934.2,339.5L937,336.1L936.2,333.1L933.6,334.8L932.6,329.3L929.7,327.3L928.9,324.6L928.7,322.9L933.6,314L925.5,314.1L918.7,318.7L912.8,318.9L886.9,332.5L882.9,332.9L879.4,331.2L878.5,332.1L879.6,335.7L867.9,348.8L867.8,352L863.6,356.3L856.8,359L853.3,357.8L841.8,360.1L831.1,356.9L819.4,362.6L811.4,363.8L807.9,357.4L810.4,350.9L808,344.8L796.8,344.7L794.2,342.7L793,339.6L794.6,333.5L792.1,331.1L800.6,332.1L802.1,334.8L804.9,334.8L813.8,328.9L816.1,331.7L818.8,328.9L819.7,329.8L824.7,328.7L829.5,323.2L826,320.4L827.2,318L829.9,315.6L832.1,315.8L834.6,312.8L843.6,309L842.6,305.7L845.5,302.2L846.2,299.1L850.2,296.2L865.6,294.4L867.1,288.3L875,284.3L877.8,280.7L875.1,278.3L875.5,276.4L882.5,273L885.8,269.1L890.2,271.9L890.5,274L899.8,274.3L910.4,277.1L914.1,275.5L915.6,269.1L920.8,269.3L921.3,264.8L933.8,262.4L937.3,266.7L940.4,265L941.4,265.7L940.4,268.6L936.1,271.2L937.2,277.8Z","Sikkim":"M706.8,356.4L703.2,359.4L701.9,362.8L695.7,362.1L690.4,365.8L681,363.8L678.1,360.4L678.3,352.1L682.2,341L682.2,338.4L679.9,336.3L680.4,334.7L688.8,333L695.5,328.1L702.5,331.2L704.5,336.6L701.5,348.8L702.8,353.3Z","West Bengal":"M702,362.8L705.2,364.5L706.3,370L707.3,368.7L709.7,371L711.9,370.9L714.5,374.1L722.4,372.4L725.8,374.3L730.5,374.5L732.1,377L739.6,376.2L741,383.1L739.5,390.4L736.8,394.8L734.2,396.2L734,394.9L732.7,395.1L731.2,398L732.7,401.1L730.2,404.6L729.3,403.5L724.1,403.7L717.1,399.1L715,394.2L715.5,391.9L710.9,388.7L709.7,388.6L708.8,391L713.9,395.2L711.8,396.1L708.4,394.4L706.3,396.1L704.2,394.1L701.5,395.2L702.4,392.1L699,388.5L692.7,385.5L692,382.8L690,389L690.6,388.1L694.5,388.7L695.9,392.3L691.7,394L690,398L685.4,400.7L683.3,408.7L684.9,414.1L689.2,413.3L698.7,423.4L703.6,424.4L706.6,422.9L709.3,428.9L714,430.8L712.3,434.8L696.4,434.9L696.1,439.9L693.1,446.6L690.8,446.5L688.9,444.2L686.1,445.4L686.8,448.4L683.5,455.4L685.6,457L686.6,460.3L699.2,466.7L703.8,467.2L705.3,465.5L708,467.2L708.5,469.5L706.3,472.2L706.3,474.5L708.1,476.3L708,479.8L703.4,483.6L702.7,490.8L709,497.1L710.7,496.2L708.5,502.8L709.2,505.4L717.4,506.2L714.3,511.2L714.2,515.2L718,519.8L716.9,523.2L718.8,528.8L717.9,530.2L720.5,533.6L721.6,540.4L723.7,543.5L722.6,546.3L723.7,552.2L721.9,552.9L719.1,550.7L718.4,551.4L722.4,555.4L725.3,563.2L722.4,564.5L718.8,563L717.7,559.4L717,564.1L715.7,564.2L715.8,561.7L714.7,563.5L715.5,565.6L714.4,566.7L712.5,566L711.5,556.5L713.3,550.5L711.7,547.4L713.2,545.8L711.2,547.1L712.1,550.1L711.1,552.6L709.1,552.7L709.1,546.8L710.4,543.9L709.6,543.2L707.2,556.3L707.3,559.2L709.6,559.9L708.1,566.5L706.7,566.4L706,568.3L705.1,567.2L706.1,558.4L704.6,552.8L704.2,564L702.3,565.8L701.6,562.2L699.8,562.3L699.4,565.7L696.9,558.8L698.7,566.3L697.2,567.7L694.8,564.6L695,558.6L692.8,553.1L695.1,548.7L694.3,546L687.6,543.1L684.5,536.6L686.1,543L691.9,545.1L693.1,548.3L689.3,551L687.4,557.2L683.7,561.2L678.3,564.9L670.7,566.8L668.7,561.1L662.3,559.2L660.4,554.8L658,554.2L655.1,556.8L652.8,550.6L644,547.2L643,546L648.3,542.4L643.5,536.3L644.9,534.7L644.3,533.5L639.9,532L638.9,529.3L632.5,525.7L632.6,520.2L635.4,518.6L624.2,517.8L617.9,512L615.2,512.5L612.8,508.3L614.7,503.3L613.1,503.1L612.3,501.1L617.9,499.8L618.4,496.4L619.8,496.4L622.3,497.2L622.6,500.4L627.3,501.5L631.6,495.4L644.5,490.9L644.8,486.8L647.2,483.9L653.7,487.2L656.6,487.3L655.6,485.5L658.5,485.8L660.3,482.3L658.4,479.5L659.1,478.5L660.7,478.1L661.8,480L665.5,479.3L667.3,474.7L668.9,475.6L670,473.4L672.4,472.8L671,470.5L674.1,467.9L676.4,461.3L675,458.2L677.9,458.1L679.5,456.5L678,451.9L676.3,450.7L677.3,450.5L678.4,445.8L676.9,441.3L674.5,439.1L674.2,436.6L676.3,432.7L673.6,427.5L679.7,423.1L683.5,424.5L682.3,417.7L673.6,410L674.7,406.3L679.1,401.1L689.5,393L686,386L682.1,386.2L684.3,380L683.8,374.9L677.3,365.8L677.7,361.6L678.1,360.4L681.4,364.1L689.9,365.8L694.9,362.2ZM718.1,565L719.5,566.7L717.8,567.7L716.7,565.8L716.9,564.4ZM690,562.5L692.9,556.4L693.1,565.1L690.5,565ZM709.4,553.6L710.5,554.7L710,558.5L707.8,557.2Z","Assam":"M739.6,376.2L748.3,374.6L749.7,371.5L754.5,369.1L763.2,372.5L767.4,372.7L778.6,370.6L786.3,371.1L789.6,367.4L791.4,367.2L794.1,369.6L799.4,369.1L803.3,366.7L804.7,368.6L806.5,365.8L810.1,366.3L811.4,363.8L819,362.8L830.4,357.1L834.9,357.1L841.8,360.1L853.3,357.8L856.2,359.1L863.6,356.3L867.6,352.6L867.9,348.8L879.6,335.7L878.5,333.2L879.2,331.3L882.9,332.9L888.5,332L912.2,319.1L916,319.5L925.5,314.1L933.4,313.2L928.4,323.9L929.3,326.7L932,328.7L933.1,334.7L935.4,332.9L937.3,335.5L934.5,339.2L926,342L921.6,341.3L919.2,346L907.2,354.8L903,355.1L899.1,361L889.9,366.5L886.5,373.2L883.8,371L881.2,378.4L876.5,385.3L876.6,394.3L875.5,396.3L870.2,398.8L870.8,395.1L869.1,394.2L867.2,395.3L867.4,398.2L856.9,410.1L860.5,414.7L861.1,419L855.8,429.3L856.4,431.3L854.4,437.4L851.9,437.9L850.3,452.5L843.8,454.8L841.1,450.8L837.1,460.1L832.4,464.5L830.6,461.3L824.1,460.8L824.5,455.3L823.5,452.3L820.8,450.4L822.6,441.5L821.9,437.4L827.3,439L830.4,437.7L830.4,435.3L827,433.2L830.7,428.6L840.1,423.6L839.6,420.4L836.1,416.7L832.2,414.8L834.9,410.1L832.3,411.2L824.6,405.2L818.2,408.6L817.4,403.8L818.7,400L817.2,398.2L819.8,393.9L808.8,396.4L804.4,395.1L800.3,401L798.4,397.2L794.5,402.7L796.2,402.4L790.9,404.9L787,409.3L785.8,408.3L785.5,404.8L780.1,406L779.7,403.3L778,402.2L767.2,403.4L765.8,402.2L763.7,404.3L763.8,401.8L758.8,400.8L750.4,403.4L746,408.7L744.9,412L746.9,417.3L744.3,418.5L743.5,421.7L740.9,423.1L741.3,415.9L739.2,409.5L740.5,406L739.2,404.6L740.2,403.9L734.2,396.2L736.5,395.3L739.5,390.4L741,383.1Z","Uttarakhand":"M425,244.9L440.2,250.6L443,253.9L449.2,256.3L449.8,258.5L445.7,258.4L441.2,264.9L436.8,267.4L433.3,272.9L429.9,274.6L430,281L424.9,287.2L427.1,291.8L426.3,295L425,294.7L425.1,297.8L422.3,298.4L421.5,302.7L419.1,305.5L420,310L417.1,312.2L414.6,309.6L413,309.6L412,306.9L400.1,307.9L398.3,304L391.4,300.4L387.7,296.7L383.2,298.3L381.7,294.3L377.1,291.7L383.5,287.1L374.7,282.4L369.5,275.5L365.5,273L361.7,267.1L359.7,267.1L360.6,274.4L359.2,277.1L357.6,277.8L352.8,275.2L348.8,277.5L346.2,266.4L349.2,260.1L352.6,257.1L343.9,250.3L340.9,249.9L348.9,245.4L346.7,242.8L347.4,240.6L345.6,235.8L348.4,232L347.1,228.8L348.8,228.4L348.6,227L352.9,222.1L356.4,221.9L365.1,217.5L371,220.4L379.7,220.9L382.6,224.1L385.5,224.2L386.5,222.6L383.8,218.8L389,211.7L394.3,216.6L394.6,219.3L399.7,228L404.5,230.9L413,230.3L420.2,236.8L423.6,236.8L425.3,238.7L423.8,241.8L423.9,245.1Z","Nagaland":"M915.3,364.5L914.4,363.8L911.9,365.7L909.2,371.5L910.2,379.7L912.1,384.8L914.3,386.6L909.7,392.6L910.8,398.4L904.2,407.6L898.9,410L896.7,408.9L896.7,401.7L889.2,408.8L885.4,409.7L879.2,408.2L870.9,409.7L872.4,412.8L866.8,421.6L861.1,419L860.5,414.7L856.9,410.1L867.4,398.2L867.2,395.3L870,394.2L871,396.1L870,398.3L871.1,398.6L875.1,396.8L876.7,394L876.4,386L881.4,377.9L883.8,371L886.5,373.2L890.2,366.1L899.1,361L903.7,354.5L906.8,355.1L911.3,351.1L913.8,353.7L912.9,357Z","Manipur":"M900.1,410.1L897.7,419.3L902.4,421.2L903.5,425.3L900.5,435.8L898.2,437.5L892.1,452.4L888.4,469.5L880.8,467.2L877.2,467.7L873.9,465.4L865.6,467.8L862.3,463.8L858.8,466.3L857.8,464.5L853.4,465.6L849.9,464.2L850.8,456.1L849.7,453.1L851.6,446.7L851.6,439L852.7,437.3L854.4,437.4L855.8,429.3L861.1,419L866.7,421.9L872.4,412.8L870.7,411L871.9,409.2L889.2,408.8L896.4,401.8L896.1,407.7Z","Mizoram":"M860.3,465.5L863.6,476.1L865.8,479.3L865.5,497.8L862.5,503.1L858.4,501.8L859.7,507.9L856.8,512.1L858.2,520.7L861.5,530.1L860.2,531.6L860.7,533.2L856.7,533.2L855.3,541L853.3,540.1L852.9,541.9L845.4,535.7L844.7,540.7L842.3,542.4L837.4,516.5L834.6,510.3L832.2,508.5L830.4,499.7L830.6,493.3L826.6,484L826.7,475.6L828.2,474.4L826.3,461L830.2,460.6L831.2,464L833,464.3L836.7,460.3L840.5,451.3L841.5,451.2L844.3,454.8L849.7,453.1L850.8,456.1L849.3,463.8L854.3,465.6Z","Tripura":"M826.6,480.5L824.1,482.1L822.9,479.8L818.8,483.5L815.8,480.6L816.6,488.9L811.9,493.9L810.6,497.5L812.3,505L806.2,509.9L804,508.2L801.5,501.5L798.9,498.8L797.9,499.4L798.7,506.1L796.7,504.9L795,496L789.6,486.7L790.3,483.9L789.2,483.5L791.3,480.7L791.3,475.7L793,472.7L795.1,472.2L795.7,468.4L802.2,468.3L803.4,467.6L804.1,464L807.4,465.7L807.3,463.1L809.7,462.9L812.6,465L812.8,459L814.6,458.8L814.4,457.3L818.9,456.3L820.5,450.3L823,451.6L824.5,455.3L823.7,460.2L827.4,462.7L828.1,474.8L826.6,475.9Z","Meghalaya":"M826.9,432.8L814.9,427.3L805.4,428.5L801.1,430.4L788.5,428.6L775,431.7L772.2,430.9L759.9,432.5L744.5,428.1L742.1,428.8L740.7,424.5L743.6,421.3L743.7,418.8L746.9,417.3L744.7,412.4L745.7,409.1L750.4,403.4L758.4,400.8L762.8,401.1L763.8,401.8L763.5,404L765.8,402.2L767.2,403.4L770.6,402L777.6,402.1L779.3,403.1L779.8,405.6L784.9,404.4L787,409.3L790.9,404.9L796.2,402.9L794.4,402.9L798.4,397.2L800.3,401L804.4,395.1L808.1,396.4L819.5,393.8L817.2,398.6L818.4,399.3L817.8,408.1L825.1,405.3L832.1,411.1L834.9,410.1L832.2,414.3L839.2,419.2L840.3,423.1L835.2,426.6L832.4,427Z","Punjab":"M271.1,183.6L273.1,178.7L271.4,176.8L275.8,176L277.8,178.2L280.1,175.6L289.5,171.2L290.7,173.8L284.3,179.2L281.5,179.9L281.1,182.2L282.4,183L280,186L288.6,190.3L290.6,193.2L291.7,195.4L290.3,196.6L297.9,215.2L301.3,215L302.3,212.2L304.1,211.6L306.3,216.2L311.5,218.8L311.3,226.2L318.1,234L313.6,236.4L319.5,241L320,249.4L318.7,251L317.5,248.6L314.3,248.7L313.8,251.8L308.1,255L311.2,257.4L307.7,260.9L305.5,260.4L303.5,257.1L303.1,259.3L297.3,259.1L298.6,260.2L296.3,265.7L297.8,268.2L292.1,272.3L288.5,273.1L284.1,269.6L280.9,271.7L273.1,270L267.9,276.3L268,278.2L265.8,278.8L264,274.4L265.8,272.1L265.4,270.5L264.4,268.8L263.4,270.2L262,269.2L261.8,265.2L259.3,267.1L253.4,262.9L247.1,265.1L239.3,263.1L223.5,261.6L226.6,254.6L224.8,249.9L222.6,248L229.3,242.2L229.8,239.5L233.1,237.1L238.3,229.1L241.5,228.6L249.6,222.2L245,219.3L245.7,214.8L248.9,208.3L245.5,199.2L247,195.2L252.1,190.3L254.1,190.7L256.3,187.6L260.3,187.5L262.5,185.3L266.8,185.7Z","Rajasthan":"M142,335.2L154.6,332.8L156.5,326.1L164.8,318.5L168.8,308.1L172.2,303.8L191.2,294.5L201.8,277L206.9,262.9L218.9,259L226.4,253.9L223.5,260.7L224.4,261.8L243.4,263.8L244.4,266.7L241.3,270.5L246,271L244.8,277L245.7,280.8L243.4,282.1L245.2,286L252.4,284.2L260.7,290.6L268,288.6L268.7,291L270.4,290.4L270.4,296.2L274.2,300.6L273.1,302.2L276.1,313L281.7,320.8L286.1,322.7L291,329.8L291.3,331L289.7,330.1L286.9,332.2L287.7,333.7L289.6,333.2L287.7,338.3L286.4,338.5L287.9,342.5L295.1,343.4L293.8,335L299.3,335.3L298.3,330.2L303,331.2L304.1,332.7L303,334.8L305.2,335.9L306.3,338.5L309.5,337L309.4,334.6L316.4,329.3L319.1,332.8L317.6,349.8L322.9,347.3L322,344.9L329.8,345L331.4,354.1L334.7,360.2L339.5,362.7L341.5,367.4L336.3,371.6L343.4,374.8L333.7,378.9L332.7,382.4L343.4,377.3L351.7,378.6L353,380L356,377.1L360.5,378L358.3,379.7L359,381.6L355.4,383.2L354.3,386.8L349.5,387.2L343.3,392.6L330,398.3L326.2,402.3L323.4,402.4L316.2,407.3L310.5,413.6L307.6,413.5L303.2,417.4L301.8,421.2L302.9,427L303.8,430.3L307.4,433.4L315.6,436.1L324.9,434.9L327.9,431.5L330.4,432.7L330.7,442.7L318.5,444.2L313.2,446.9L314.3,451.1L310.9,453.6L313,456.1L318.4,458.5L319.8,462L319,464.4L314.9,465.8L313.5,463.2L311.6,463L311.5,470.7L314,475.5L312.9,477.5L309.7,477.9L306.5,475.5L306.6,472.5L301,475.9L299.8,474L291.5,472.9L289.6,470.7L288.1,478.3L284,481.2L283.1,484.7L277.6,487L274.9,485.8L274,489.9L270.4,489.3L266.9,483.3L268.2,481.1L271,482.7L275.3,482.4L277.8,478.9L275.8,476.5L277.8,472.2L275.7,467.3L276.8,464.8L278.8,465.6L280.4,464.2L278.6,456.7L276,454.3L266.5,456.8L258.4,455.7L258.1,449.6L261.7,451.7L265.4,449.7L260.1,449L262.4,448.4L262.8,443.9L256.5,444.2L255.2,449L251.3,450.4L245.9,447.9L246.2,452.3L250.9,453.2L250.6,455.9L247.7,457.5L244.5,453.1L244.5,456.9L241.8,462.8L246.2,465.1L242.1,471.8L246.7,473.2L247.5,477.5L249.7,480.4L247.3,487.1L248.2,493.3L244.1,499.9L238.2,502.3L233.7,507.2L240.2,511.9L231.8,515.4L227.3,515.8L223,511.1L220.1,511L219.5,507.7L215,503.9L213.1,504.7L209.4,500.7L204,500.5L203.2,493.5L200.5,494.4L200.2,490.5L195.7,487.5L196,484.1L198,480.8L196.1,475.8L192.6,478.9L187.8,473.4L188.2,468.5L192,465.5L187.9,464.2L187.7,460.6L185.2,461L183.4,464.7L181.3,465.7L175.4,464.3L173.6,461.4L169.3,459.5L166.9,462.4L165.8,459.1L160.5,456.4L163.1,455.2L162.7,454.3L157.8,454.4L154,451.5L150,453.1L147.5,452L146.5,453.4L137.2,451.2L126.8,452.5L121,450L116.9,440.5L115.2,432.4L109.4,423.5L110.1,413.4L108.1,412L104.3,412.9L97.3,411.7L92,402.8L92.1,397.2L94.8,392.5L96,381.1L92.8,378.7L83.6,377.8L74.3,370.8L76.2,360.6L78.8,355.7L88.2,348.2L94.2,341.7L97,334.8L105.1,327.8L108.8,326.7L112,327.7L114.6,330.5L115.8,336.2L118.5,339.3L123.5,339.4L133.9,335.4Z","Gujarat":"M118.2,462.2L121,459.4L117.8,458.2L117.4,453.8L121,450L126.4,452.4L137.2,451.2L140.1,452.5L144,452L145.8,453.6L147.5,452L150,453.1L153.4,451.5L157.8,454.4L163,454.4L160.7,455.5L161.1,457L165.6,458.9L166.6,462.2L170.3,459.8L173.6,461.4L175.4,464.3L181.3,465.7L183.1,465.1L185,461L188,460.7L188.3,464.6L192,465.9L189.3,467L187.2,470.9L187.9,473.7L192.6,478.9L196.1,475.8L198.1,481.8L196.2,483.3L195.6,487.1L200.5,491.1L200.1,494.1L203.9,494.5L203.8,500L206.4,501.4L209.4,500.7L212.5,504.5L214.2,503.9L219,507.3L220.6,511.4L222.5,510.9L226,514.7L227.8,522.1L230.7,523.5L227,531.2L219.3,535.3L216.1,535L218.6,538.7L223,539.5L220.8,541.8L216.7,541.9L216.7,545.7L218.8,550.6L218.4,555.4L207,560L207.8,566L205.3,567.8L207,570.8L217.9,569.5L223.3,569.7L223.6,570.8L221.5,572.6L214.3,573.5L209.9,579.4L206.8,579.3L202.6,583.5L197.6,582.3L207.7,590.4L209.1,598L205.3,603.3L202.1,605.3L199,605L193,599.3L190.6,601.4L193.3,606L189.8,611.5L190.6,615.6L189.4,618.9L186.3,618.2L184.3,620.9L182.6,620.9L182.8,619.1L181.1,618.4L179.2,619.9L178.2,617.9L181.4,614.9L179.7,612.7L173.3,615.7L175,619.7L167.6,621.6L168.6,614.1L169.8,611.6L173.5,609.3L174.6,597.9L176,597L174.1,594.3L174.9,593L172.6,594L172.8,590.6L174.6,589.5L170.6,586.5L173.5,586.3L172.5,583.6L168.5,585.1L169.1,581.9L167.5,584.1L165.6,583.8L169.4,580.6L167,577.7L166,578.4L165.2,575.5L166.9,574.7L164.5,573.9L170.2,570.9L165.2,572.4L166.5,569.9L173.3,564.9L184.4,560.9L178.1,563.1L164,563L165.3,557L167.3,553.9L171.4,551.9L165.3,554.2L163.6,551.2L166.4,544L172.2,545.5L174.5,543L177.9,543.6L177.7,541.5L172.6,542.6L165.8,540.8L163.2,542.5L160.2,541.1L160.7,537.4L158.2,541.2L155.3,539.5L152.6,540.1L153.5,541.3L155.3,540L156.1,542.3L157.4,542.3L157.1,547.8L155.3,550.1L152.4,551.3L150.4,549.9L150.9,550.9L149.1,550.9L150,551.7L147.8,552L151.2,553.1L151.8,555.7L149,554.1L148,554.5L149.8,556.2L146.4,555.2L146,556.9L151.8,557.9L155.8,564.6L153.7,569.4L149.1,575L148,579.7L114.7,593.3L106.4,594.9L100.9,594.1L87.7,585.6L78.7,576.7L71.2,564.7L59.7,552.8L58.3,549.2L56.3,549L49.5,541.2L44.3,531.4L45.9,527.9L49.1,525.8L48.6,528.5L53.3,528.6L51.9,531.7L53.2,533.8L62,532.1L64.1,530.3L63.9,528.2L66.6,531.5L70.3,529.7L71,528.1L73,529.8L79.2,526.1L86.5,525.7L94,513.7L98.2,511.5L99.4,509.7L98.8,506.7L95.6,507.1L94.6,512.4L91.8,512.2L90,510.3L87.5,511.4L85.8,510.5L85.9,511.8L74.8,514.5L71.9,517.6L67.1,517L54.5,512.7L43.7,505.7L37.2,500.3L35.4,497.5L36.1,496.9L33.9,496.1L34.4,494.1L35.7,494L33.5,492.3L33.6,490.5L30.4,489.4L32.3,486.3L30.9,485.3L30.6,487.3L29.8,486.7L30.9,482.3L32.3,482.9L32.2,481.5L38.9,476.8L44.7,474.4L32.7,478.6L27.1,483.6L21.3,482.2L26.1,479.9L23.8,479.3L23,475.5L26.7,470.7L27.5,471.8L28.6,470.1L41.7,470.9L43.6,457.7L45.3,457.9L46.7,461.1L48.7,458.5L51.1,461.1L53.4,460.2L56.6,461.4L70.5,461.8L77,466.4L85.2,466.6L88.7,462L102.6,458.6L104,458.7L103.6,463.7L105.5,465.5L109.9,466.2L113.2,465.2L112.9,463.7L115.6,461.8Z","Himachal Pradesh":"M367.9,172L370,175.8L370.1,182.6L379,193L376.7,199.5L378.2,203.7L381.2,206.2L377.4,209.7L379.3,212.2L378.7,217.2L383.2,218.2L386.5,223.8L382.6,224.1L380.4,221.2L371,220.4L365.1,217.5L356.4,221.9L352.9,222.1L347.6,228.7L348.4,232L345.6,235.8L347.5,241.6L346.7,242.6L348.9,245.4L341.9,248.7L341.4,250.5L329.8,247.1L327.2,243.6L327.9,240.1L326.8,237.9L323.6,236.1L320.4,231.2L314.6,229.5L311.6,226.7L311.7,219.6L310,216.9L306.3,216.2L304.1,211.6L302.3,212.2L301.1,215.4L297.2,214.4L290.4,196.9L291.6,196L290.6,193.2L288.6,190.3L279.9,186.3L282.4,183L281.1,182.2L281.2,180.2L290.5,174.5L288.8,170.6L291.2,167L291.1,161.6L288,155.5L289.3,154.8L292.2,156.6L301.5,150.7L303.4,147.6L311.2,144.7L318.2,146.6L327.9,155.6L335.9,158.8L348,154.1L351.8,158.9L356.3,168.8L367.2,163.1L368,166.8L365.5,169.4L364.5,173.3Z","Bihar":"M668,391.7L674.6,389.5L679.8,392.5L682.1,386.2L685.6,385.7L688.3,389.4L688,391.3L689.6,392.7L675.8,404.5L673.6,409.2L677.8,414.8L681.9,417.3L683.5,424.5L679.3,423.5L673,428.1L676.3,432.3L674.6,435.1L665.8,431.5L662.2,436.9L658.4,437.3L657.8,441.1L655.1,441.6L653.3,443.9L651.4,458.7L647.2,458.3L646.3,461.2L641.6,459.5L639.9,461L636.1,460.7L633.4,463.4L631.5,469L626,465.7L626.6,462.1L620.8,460.6L617.9,454.9L613.5,456.6L610.7,454L607.9,454.2L605.1,458.6L605.4,461.6L601,464.2L593.3,464.8L589.3,467.2L586.9,470.4L586.6,469L580.6,470.3L576.8,465.2L572.5,469.5L570.1,469.2L566.6,472.5L560.8,467.5L560.4,464.4L554.3,466.6L550.9,460.6L547.6,464.2L540.2,465.7L535,464.9L534.3,457.1L528.8,452.9L528.8,448L527.4,445.5L528.9,439.6L545.7,428.7L553.9,420.5L556.2,420.7L556.4,422.8L558.4,423.8L560.1,422.8L559.9,419.9L562,419.4L566.5,421.5L569.3,418.2L561.3,412.8L557.6,413.3L548.3,402.7L554.2,400.8L554.8,396.4L549.1,393.6L546.2,394L545.9,391.6L550.5,390L551.7,387.1L561,387.2L561.1,386.2L556.7,383.2L555.9,378.4L553.1,378.8L550.5,377.1L546.3,369.2L546.1,366.3L542.9,362.6L543,358.4L548,358.3L551.5,355.5L557.2,360.4L566.6,361.9L569.4,366.4L568.5,372.5L574.8,373.3L582.3,379.2L586.2,378.8L587.3,382.1L590.4,382.8L600.4,378.2L603.4,379.7L604.4,385.4L608.8,388.4L614.1,385L620.5,387.3L623.7,386.3L636.8,392.8L640.9,391.9L647.9,386.4L650.3,392.7L654,392.4L656.8,394.5L660.4,391.4L666.1,392.9Z","Uttar Pradesh":"M504.5,349.7L507.2,357.1L519.6,358.7L523.8,362.5L526.4,361.8L527.8,357.6L530.9,357.6L544,362.4L550.1,376.6L553.1,378.8L555.9,378.4L556.2,382.5L561.3,386.7L551.9,387.1L550.3,390.3L547.6,391.9L546.1,391L546.7,394.3L549.4,393.8L554.5,396L554.9,400.1L548.3,403L557,412.8L561.3,412.8L564.1,415.3L566.6,415.5L569.3,418.7L565.7,421.5L562,419.4L559.9,419.9L560,423L558.9,423.7L556.9,423.4L555.1,420.1L553.9,420.5L545.7,428.7L528.4,440.2L527.5,444.7L528.6,452.5L534.5,457.8L534.4,465L530.6,466.1L532,471.8L524.3,486.6L515.3,487.6L510.8,484.8L506.9,479.1L509.4,472.7L508.4,464.4L510.9,463L507.6,458.9L503.5,459.8L498,458.7L497.4,461.7L494,461.9L494.6,460.2L493.1,459.3L492.5,456.1L491,457.4L490.2,454.2L488.1,455.6L482.7,453.5L479.8,451.5L478.4,447.7L474.9,447.8L469.5,445.4L468.3,441.4L465.3,442.4L465.7,444.7L464.4,445L461.7,442.8L458.6,442.6L456.7,449.8L453.9,452.2L450.8,450.1L442.7,449.2L445.6,441L440.2,443.1L441.5,445.6L438.4,446L436.2,443.3L435.3,445L432.8,444.5L434.2,446.8L433.3,448.2L431,446.5L431.1,447.9L427.7,448.4L426.4,445.6L431.2,442.6L430.9,440.3L428.3,438.5L427.1,434.1L424.3,433.7L412.6,439.8L413,442.3L411.4,443.9L402.4,442.3L400.3,444.9L398,443.4L396.3,446.1L395.5,444.1L399,438.3L394.5,439.6L394.8,435.4L393.2,437.4L393.4,442.7L385.3,442.2L385.9,439.5L384.5,438.3L383.6,440.3L380,441.6L383.2,433L381.6,432.4L381.3,429L379.1,433.2L378.2,433.2L377.8,430.1L375.8,430.2L375.3,435.8L371.3,433.3L368.5,437.8L371.6,443.5L372.5,449.8L375.2,454L375,461L379.5,461.7L381.4,466.9L383.5,468L383,470.3L377.2,477.1L366.8,469.9L365,473.3L362.7,473.6L362.1,469.5L358.6,465.9L360,462.8L359.8,459.5L357,453.6L362.5,447.5L363.5,441.5L360,433.5L363.4,428.6L376.3,425L376.1,419.7L383.1,408.8L382.8,403.1L386.8,399.6L386.6,396L382.9,386.7L375.6,382.8L370.8,384.2L363.1,380.4L359.6,381.6L358.1,380.2L360.4,378.4L358,377L355.6,377.3L353.2,379.7L342.9,377.5L333,382.9L333.2,379.4L343.4,374.3L336.7,372.1L341.5,367.4L339.5,362.7L334.7,360.2L330.9,351.6L329.8,345L335.6,342.3L337.8,339.1L336,336.4L338.2,329.3L336.2,326.6L337.2,323.7L331.8,319L331.5,312.1L328.2,307.8L328.7,304.8L326.3,296.7L326.7,286.7L324.5,285.6L325.5,283L324,280.8L325.1,277L328.2,271.7L329.6,266L340.9,254.6L342.6,250L343.9,250.3L352.6,257.1L349.2,260.1L346.3,265.7L347.1,273.5L348.8,277.5L352.8,275.2L357.6,277.8L359.2,277.1L360.6,274.4L359.3,267.9L361,266.8L374.7,282.4L383.1,286.4L381.5,289.3L376.9,291.4L381.7,294.3L383.2,298.3L387.1,296.6L390.1,298L395.4,303.4L397.8,303.4L400.1,307.9L412,306.9L413,309.6L417.1,312.2L421.6,309.7L433,318.2L434,314.6L435.9,314.5L443.1,320.3L445.6,320.7L446.5,322.5L455.6,325.9L459.9,333.9L463.7,333.7L465.5,336.6L477.9,344.4L483.5,342.1L495.7,350.6Z","Andhra Pradesh":"M450.6,785.4L451.3,786.3L449.7,787.4L447.1,784.8L447.5,783.8ZM426.1,869.6L421.6,861.9L421,865.6L419.7,863.1L418,865.6L420.1,869.6L424,870.5L424.2,871.9L420.1,871.6L417.8,868.7L418,870.3L414.8,874.2L411.5,876.7L407.3,877.6L408,880.3L405.1,879.7L404.5,877.7L401.7,878.2L396.9,875.9L395.4,879.8L390.9,883.6L389,882.9L385.3,886.7L382.7,887L378.6,884.8L376.4,886.8L374.9,885.2L370.4,885.9L367.5,887.9L364.8,896.3L361.9,897.4L359.8,901.2L354.5,900L352,896.8L352.6,893.3L355.5,893.1L356.8,891L360.7,892.9L358.8,889.9L362.5,884.8L364.5,878.2L357.8,876L357.1,866L350.8,865.6L346.4,862.9L347.6,862.1L347.2,856.1L345.6,855.1L341.9,856.7L341.1,855.5L342.4,852.7L337.3,852.8L336.8,855.5L332.5,859.4L330.5,858.7L326.3,861.4L324.2,860.8L322.7,856.7L314.3,854.8L314,853.8L312.2,855.2L312.4,859L307,858.1L308.9,853.6L304.3,844L306,843L307.8,844L308.4,847.3L313,850L318.4,849.8L322.4,854.4L320.9,846L322,844.3L325.5,843.6L325.5,839.9L322.9,838.1L322,841.6L317.3,838L314,837.5L311.1,841.6L305.6,840.5L305.9,838.5L303.9,835.8L306.6,833.1L303.2,832.3L299.9,827.2L303.1,815.7L299.8,813.7L301.2,809.5L311.3,812.9L314.2,808.4L313.5,801.9L310.7,799.8L308.9,794.7L309.9,794.6L310.5,789.5L312.9,787.9L311.2,785.2L312.9,779.4L318.4,777.5L334.6,780.8L342.3,780.3L348.7,783.3L354,779.1L354.4,775.9L356.9,776.3L363.4,774L373.7,776.3L375.4,775.1L375.7,772L377.7,772.2L381.9,768.5L388.2,769.3L389.4,765.6L388.9,759.2L391.2,756.6L408.4,751.1L411.6,751.9L414.6,754.8L419.1,747.7L416.6,745.9L416.9,744.7L421.9,740.3L425.4,740.3L430.3,747.1L437.5,748.8L437.1,743.6L430,742.1L430,738.9L432.9,739.9L434.1,737.2L437.2,736L440,738.2L446.5,739.2L449.1,734.1L465.8,727.5L468,725.6L471.5,715.2L478.5,710.4L480.2,706.6L487.7,702.7L494.7,704.4L497.4,702.6L498.5,698.4L497,696.6L501,685.4L503.4,685.3L504.5,689.5L506.8,691.8L506.4,694.8L508.5,695.6L514.5,688.1L517.6,690.8L521.6,689.9L523.7,684.5L521.6,681L524,677.1L525.8,675.6L529.5,675.6L534.2,672.3L530.8,667.6L531.6,666.9L536.1,668.1L536.2,664.7L538.6,666.3L542,662.6L545.6,668.8L546.6,666.5L548.2,666.6L551.9,673.7L561.6,674.1L567.4,672.5L571.1,668L571.2,665.1L578.1,662.6L579.4,659.9L581.6,660.4L581.8,661.5L579.9,661.7L581,663.8L578.6,667.9L570.4,679.1L564.2,683.7L564.9,684.5L567.6,682.5L560.9,688.9L559.6,692.1L542.5,701.7L533.2,713.9L531.5,714.9L529.9,714L531.7,715.6L528.8,717L528.7,718.9L511.7,727.8L500.2,736.1L495.6,743.4L495.7,745L498.2,746.3L499.1,746.4L498.9,742.4L499.6,744.1L498.7,752.6L494,758.7L477,766.2L470.7,764L466.3,765.3L465.7,763.7L462.8,764.3L460.8,765.6L457.2,778.4L451.7,783.5L452.4,785.5L448.3,782.6L448,776.7L447.8,781.7L444.9,788.3L443.8,782.1L439.8,781.5L430.3,785.3L426.2,788.9L419.5,803.4L418.2,811.2L420.1,825.2L423,830.5L422.4,838.8L417.8,843.9L421,843.1L421.5,850.5L425,858.9L424.3,863.5ZM494.9,751.1L494.5,750L493,751L495.5,752.1L497.4,751.1Z","Odisha":"M670.7,566.8L658.5,571.3L650.6,580.8L650.1,587.2L654.7,597.1L651.7,598.1L655.5,599L655.6,600.8L654,601.1L655.9,602L657.5,600.9L647.9,609L647,613.4L649.3,612.5L649.5,610.8L650,611.6L646.4,615.8L648.2,615.3L639.5,620.5L636.2,626.6L637,627.3L629.6,624.7L628.2,622.7L628,624.4L635.7,628.6L605.4,640.7L604.4,640.7L604.3,638.9L608,638L608.2,632.9L603.8,632.3L596.4,638.4L592.6,646.1L593.4,647.9L597,645L596,644.5L597.4,641.4L602.8,640.9L601.1,643.3L600.2,642.6L600.4,644.1L608.7,639.7L595.3,648L582.3,661.4L579.4,659.9L578.5,662.2L571.9,664.9L571.3,667.8L566.2,673.2L551.9,673.7L548.2,666.6L546.3,666.9L546.4,669.1L541.1,662.1L538.1,666.6L536.9,664.4L536.2,667.7L531.3,667L533.7,672.7L527.6,676.5L525.4,675.7L521.7,680.3L522.4,683.9L523.4,683.8L522.2,689.5L517.6,690.8L516.9,689.1L513.7,688.2L513,691.3L508.3,695.6L506.3,694.5L506.7,691.5L503.9,688.6L503.5,685.4L501.3,685.1L497.2,696.2L498.5,698.4L497.4,702.6L494.3,704.4L487.7,702.7L471.7,711.8L465.2,711.5L465.2,709.1L467,708.8L468,705.9L470.3,694.8L477.1,691.2L484,683.8L482.7,681.1L491,676.2L493.4,670.7L493.6,666.7L490.8,658.7L491.2,652.3L487,649.3L486.9,640L479.5,634.3L480.7,629.8L483.1,627.6L486.1,630.5L488.3,629L493.4,632.5L496.4,637.3L497.7,635.3L501.9,635.6L505,636.4L506,639.3L509.9,636.5L509.2,630.7L506.1,631.1L499.8,628.5L499.8,615.3L497.1,611.6L496.9,599.5L501,599.7L504.4,596L507.9,588.6L517.9,587.6L523.6,589.7L525.5,588.4L528.1,581.4L531.6,581.6L532.1,579.7L530.1,575.7L534.5,565L537.9,562.6L537.6,559.7L536,558.3L537.9,555.1L537.1,553.2L539.6,549.4L546.8,544.3L550.3,543.4L552,540.9L551,538.1L553.2,538L558.2,543.5L562.1,544.7L566,544.6L570,541L579.1,539.8L582.7,540.7L587.9,537.6L589.5,543.8L585.9,551.4L589.9,551.9L593.3,554.5L600,549.7L609.4,552.4L612.9,550.4L612.8,554.7L614.5,555.6L617.2,554.2L619.1,550.8L619.4,542.7L617.3,537.2L621,534.5L632.6,542.6L636.4,542L643.6,547L652.8,550.6L655.1,556.8L658,554.2L660.4,554.8L662.7,559.6L668.9,561.5Z","Dadra and Nagar Haveli and Daman and Diu":"M171.1,610.7L172,607.8L173.4,608.6L173.3,610.3ZM179.5,612.6L181.2,615.5L178.7,616.8L178.4,619.1L182.3,618.6L181.6,624.1L176.4,623.1L173.5,616.6L173.4,615.4Z","Maharashtra":"M193.5,782.5L191.6,781.9L190.3,776.6L185.1,769.4L186.7,765L185.2,767.8L182.6,757.8L183.5,757.1L180.8,752.1L181.1,751L183.5,752.8L181.4,750.1L182.9,749L181.4,748L180.3,739.5L181.2,735.6L179.9,733.7L180.9,733L178.4,724.1L180.3,724.5L177.8,720.5L176.7,715L179.2,713.4L176.7,712.3L176.7,707.8L173.2,697.9L174.6,695.5L172.6,695.4L172.2,690.7L170.8,689.6L171.2,687.7L175,690.6L175.9,689.8L170.5,684.3L170.7,678.6L172.1,678.3L174.1,681.4L174,680.3L169.2,672.7L169.8,668.4L171.9,667.5L174.1,671.1L175,668.2L173.8,665.9L171,665L176.2,661.6L174.4,661.4L174.2,655.3L172.9,659.2L169.6,661.5L168.1,664.7L167.9,662.5L166.9,663.2L168.8,659.1L169,655L167.9,655.5L169,652.2L167.9,653L167.6,650L174,650.5L176.9,653.5L174.9,650.3L169.2,648.9L167.4,647L167.2,643.3L171.6,641.7L168.8,641.7L166.7,639.6L167.3,641.6L166.2,641.2L165.4,634.3L166,635L167.1,632.4L165.5,633.4L164.3,630L166.8,621.7L175.1,620.1L176.6,623.4L181.4,624.1L182.6,620.9L184.8,620.6L185.7,618.5L190.2,618.4L189.7,612L193.1,606.6L193.1,604.6L190.8,602.2L192.6,599.6L199,605L201.6,605.5L204.8,604L208.9,598.5L208.2,591.1L202.7,585.2L197.9,582.9L202.2,583.4L205.3,581.7L206.5,579.2L209.9,579.4L214.3,573.5L221.5,572.6L223.6,570.5L218.4,569.4L207.5,571.1L205.1,567.3L208.2,564.8L207.5,559.2L216.1,555.8L223.1,556.2L227.4,553.3L230.5,556.2L231,563.9L233.7,566.5L237.6,568.7L247.6,570.4L252.4,576.1L257.7,577.8L277,577.8L283.5,579.1L285.4,582.4L285.8,585.6L284.5,587L286.5,589.2L290.5,590.1L294.8,589.4L297.8,586.4L302.6,585.1L302.7,580.4L305.9,578.1L309,571.4L317.7,567.5L323.4,567.7L326.7,565.4L331.9,566L334.1,568.4L334.7,573.3L329.9,574.3L331.8,579.5L339,580.1L341.9,578.6L345.4,579.6L352,577.3L361.4,571.5L363.2,572.2L363.7,575.5L376.3,576.7L380.7,575.4L380.8,573.3L389.8,571L392,568.6L399.1,570.2L402.7,575L408.9,573.1L412.4,575.5L417.2,574.8L423.4,571.5L427.6,573.7L431,577.7L431,580.5L439.6,582.2L439.7,584.6L432.9,589.4L431.9,593.9L433.1,597.2L435.8,597.8L436.5,605.9L434.1,609.7L437.5,609L438.7,612.7L438.4,618.9L431.5,622.8L431.1,625.3L434.3,626.2L436,629.6L435.1,634.3L431.7,634.6L433.5,637L430.9,639L433.5,639.8L435.3,638.3L436.6,641.3L439.8,642.7L441,646.1L445.7,648.1L447.7,651.4L444.5,653.5L445.5,655.7L441.5,658.3L435.9,653.8L430.8,658.8L426.2,668.7L428.6,673.4L425.7,676.9L426.1,678.4L419.9,679L413.9,674.3L415.5,670.3L414.7,666.5L412,664.9L414.8,661.7L415.6,653.2L414.4,650.2L409.8,646.1L404.3,647L402.7,649.2L391.8,646.2L389.2,650.8L382,647.2L374.9,639.2L366.2,637.4L364.7,638.2L359.5,634.8L361.9,641.1L359.5,643.9L358.1,650L355.2,651.2L353.2,657.7L349,657.3L347.5,655.4L343.3,656L341.7,662.8L339.3,666L344.5,672.7L341.6,674.5L340.1,677.5L337.4,678.4L336.5,682.6L331.8,685.2L330.1,689L331.6,692.2L327.9,693.2L324.5,690.5L323.8,686.9L321.7,686.7L320.3,691.5L315.4,695.9L308.6,697.7L307.3,706.5L303,706.6L303.3,709.4L300.6,713.5L295.7,710.9L290.6,715.8L288.2,716.5L289,726L283.6,724.8L274.4,726.8L272.4,723.5L268.6,724.7L264.8,721.3L263,721.3L261,724.9L263.2,729.5L263.1,739.2L260.9,737.9L257.6,739.5L250.1,739.4L249.5,741.5L246.8,742.6L240.1,739.2L235.8,742.3L235.6,746.3L230.4,747.6L228.2,749.9L228.5,751.7L225,753.4L223.9,750.7L220.5,750L218,753.2L214.1,753.2L213.2,755.1L217.6,758.4L215.8,760.3L216.2,762.4L220.8,764.2L221.6,766.1L221,769.8L218.3,770.6L219.6,773.7L215.8,782.1L211.9,783.2L211,781.6L207.5,786.2L204,786.9L201.9,786.2L200.2,782.4L197.7,780.7Z","Goa":"M205.9,813.9L204,812.5L202,807.4L199.9,806.5L201.8,803.9L199.6,796.8L195.8,794.2L200,794.4L201.8,796L201.3,794.4L196.7,792.6L199,789.6L195.4,790.9L194.4,787.6L198.2,785.3L194.4,786.2L193.1,783.6L197.5,780.9L200.2,782.4L202.6,786.8L210.3,785.9L212.5,788.4L212,792.6L214.1,799.4L211.9,801.4L213.6,803.1L212.3,809.2L210.8,812Z","Karnataka":"M230.1,893.3L229.4,891.4L233.4,889.2L228.9,889.7L224.9,868L224.8,867.1L225.7,869.2L224.6,861.1L226.6,860.6L225.4,858.1L224.4,860L223,853.4L219.3,846.8L217.2,837.4L219.8,838L216.6,836L215.3,826.7L212.8,827.4L213.2,824.7L214.3,824.6L212.5,824.5L210.8,819.7L205.8,816.7L210.9,814.9L210.2,814.1L206.6,815.4L205.9,813.9L211.4,811.6L213.5,802.9L211.9,800.7L214,799.7L212.1,793.2L212.3,787.3L207.4,785.6L210.7,781.7L213.1,783.3L215.5,782.4L219.8,772.8L218.7,770.2L221.3,768.8L221.1,764.4L216.2,762.4L217.1,758.2L213.7,755.4L214.1,753.2L218.7,752.5L220.5,750L223.5,750.6L225,753.4L228.5,751.7L229.7,747.8L236.1,746L235.5,742.8L239.7,739.3L242.6,739.4L246,742.5L249.5,741.5L250.1,739.4L257.6,739.5L260.6,737.7L262.7,739.3L263.8,734.6L262.6,732.5L263.1,728.9L261,724.9L263.5,720.9L268.6,724.7L272.1,723.4L274.9,726.4L284,724.7L288.2,726.3L289.7,725.5L287.8,721.7L288.2,716.5L290.6,715.8L295.7,710.9L300.1,713.4L303.5,709.2L303.5,706.5L306.9,707L307.8,705.4L308.6,697.7L314.7,696.2L320.3,691.5L321.7,686.7L323.8,686.9L324.8,690.7L327.3,692.6L332.7,692.8L333.2,698.9L331.7,700.6L333.9,705.1L329.7,709.5L330.5,712.5L326.2,716.9L332.3,719.9L335.3,719.1L334.5,721.9L329.7,724.7L324.6,731.9L324.4,733.8L326.4,735.1L327.6,738.5L325.4,749.7L326.4,753.9L320.4,759.6L320.8,761.4L330.2,764.6L327.9,767.6L326.5,778L316.1,777.8L311.5,781.1L311.3,785.7L313.1,789.1L310.2,790L309.3,795.5L310.7,799.8L313.5,801.9L314.4,807.6L312.4,811.9L310.5,813L301.7,809.7L300.5,810.6L299.8,813L303.1,816L299.9,826.6L303,832.3L306.6,833.1L303.9,835.8L305.9,838.5L305.6,840.5L311.1,841.6L313.4,837.6L318.3,838.1L322,841.6L322.3,838L325.1,839.6L325.3,843.8L320.5,845.7L321.6,846.2L320.6,848L322.9,853.7L322.1,854.4L319.3,850.3L312.7,850L308.9,847.9L306.2,843.1L304.3,844L308.9,853.6L307,856.2L307.3,859.1L312.7,858.9L313.2,854L322.3,856L324.2,860.8L326.1,861.5L332.8,858.8L336.9,855.2L336.5,853.2L340.1,853.8L341.8,852.2L341.2,856.3L345.6,855.1L347.2,856.1L348.1,861.6L346.3,862.2L346.7,863.4L352.5,866.1L357.7,866.5L357,874.6L358.3,876.2L364.5,877.9L362.3,885.2L358.8,889.9L360.5,893.1L356.5,891.1L355.3,893.2L352.5,893.5L352.3,896.4L345.8,893.5L343.3,895L340,892.4L336.6,893L334.4,898.5L329.5,899.6L328.1,903L328.3,906.3L329.7,907.3L329.2,909.5L324,914.7L324.4,916.5L332.4,917.3L334.8,919.9L331.2,925.7L324.6,927.2L322,932L312,931.6L310.6,933.4L306.7,930.6L303.4,931.4L300.5,937.3L292.2,937.4L290.1,936.5L289.6,934.5L285.6,935.6L283.8,932.8L273.6,928L273.5,924.7L269.9,925.7L264.4,924.5L261.4,920L257.6,919L248.9,911.5L247.2,907.6L248.1,904.7L246.5,904.9L244.1,902.3L244.9,900L241.5,899.9L232.5,892.9Z","Kerala":"M242.4,921.4L241.3,921.3L239.7,913.1L238.7,913.5L230.1,893.5L233,893L235.5,896.3L238.6,896.6L239.1,898.7L244.9,900L244.1,902.3L248.2,905.4L247.1,907.3L249.1,911.6L257.1,918.7L261.8,920.2L263.8,924.1L269.1,925.7L273.5,924.7L274,928.4L276.1,928.2L281.5,932.7L284.5,933L284.8,936.8L281.6,938.8L278.9,938.1L278.7,941.6L289.6,948.3L286.1,953.1L294.9,952.2L297.4,959.7L294.4,960.1L294.2,962.6L299.3,965.8L301.8,969.4L301.3,972.6L299.1,974.8L298.5,982.1L299.8,987.2L304.2,990.2L311.6,985.9L314,987.8L315.5,991L313.6,996L314.7,1000.3L311.7,1013.3L313.7,1015.4L317.1,1014.6L319.6,1019.1L310.5,1036.8L313.5,1041.9L310.9,1049.8L314.2,1054.1L311.9,1056.1L309.8,1062.3L303.5,1059.8L287.2,1038.9L289.7,1038.8L288.7,1037.3L291.9,1035.8L288.8,1035.7L288.1,1037.1L288.1,1035.9L287.1,1037.9L284.4,1031.3L285.2,1029.2L284.5,1029.9L283.3,1026.3L283.9,1029.6L281,1023.3L277.5,999.3L280.5,1009.2L280.4,1002.8L282.5,1010.1L280.8,1015.4L284.7,1016.9L286.4,1015.6L282.8,1014.2L282.7,1003.9L278.5,998.8L277.4,994.1L276.6,993.5L277.2,998.4L275.1,993.9L275,991.4L277.4,989.5L276.4,988.4L275.3,990.8L274.4,990.1L266.9,970.4L260.2,946.2L256,942.2L252.3,932.7L245.4,924.8L248.7,925.4L248.5,923.3L246.3,924.2L244.4,922.1L245.7,922L245.6,918.8L248.8,917.6L242.5,918.5Z","Puducherry":"M245.4,920.7L243.9,921.7L244.3,923.5L242.4,921.5L242.5,918.5L248.9,917.1L245.6,918.8ZM410.1,963.5L410.1,969.9L405.5,966.5L405,964.5ZM410.4,927.2L409,931.8L407.8,931.8L405,930.4L404,926.7L404.5,925.5L407.2,926.4L407.6,928.5ZM494.5,750L494.4,751L496.8,750.4L497.1,751.4L493.4,751.5Z","Tamil Nadu":"M410.1,969.9L410.4,989.1L408.1,990L402.2,987.8L401.5,988.5L406.8,989.5L400.2,989L399.2,988.7L401.1,987.8L398.3,987.4L393.1,988L390.1,990L387.7,993.2L389.1,998.6L376.4,1015.4L376.1,1021.7L380,1025.6L387.8,1026.6L390.4,1025.3L394.8,1031.8L389.3,1028.1L378.1,1026.9L356.7,1033.3L348,1041.6L347.2,1046.2L349,1044.9L348.8,1046.2L345.4,1049.8L345.8,1056.2L343.3,1060.5L332.2,1067.5L325.7,1069L324.5,1071.1L315.2,1069.2L308.4,1063.6L311.4,1056.7L314.2,1054.1L310.9,1049.8L310.6,1047.7L313.5,1042.3L310.7,1035.9L312.8,1033.9L319.6,1019.1L317.8,1015.1L314.5,1015.4L311.7,1013.9L314.7,1000.3L313.4,996.7L315.6,991.3L312.5,985.7L303.7,990.2L299.6,986.9L299.1,974.8L301.3,972.6L301.7,969L294.2,962.6L294.8,959.6L297.6,959.4L294.8,954.5L295.4,952.4L285.8,952.8L289.6,948.3L285.2,944.7L279.3,942.8L278.6,938.8L282.5,938.7L288.6,934.1L290.8,937.3L300,937.9L304.2,931L306.7,930.6L310.6,933.4L313,931.5L321.6,932.2L325.2,926.9L330.5,926.2L334.9,920.6L333.8,918.2L324.9,916.9L324,914.8L329.2,909.5L329.6,906.3L328.5,906.3L328.1,903L329.5,899.6L334.4,898.5L336.6,893L340,892.4L343.3,895L345.8,893.5L352,896.8L356.4,901.2L358.8,901.6L361.4,899.6L361.8,897.5L364.4,896.8L367.5,887.9L370,886L374.9,885.2L376.4,886.8L378.6,884.8L382.7,887L385.3,886.7L388.6,883.2L391.3,883.5L395.1,880.2L396.9,875.9L408.3,880.2L407.5,877.4L414.5,875L415,872.7L417.6,871.1L417.1,869.3L420,869.6L421,871.5L427.8,872.6L428.6,875.6L424.2,900.6L419.4,912.2L414.2,917L416.1,916.6L410.4,927.2L408.3,928.6L404.1,925.9L405.5,930.9L408.7,931.8L406.9,940.5L409.3,948.2L404.3,951.1L407,949.4L409.4,949.9L410.5,956.8L410.1,963.5L405.9,963.4L405,965.7Z","Andaman and Nicobar":"M937.9,1089.2L938,1097L935.6,1100L933.1,1094.7L928.3,1090L928.2,1084.1L933.8,1081.5ZM929.6,1076.8L925.8,1081.3L924.7,1079.3L928.1,1074.1ZM916.4,1055.8L917.7,1058.5L913.9,1058.7L912,1054.9L914,1053.6ZM920,1052.5L918.7,1054L918,1052.8L919.3,1051.4L917,1050.6L916.4,1048.2L918.3,1045.3ZM904.5,1046L905.9,1047.3L902.6,1046.1L901.8,1042.2L902.7,1041.8ZM889.4,1009.9L890.5,1013.1L889.4,1014.5L886.8,1013.9L885.7,1011.3L887.3,1009.6ZM876.4,953.2L877,956.6L875.5,958.4L875.3,960L876.5,960.3L875.3,962.5L869.5,962.4L870.6,959.9L868.7,953.7L870.4,950.7L873.9,948.8ZM877.7,929.1L877.7,930.8L874.8,930.6L875.9,925.7L878,927ZM889.3,907.7L890.4,909.9L886.1,906.2L888,904.9ZM885.5,858.8L885.6,867L885.1,868.1L882,867.1L882.6,871.3L881.1,870.7L880.4,872.3L883.6,874.5L885.7,887.2L884,890.4L880.7,890.8L883.5,894.1L883.2,899.1L878.6,904.2L880,905.7L878.4,907.3L878.5,911.7L879.2,909.3L880.7,910.7L879.8,917.9L877.4,919.9L877.3,921.6L879,918.9L880,919.6L878.9,926L875.3,922.5L875.8,920.6L872.6,917.9L872.5,914.1L870.9,913.1L872,910.3L873.8,911.9L875,899.9L876.5,898.6L876.9,900.7L879.4,899.8L878.1,897.3L879,895.7L876.3,893.8L875.7,885L877.5,883L875.6,877.3L878,874.3L878.9,861.1L877.8,857.9L880.9,849.8L883.1,848.1L885.2,849.4L885.3,854.2L882.7,857.3Z","Jharkhand":"M528.5,479.3L532,471.8L530.3,467.7L531.1,465.7L542,465.6L548.7,463.6L550.6,460.9L554.3,466.6L560.7,464.6L560.8,467.5L566.6,472.5L576.8,465.2L580.6,470.3L586.3,468.6L586.4,469.9L592.7,465.2L600.7,464.3L602.6,462.1L605.2,462L605,459.2L607.5,454.3L610.7,454L613.5,456.6L617.7,454.5L621.1,461L626.3,461.4L625.8,465L631.5,469L633.1,463.8L636.1,460.7L639.9,461L641.3,459.5L646.2,461.4L646.9,458.9L651.2,459.1L653.3,443.9L654.8,441.9L657.4,441.4L658.4,437.3L662.2,436.9L666.2,431.6L673.8,434.1L674.6,439.4L678.2,445L677.8,450L676.4,451L678.3,452.4L679.5,456.5L678.4,458L675.2,457.5L676.4,460.8L674.5,467.2L671.3,469.8L672.4,472.2L670.5,473L669.5,475.4L667,474.8L667,477.8L665.5,479.3L662,480L660.9,478.1L658.2,479L660.2,481.8L659,485.7L656,484.7L656.6,486.5L655.4,487.6L646.7,483.9L644.6,487.5L644.5,490.9L631.6,495.4L627.3,501.5L622.3,500.3L622.5,497.9L618.7,496.2L618.2,499.6L612.3,501.1L614.5,503.9L612.8,508.3L614.5,512.1L617.9,512L624.2,517.8L635.6,518L632.8,519.9L632.5,525.7L638.9,529.3L639.9,532L643.8,533.1L645,534.9L643.7,536.8L648.3,542.4L643,546L636.7,542.1L632,542.4L620.7,534.5L617.6,536.5L619.4,542.7L619.1,551.1L617.2,554.2L614.5,555.6L612.8,554.7L613.1,550.5L609.4,552.4L600,549.7L594.1,554.5L588.8,551.6L586.3,552.1L589.5,543.8L587.9,537.6L583.2,540.6L570,541L566.4,544.5L562.7,544.9L557.1,542.7L554.3,538.7L551,537.3L553.4,534L558.3,531.2L559.7,527.9L563.4,524.8L562.7,521.3L557,519.5L555.8,520.6L552.4,515.1L552.2,507.4L549.4,506.5L551.5,500.6L550.8,497.4L548.8,497.6L548.5,499.7L543.1,498.9L541.3,491.5L535.4,485.9L534.4,481.3Z","Delhi":"M328,305.8L331.6,312.5L332,315.6L330.9,317.2L331.8,319L329,319.8L329,321.4L327.4,322.1L321.4,317.3L317.2,318.7L316.1,316.2L319.5,312.7L319.7,307.5Z","Chandigarh":"M316.1,234.8L317.4,235.2L317.7,239.2L316.1,239.3L313.8,236.8L313.6,235.8Z","Madhya Pradesh":"M363.1,380.4L370.8,384.2L377.1,383.3L379.9,386L382.9,386.7L386.9,399.1L382.8,402.7L383.1,408.8L375.9,420.2L376.5,424.8L363.9,428.2L359.9,434.1L363.3,442.5L362.1,448.2L356.8,453.2L359.8,459.5L360,462.8L358.6,465.3L362.6,470.2L362.7,473.6L365,473.3L366.8,469.9L377.8,477L383.3,469.7L383.5,468L381.4,467L380,462.2L375.4,461.8L374.8,460.6L375.2,454L372.5,449.8L371.6,443.5L368.5,437.8L371.3,433.3L375.3,435.8L375.5,430.8L377.4,429.4L377.9,432.5L379.5,433L380.6,429.1L381.7,429.4L381.6,432L383.2,432.6L382.2,437.8L380,440.5L380.9,442.2L384.5,438.3L386.1,439.2L384.8,441.6L385.6,442.2L393.7,442.7L393.2,437.4L394.5,435.4L394.7,439.8L398.5,438L395.5,444.1L395.9,446L397.4,446L398.6,443.4L400.8,444.6L402.4,442.3L410.6,443.9L413,443.2L412.6,439.8L423.7,433.9L426.9,433.7L428.1,437.9L431.4,441.9L426.3,446.2L427,448.3L430.5,448.4L430.9,447L433.3,448.2L434.5,447.4L433.1,444.6L435.6,444.9L436.5,443.3L438.4,446L441.3,445.9L439.8,443.8L445.6,441L442.7,449.5L450.6,450.1L453.9,452.2L456.4,450.5L458.3,443.1L461.3,442.6L463.5,444.9L465.3,444.8L466.1,444.1L464.9,443L468.3,441.4L469.5,445.4L474,446.3L475.5,447.9L478.1,447.5L479.8,451.5L482.3,453.3L488.3,455.5L490.2,454.2L490.6,456.9L492,456.5L492.5,458.6L494.4,459.4L494.1,461.4L496.9,461.9L498.8,458.6L503.5,459.8L506.7,458.5L510.9,463L508.2,464.7L509.4,472.7L508.4,477L506.6,477.9L510.8,484.8L510.1,487L506,489L504.6,491.4L500.8,493.2L482,490.9L477.7,492.7L474.1,489.9L471.4,490.1L473.7,496.5L470.7,501L471.5,503.5L476.2,501.8L481.1,503.2L485.4,508.2L490.1,509.6L489.1,517.4L483.3,519.6L481.3,524.8L477.1,527.7L476.7,533.3L472.5,538.1L465.5,542.2L463,540.1L458.8,542.1L456.9,540.8L455.3,542.9L455,546.9L450.6,554L451,556L448.2,554.8L447.1,556.2L444.9,565.5L441.9,568.8L440.1,582L437.9,582.7L434.1,580.4L430.7,580.5L431.1,578L427.8,573.8L424,572L413.6,575.4L408.9,573.1L402.3,575.1L399.7,570.5L392,568.6L389.8,571L381.5,573L380.3,575.8L376.3,576.7L364,575.9L363.2,572.2L361.6,571.5L346,579.5L331.9,579.5L329.9,574.3L334.8,573.5L334.1,568.4L331.9,566L326.7,565.4L323.4,567.7L317.7,567.5L312.5,570.8L309,571.4L307.6,575.7L303,580L302.6,585.1L297.8,586.4L294.8,589.4L290.5,590.1L287.1,589.6L284.5,587L285.8,585.6L285.4,582.4L283.5,579.1L254.3,576.9L251.6,575.5L247.8,570.4L237.1,568.4L231.8,564.9L230.5,556.2L228,553.2L222.5,556.4L219.2,555.6L216.7,541.9L220.8,541.8L223.1,539.8L218.1,538.4L215.8,535.6L220.1,535.1L227.6,530.7L230.9,524.8L229.9,522.3L227.5,521.2L226.7,516.2L239.9,512.1L238.8,510.1L233.7,508.1L235,505L245.2,499L248.2,493.3L247.3,487.1L249.5,480L246.7,473.2L242.1,471.8L246.2,465.9L242.1,463.3L244.5,457.3L244.2,453.8L244.9,453.2L247.7,457.5L250.5,456.6L251,454.1L246.8,452.7L245.8,448.3L251.3,450.4L255.2,449L256.4,444.5L262.2,443.7L262.4,448.4L260.1,449L265.2,450.2L261.1,451.6L258.1,449.6L258.1,455.5L265.5,456.9L276.5,454.3L277.6,455.1L280.4,461.1L280.4,464.2L279.2,465.8L276.8,464.8L275.7,466.7L277.8,472.2L275.8,476.5L277.7,478.5L277.3,479.9L274.9,482.8L268.2,481.1L266.9,482.9L270.2,488.6L273.5,490.4L275.3,485.8L277,487.2L283.8,483.9L284,481.2L288.1,478.3L288.5,471.8L290.2,470.4L292,473.2L299.5,473.8L301.9,475.9L306,472.4L306.5,475.5L309.7,477.9L312.6,477.5L313.9,475.9L311.5,470.7L311.4,463.5L313.7,463.2L315.2,465.8L319,464.4L319.8,462L316.9,457L313,456.1L310.8,453.2L314.1,451.7L313.3,446.7L324.5,443L329.6,443.6L331.6,440L330.3,437.5L330.4,432.9L328.9,431.4L326.1,432.6L324.9,434.9L315.9,436.2L307.1,433.3L303.8,430.3L302.9,427L301.7,420.8L303.2,417.4L307.1,413.8L310.5,413.6L316.2,407.3L323.4,402.4L326.2,402.3L330,398.3L342.9,393L349.5,387.2L355.1,386.5L355.7,382.6L357.4,383.1L358,381.7Z","Chhattisgarh":"M520.4,487.8L524.6,486.4L528.2,479.9L534.4,481.3L535.4,485.9L541.9,492.9L543.1,498.9L548,499.9L548.5,497.8L550.8,497.8L551.6,499.8L549.6,503.4L549.5,507L552,506.9L552.4,515.1L555.4,520.2L562.3,520.7L563.5,524.3L558.7,530.7L551.8,535.3L550.9,537.9L551.8,541.5L550.6,543.2L540.1,549.1L537.4,552.6L537.7,555.4L536,557.9L537.9,562.6L534.5,565L530,576.1L532.1,581.2L528.3,581.1L524.1,589.6L521.8,589.9L517.9,587.6L507.9,588.6L504.4,596L500.7,600L496.9,599.3L497.1,611.6L499.8,615.3L499.8,628.5L506.1,631.1L509.2,630.7L510.1,636.1L505.4,639.3L505.5,637L502.4,635.7L498.7,635.1L495.6,637L493.4,632.5L488.8,629.2L486.3,630.7L483.1,627.6L481,629.4L479.2,633.5L486.9,639.6L486.7,648.7L491.5,652.8L491,659.8L493.8,670L491.8,672L491,676.2L489.4,676L482.7,681.3L484.3,683.1L477.1,691.2L469.8,696L468,705.9L467,708.8L465.2,709.1L465.2,711.5L456.6,710.5L452.5,712.7L449.4,702.7L450.1,699.4L446.7,699.3L445.5,696.6L442.9,698.5L442,697.7L443.4,695L440.9,689.4L434.1,682.6L428.9,682.8L425.8,677.3L428.6,673.4L426.2,668.7L431.1,658.6L436.7,653.6L438.1,656.3L442.2,657.7L445.2,656L444.6,653.8L447.7,651.4L445.4,647.9L440.6,645.7L440.1,643.2L436.6,641.3L435,638.1L433,639.9L430.9,639L433.5,637L431.5,635L432.1,633.9L434.9,634.3L435.8,630.5L435.1,626.4L431.5,626L431.4,623.2L438,619.6L438.5,612.2L437.7,609.1L433.9,609.6L436.5,605.9L435.9,598.2L433.1,597.2L431.8,594.9L432.6,590.3L440.1,583.8L442.2,567.8L444.9,565.5L445.4,560.1L447.7,555.2L451,556L450.5,554.1L454.9,547.6L456.5,541.3L459.6,541.7L462.5,540.1L465.5,542.2L472.5,538.1L476.7,533.9L477.4,527L482.4,523.6L482.6,520L489.1,517.4L490.1,509.6L485.7,508.3L481.8,503.5L476.2,501.8L471.8,503.9L470.7,501.7L473.7,496.5L471.5,491.3L472.1,489.4L477.7,492.7L482,490.9L500.8,493.2L505.6,490.8L510.3,485.5L512,485.1L515.3,487.6Z","Haryana":"M317.4,229.9L327.6,239L327.3,244.1L329.8,247.1L335.5,248.9L337.1,248L336.7,249.1L341.4,250.8L340.9,254.6L329.6,266L324,280.8L325.5,283L324.4,285L326.8,286.4L326.3,297.4L328.7,304.4L326.6,306.3L324.1,305.5L320.1,307.1L318.7,314.2L316.1,316.2L317.2,318.7L323.6,318.5L327.4,322.1L329,319.8L331.8,319L333.4,321.4L335.9,322.2L337.2,323.7L336.2,326.6L338.1,328.9L336,336.4L337.8,339.1L335.9,342.2L329.8,345L322,344.9L322.8,346.6L317.6,349.8L319,333.2L316,329.1L309.7,334.2L309.8,336.5L306.8,338.3L303.1,335.2L303.3,331.4L300.5,331.5L299,330L299.3,335.3L293.8,335L295.2,342.7L294.1,344.1L292.2,342.5L288.3,342.7L286.2,338.6L288,338L289.3,333L288.3,333.6L286.9,332.2L289.3,330.4L291.3,331L291,329.8L287.5,324.3L281.9,321L276.1,313L273.1,302.2L274.2,300.6L270.3,295.7L270.4,290.4L268.8,291L268.5,289.2L266.8,289.2L260.4,290.6L253,284.2L245.6,286.5L243.5,281.7L245.7,280.8L244.9,277.6L246,271L241.3,270.5L244.3,267L243.4,263.8L247.1,265.1L252.7,262.8L258.6,267.1L262.2,265.9L261.8,268.7L263.3,270.3L264.4,268.8L265.9,271.3L264.3,273.9L265.8,278.8L267.7,278.4L268.4,275.5L273.1,270L280.9,271.7L283.7,269.5L287.5,272.7L291.5,272.6L297.4,268.9L296.4,265.4L298.7,260.7L297.3,259.1L300.9,259.9L303.1,259.3L304.1,257.2L305.1,260L307.7,260.9L311.2,257.4L310,255.3L308,255.8L308.5,254.7L314.5,251.1L314.1,249.1L317.5,248.6L319.1,251.1L319.9,250.2L320,242.5L317.7,239.2L318.1,233.5L316,230.8Z","Telangana":"M331.6,692.2L329.9,689.5L333.2,683.5L336.5,682.6L337.2,678.7L344.2,673.3L339,665.4L341.9,662.7L343.8,655.6L347.3,655.3L349,657.3L353.2,657.7L354.9,651.7L358.3,649.7L358.7,645.8L361.8,641.5L359.5,634.8L364.5,638.2L366.2,637.4L374.9,639.2L379.9,645.6L389.2,650.8L391.6,646.2L402.4,649.2L404.3,647L409.8,646.1L415.6,652.3L414.5,660.9L412,664.9L412.1,666.1L414.5,665.9L415.5,670.3L413.9,674.2L419.6,678.8L427.2,678.7L428.8,682.6L434.1,682.6L436.9,684.7L443.4,695L442.5,698.4L445.7,696.7L447.4,699.5L449.8,698.9L449.4,702.7L452,712.4L457.3,710.5L468.2,712.2L469.8,710.9L472.6,711.3L477.2,708.1L478.9,709.3L471.5,715.2L468,725.6L459,729.2L456.6,732L449.1,734.1L446.5,739.2L440,738.2L437.2,736L434.1,737.2L432.9,739.9L430.4,738.3L429.7,741.4L433.1,743.5L437.1,743.6L436.3,746.2L437.4,748L436.2,749.1L428.8,746.2L425.4,740.3L421.9,740.3L416.9,744.7L416.6,745.9L419.1,747.7L415,754.7L413.5,754.8L411.6,751.9L407.8,751.2L400.9,754.5L391.2,756.6L388.8,759.6L389.4,765.6L387.6,769.6L381,769.2L376.2,772.1L374.7,775.8L372.6,776.5L364.1,774.2L354.4,775.9L354,779.1L349.2,783.5L341.7,780L333.7,780.8L326.1,778.5L327.9,767.6L330,764.2L321.1,761.7L319.9,760.1L323.9,757.5L326.6,753.5L325.7,748.1L327.6,738.5L324.6,731.9L329.7,724.7L335.6,719.9L326.6,717.6L328.1,713.9L330.6,712.2L330,709.1L333.9,705.1L331.8,700.9L332.8,697.1Z"},"pts":{"aliganj":[390.9,357.5],"ahmedabad":[167.9,513.9],"delhi":[328.1,315.5],"mumbai":[170.7,658.3],"kolkata":[698.9,530.4],"chennai":[425.8,885.5],"agra":[352.9,368.6],"jaipur":[280.3,376.5],"ajmer":[242.3,392.1],"udaipur":[208.8,458.8],"surat":[173.1,581.8],"jodhpur":[189,397.4]},"up":{"bbox":[324,250,569.3,487.8],"c":[436,378.1]},"gj":{"bbox":[21.3,450,230.9,621.6],"c":[133.4,523.3]},"km":829,"kmPerUnit":3.044};
+/* ===== core: helpers, sky, music, UI ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, sm=t=>t*t*(3-2*t);
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const win=(p,a,b,f)=>(a<=0?1:clamp((p-a)/f,0,1))*(b>=1?1:clamp((b-p)/f,0,1));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shaniwar'];
+const utc=(y,m,d)=>Date.UTC(y,m,d);
+const fmtDate=ms=>{const d=new Date(ms);return d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+const wdOf=ms=>WD[new Date(ms).getUTCDay()];
+const DAY=86400000;
+
+/* ---------- sky canvas (stars, petals, fireflies, rain, shooting star, bursts) ---------- */
+const Sky=(()=>{
+  const cv=$('#sky'), cx=cv.getContext('2d');
+  let W=0,H=0,DPR=1,stars=[],petals=[],flies=[],drops=[],parts=[],shoot=null,nextShoot=6;
+  const mood={rain:0,petal:.7,fire:.2,warm:.5,star:.6}, target={...mood};
+  const MOODS={warm:{rain:0,petal:.7,fire:.25,warm:.6,star:.55},rain:{rain:1,petal:0,fire:0,warm:0,star:.35},cool:{rain:0,petal:0,fire:.05,warm:0,star:.7},glow:{rain:0,petal:.35,fire:1,warm:1,star:.6},calm:{rain:0,petal:.12,fire:.45,warm:.5,star:.7}};
+  const over={star:1};
+  let curMood='';
+  function setMood(n){if(n===curMood)return;curMood=n;Object.assign(target,MOODS[n]||MOODS.warm);document.body.dataset.mood=n}
+  const glow=document.createElement('canvas');glow.width=glow.height=48;
+  {const g=glow.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);gr.addColorStop(0,'rgba(255,236,190,1)');gr.addColorStop(.25,'rgba(255,214,140,.55)');gr.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=gr;g.fillRect(0,0,48,48)}
+  const PCOL=['228,96,127','185,167,238','246,238,227','242,170,190','242,196,127'];
+  function build(){
+    DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
+    const n=Math.round(clamp(W*H/6500,60,240));
+    stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:rnd(.35,1.35),d:rnd(.2,1),p:rnd(0,6.28),s:rnd(.6,2.2),a:rnd(.3,.85)}));
+    petals=Array.from({length:Math.round(clamp(W/28,14,46))},()=>({x:rnd(0,W),y:rnd(-H,H),s:rnd(5,11),vy:rnd(18,44),vx:rnd(-10,14),r:rnd(0,6.28),vr:rnd(-.9,.9),ph:rnd(0,6.28),c:PCOL[(Math.random()*PCOL.length)|0],a:rnd(.3,.62)}));
+    flies=Array.from({length:Math.round(clamp(W/24,12,50))},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(5,12),vx:rnd(-12,12),vy:rnd(-12,12),ph:rnd(0,6.28),sp:rnd(.6,1.6)}));
+    drops=Array.from({length:Math.round(clamp(W/5,70,240))},()=>({x:rnd(0,W+200),y:rnd(0,H),l:rnd(10,24),v:rnd(620,1050),a:rnd(.12,.34)}));
+  }
+  function burst(x,y,n){if(RM)return;for(let i=0;i<n;i++){const a=rnd(0,6.283),v=rnd(80,380);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,s:rnd(5,12),r:rnd(0,6.28),vr:rnd(-5,5),life:1,c:PCOL[(Math.random()*PCOL.length)|0]})}}
+  function draw(t,dt){
+    if(RM){for(const key in mood)mood[key]=target[key]}else{const kk=1-Math.pow(.04,dt);for(const key in mood)mood[key]=lerp(mood[key],target[key],kk)}
+    cx.clearRect(0,0,W,H);
+    const sy=scrollY,w=mood.warm,cr=Math.round(lerp(212,255,w)),cg=Math.round(lerp(224,232,w)),cb=Math.round(lerp(255,192,w)),sm_=mood.star*over.star;
+    if(sm_>.01)for(const s of stars){
+      let y=(s.y-sy*.05*s.d)%H;if(y<0)y+=H;
+      const a=s.a*(.55+.45*Math.sin(t*s.s+s.p))*(1-mood.rain*.4)*sm_;
+      cx.fillStyle=`rgba(${cr},${cg},${cb},${a.toFixed(3)})`;cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fill();
+    }
+    if(RM)return;
+    if(mood.petal>.02){const n=Math.floor(petals.length*mood.petal);
+      for(let i=0;i<n;i++){const p=petals[i];p.y+=p.vy*dt;p.x+=(p.vx+Math.sin(t*.8+p.ph)*16)*dt;p.r+=p.vr*dt;
+        if(p.y>H+20){p.y=-20;p.x=rnd(0,W)}if(p.x>W+20)p.x=-20;if(p.x<-20)p.x=W+20;
+        cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.scale(1,.55+.45*Math.abs(Math.cos(p.r*1.3)));cx.fillStyle=`rgba(${p.c},${(p.a*Math.min(1,mood.petal*1.6)).toFixed(3)})`;cx.beginPath();cx.ellipse(0,0,p.s*.55,p.s,0,0,6.283);cx.fill();cx.restore();}}
+    if(mood.fire>.02){const n=Math.floor(flies.length*mood.fire);
+      for(let i=0;i<n;i++){const f=flies[i];f.vx+=rnd(-20,20)*dt;f.vy+=rnd(-20,20)*dt;f.vx=clamp(f.vx,-18,18);f.vy=clamp(f.vy,-18,18);f.x+=f.vx*dt;f.y+=f.vy*dt;
+        if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;if(f.y<-10)f.y=H+10;if(f.y>H+10)f.y=-10;
+        cx.globalAlpha=(.3+.6*Math.abs(Math.sin(t*f.sp+f.ph)))*Math.min(1,mood.fire*1.4);cx.drawImage(glow,f.x-f.r,f.y-f.r,f.r*2,f.r*2);}
+      cx.globalAlpha=1}
+    if(mood.rain>.02){const n=Math.floor(drops.length*mood.rain);cx.lineWidth=1;cx.strokeStyle=`rgba(165,190,240,${(.28*mood.rain).toFixed(3)})`;cx.beginPath();
+      for(let i=0;i<n;i++){const d=drops[i];d.y+=d.v*dt;d.x-=d.v*.18*dt;if(d.y>H){d.y=-d.l;d.x=rnd(0,W+200)}cx.moveTo(d.x,d.y);cx.lineTo(d.x+d.l*.18,d.y-d.l)}
+      cx.stroke()}
+    nextShoot-=dt;
+    if(!shoot&&nextShoot<=0&&mood.rain<.3&&over.star>.5){shoot={x:rnd(W*.2,W),y:rnd(0,H*.4),life:0};nextShoot=rnd(8,15)}
+    if(shoot){shoot.life+=dt*1.4;const k=shoot.life,x=shoot.x-k*320,y=shoot.y+k*170,g=cx.createLinearGradient(x,y,x+90,y-48);g.addColorStop(0,'rgba(255,255,255,'+(1-k)+')');g.addColorStop(1,'rgba(255,255,255,0)');cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+90,y-48);cx.stroke();if(k>=1)shoot=null}
+    if(parts.length){for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.vy+=260*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.985;q.r+=q.vr*dt;q.life-=dt*.55;if(q.life<=0||q.y>H+30){parts.splice(i,1);continue}
+        cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.scale(1,.55+.45*Math.abs(Math.cos(q.r*1.3)));cx.fillStyle=`rgba(${q.c},${(q.life*.9).toFixed(3)})`;cx.beginPath();cx.ellipse(0,0,q.s*.55,q.s,0,0,6.283);cx.fill();cx.restore()}}
+  }
+  addEventListener('resize',()=>{build();if(RM)draw(0,0)});
+  build();setMood('warm');
+  return{draw,setMood,burst,over,get mood(){return curMood},get W(){return W},get H(){return H}};
+})();
+
+/* ---------- music (synthesised, original) ---------- */
+const Music=(()=>{
+  let ctx,master,bus,verb,timer=null,next=0,step=0,on=false;
+  const PAD=[[50,57,62,66],[47,54,62,66],[43,55,59,62],[45,52,57,61]];
+  const ARP=[[74,78,81,86],[71,74,78,83],[74,79,83,86],[73,76,81,85]];
+  const PAT=[0,2,1,3,2,1,0,1];
+  const f=n=>440*Math.pow(2,(n-69)/12);
+  function init(){
+    if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    ctx=new AC();master=ctx.createGain();master.gain.value=0;
+    const comp=ctx.createDynamicsCompressor();bus=ctx.createGain();verb=ctx.createConvolver();
+    const len=ctx.sampleRate*2.8,buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2)}
+    verb.buffer=buf;const wet=ctx.createGain(),dry=ctx.createGain();wet.gain.value=.5;dry.gain.value=.8;
+    bus.connect(dry);bus.connect(verb);verb.connect(wet);dry.connect(master);wet.connect(master);master.connect(comp);comp.connect(ctx.destination);return true;
+  }
+  function bell(n,t,v){const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),g2=ctx.createGain();
+    o1.type=o2.type='sine';o1.frequency.value=f(n);o2.frequency.value=f(n)*2.01;g2.gain.value=.22;o1.connect(g);o2.connect(g2);g2.connect(g);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+2.3);g.connect(bus);o1.start(t);o2.start(t);o1.stop(t+2.5);o2.stop(t+2.5)}
+  function pad(notes,t,dur){const g=ctx.createGain(),fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=720;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1.6);g.gain.setValueAtTime(.05,t+dur-1.2);g.gain.linearRampToValueAtTime(0,t+dur+1.2);
+    notes.forEach(n=>{const o=ctx.createOscillator();o.type='triangle';o.frequency.value=f(n)+rnd(-.5,.5);o.connect(fl);o.start(t);o.stop(t+dur+1.4)});fl.connect(g);g.connect(bus)}
+  function tick(){
+    while(next<ctx.currentTime+.6){
+      const s=step%8,c=Math.floor(step/8)%4;
+      if(s===0)pad(PAD[c],next,8*.52);
+      if(Math.random()>.14)bell(ARP[c][PAT[s]],next,.16+Math.random()*.05);
+      if(s===4&&Math.random()>.5)bell(ARP[c][3]+12,next+.26,.07);
+      step++;next+=.52;
+    }
+  }
+  const btn=$('#musicBtn');
+  function ui(){btn.setAttribute('aria-pressed',on?'true':'false')}
+  return{
+    start(){if(!init()){btn.hidden=true;return}ctx.resume();on=true;next=ctx.currentTime+.15;if(!timer)timer=setInterval(tick,120);master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.75,ctx.currentTime,1.2);ui()},
+    stop(){if(!ctx)return;on=false;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.35);setTimeout(()=>{if(!on){clearInterval(timer);timer=null;ctx.suspend()}},1400);ui()},
+    toggle(){on?this.stop():this.start()},
+    chime(){if(!on||!ctx)return;const t=ctx.currentTime+.03;[74,78,81,86,90].forEach((n,i)=>bell(n,t+i*.1,.13))},
+    get on(){return on}
+  };
+})();
+$('#musicBtn').addEventListener('click',()=>Music.toggle());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on)Music.stop()});
+
+/* ---------- veil + hide ---------- */
+const veil=$('#veil'),Intro={t0:-1,v:RM?1:0};
+(function(){
+  const vn=$('#vname'),full='Prachi,';
+  if(RM){vn.textContent=full}else{let i=0;(function type(){if(i<=full.length){vn.textContent=full.slice(0,i);i++;setTimeout(type,i===1?900:140)}})()}
+  document.body.classList.add('locked');
+  $('#open').addEventListener('click',()=>{
+    veil.classList.add('gone');document.body.classList.remove('locked');window.scrollTo(0,0);
+    Intro.t0=performance.now();setTimeout(()=>{veil.hidden=true},1500);Music.start();
+  });
+  let wasOn=false;const hideEl=$('#hide');
+  function hidePage(){wasOn=Music.on;if(wasOn)Music.stop();hideEl.hidden=false;hideEl.focus()}
+  function showPage(){hideEl.hidden=true;if(wasOn)Music.start()}
+  $('#hideBtn').addEventListener('click',hidePage);
+  hideEl.addEventListener('click',showPage);
+  hideEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPage()}});
+})();
+
+/* ---------- reveal, nav, mood ---------- */
+const navEls=$$('[data-nav]');
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.sign').forEach(el=>io.observe(el));
+  const dots=$('#dots');
+  navEls.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.nav+'</span>';a.setAttribute('aria-label',s.dataset.nav.replace(/&ndash;/,'-'));a.dataset.t=s.id;dots.appendChild(a)});
+  const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Sky.setMood(e.target.dataset.mood||'warm');$$('#dots a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))}}),{rootMargin:'-48% 0px -48% 0px'});
+  navEls.forEach(s=>mo.observe(s));
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'auto',block:'start'})}});
+})();
+
+(function(){
+  const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14)/86400000;
+  const f=(((Date.now()/86400000-ref)/syn)%1+1)%1,k=Math.cos(2*Math.PI*f),ill=Math.round((1-k)/2*100);
+  const R=60,C=70,rx=Math.abs(k)*R,sweep=k>0?0:1;
+  const lit=`M${C},${C-R} A${R},${R} 0 0 1 ${C},${C+R} A${rx.toFixed(2)},${R} 0 0 ${sweep} ${C},${C-R} Z`;
+  const waning=f>.5;
+  $('#moonSvg').innerHTML=`<svg viewBox="0 0 140 140" aria-hidden="true"><defs><radialGradient id="mg" cx="40%" cy="38%"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#e7dcc0"/></radialGradient><radialGradient id="mb" cx="50%" cy="45%"><stop offset="0" stop-color="#2d3580"/><stop offset="1" stop-color="#1a1f55"/></radialGradient></defs><circle cx="${C}" cy="${C}" r="${R}" fill="url(#mb)" stroke="rgba(221,211,250,.45)" stroke-width="1"/><g ${waning?`transform="translate(${C*2},0) scale(-1,1)"`:''}><path d="${lit}" fill="url(#mg)"/><clipPath id="lc"><path d="${lit}"/></clipPath><g clip-path="url(#lc)" fill="rgba(120,100,60,.15)"><circle cx="52" cy="52" r="9"/><circle cx="86" cy="68" r="12"/><circle cx="66" cy="94" r="7"/><circle cx="92" cy="42" r="5"/><circle cx="46" cy="86" r="5"/></g></g></svg>`;
+  let name;
+  if(f<.06||f>.94)name='Amavasya ke aas-paas (naya chaand)';
+  else if(f<.22)name='Badhta hua patla chaand';
+  else if(f<.28)name='Aadha chaand, badhta hua';
+  else if(f<.47)name='Poornima ki taraf badhta chaand';
+  else if(f<.53)name='Poornima ka chaand';
+  else if(f<.72)name='Poornima ke baad ghatta chaand';
+  else if(f<.78)name='Aadha chaand, ghatta hua';
+  else name='Ghatta hua patla chaand';
+  $('#moonName').textContent='Aaj raat ka chaand: '+name+' ('+ill+'% roshan)';
+  if(f<.06||f>.94)$('#moonText').textContent='Aaj chaand dikhega nahi, par hai wahin. Naya chaand matlab nayi shuruaat, aur kal se woh phir badhna shuru karega. Chaand ki roshni hum tak sirf 1.3 second mein pahunchti hai. Hum kitne bhi door ho, aasman ek hi hai.';
+})();
+let hearts=0;
+$('#story').addEventListener('pointerdown',e=>{
+  if(RM||hearts>10||e.target.closest('button,a,textarea,input'))return;
+  const h=document.createElement('div');h.className='tap';h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';
+  h.innerHTML='<svg aria-hidden="true"><use href="#i-heart"/></svg>';document.body.appendChild(h);hearts++;
+  h.addEventListener('animationend',()=>{h.remove();hearts--});
+});
+$('#again').addEventListener('click',()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+
+/* ===== scene engine ===== */
+const NS='http://www.w3.org/2000/svg';
+const SC=[],byId={};
+function scene(id,upd,lay){
+  const el=document.getElementById(id),stage=$('.stage',el);
+  const s={id,el,stage,upd,lay,cur:0,raw:0,act:false,center:false,W:0,H:0,items:$$('[data-a]',el).map(e=>({e,a:+e.dataset.a,b:+e.dataset.b,f:+(e.dataset.f||.03)}))};
+  SC.push(s);byId[id]=s;return s;
+}
+function layoutAll(){for(const s of SC){s.W=s.stage.clientWidth;s.H=s.stage.clientHeight;if(s.lay)s.lay(s)}}
+function sizeCanvas(cv,w,h){const d=Math.min(devicePixelRatio||1,1.75);cv.width=Math.round(w*d);cv.height=Math.round(h*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+
+/* ECG helpers (shared by two scenes) */
+const ecgWave=ph=>{const g=(x,c,w,a)=>a*Math.exp(-((x-c)*(x-c))/(2*w*w));return g(ph,.14,.026,.2)+g(ph,.27,.008,-.24)+g(ph,.3,.011,1)+g(ph,.335,.01,-.36)+g(ph,.56,.04,.32)};
+const wrapD=d=>d-Math.round(d);
+function ecgPath(c,buf,W,base,amp,step){c.beginPath();const n=buf.length;for(let i=0;i<n;i++){const x=W-(n-1-i)*step,y=base-amp*buf[i];i?c.lineTo(x,y):c.moveTo(x,y)}}
+
+/* ===== 1 · map: Bharat, 2003, 2005, distance, 2008 ===== */
+(function(){
+  const P=INDIA.pts,KM=INDIA.km;
+  const svg=$('#mapsvg'),oL=$('#mOutline');
+  ['#mOutline','#mGlow','#mLand'].forEach(q=>$(q).setAttribute('d',INDIA.outline));
+  const gS=$('#mStates'),stE={};
+  for(const n in INDIA.states){const e=document.createElementNS(NS,'path');e.setAttribute('d',INDIA.states[n]);e.setAttribute('class','state');gS.appendChild(e);stE[n]=e}
+  const A=P.aliganj,B=P.ahmedabad;
+  $('#mAir0').setAttribute('d',`M${A}L${B}`);$('#mAir').setAttribute('d',`M${A}L${B}`);
+  const gr=$('#airg');gr.setAttribute('x1',A[0]);gr.setAttribute('y1',A[1]);gr.setAttribute('x2',B[0]);gr.setAttribute('y2',B[1]);
+  const RP=[A,P.agra,P.jaipur,P.ajmer,P.udaipur,B];
+  let rd=`M${RP[0]}`;for(let i=0;i<RP.length-1;i++){const p0=RP[i-1]||RP[i],p1=RP[i],p2=RP[i+1],p3=RP[i+2]||p2;rd+=`C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2}`}
+  $('#mRoute0').setAttribute('d',rd);const route=$('#mRoute');route.setAttribute('d',rd);const rLen=route.getTotalLength();
+  const pinA=$('#pinA'),pinP=$('#pinP'),pinD=$('#pinD'),pinT=$('#pinT'),kmTag=$('#kmTag'),tTag=$('#tTag');
+  const kmNum=$('#kmNum'),kmLeft=$('#kmLeft'),mAir=$('#mAir'),mRoute=$('#mRoute'),mRoute0=$('#mRoute0'),cue=$('#cue');
+  const cardA=$('#cardA'),cardP=$('#cardP');
+  [cardA,cardP].forEach(c=>{const g=$('.tks',c);let h='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r2=i%3?44:40;h+=`<line class="tk" x1="${50+Math.sin(a)*46*.9}" y1="${50-Math.cos(a)*46*.9}" x2="${50+Math.sin(a)*(r2+ (i%3?0:-3))}" y2="${50-Math.cos(a)*(r2+(i%3?0:-3))}"/>`}g.innerHTML=h});
+  function clk(card,base,m0,m1,e){
+    const m=lerp(m0,m1,e),mm=Math.round(m),day=Math.floor(mm/1440),rem=mm-day*1440,hh=Math.floor(rem/60),mi=rem%60;
+    const ms=base+day*DAY;
+    $('.d',card).textContent=wdOf(ms)+' · '+fmtDate(ms);
+    $('.tm span',card).textContent=((hh%12)||12)+':'+String(mi).padStart(2,'0');
+    $('.tm small',card).textContent=hh<12?'AM':'PM';
+    const mf=((m%60)+60)%60,hf=(((m/60)%12)+12)%12;
+    $('.m',card).setAttribute('transform','rotate('+(mf*6).toFixed(1)+' 50 50)');
+    $('.h',card).setAttribute('transform','rotate('+(hf*30).toFixed(1)+' 50 50)');
+  }
+  let W=0,H=0,fitZ=1,fy=.4,K={};
+  function lay(s){
+    W=s.W;H=s.H;fitZ=Math.min(W*.94/989,H*.52/1110);fy=W<760?.4:.42;
+    const kUP=Math.min(W*.8/245,H*.46/238)/fitZ,kGJ=Math.min(W*.9/210,H*.46/172)/fitZ;
+    const kB=Math.min(W*.66/(223+40),H*.42/(160+40))/fitZ;
+    K={full:{x:494.5,y:555,k:1},up:{x:436,y:378,k:kUP},ali:{x:A[0],y:A[1],k:kUP*2.5},ahm:{x:B[0],y:B[1],k:kGJ*1.9},both:{x:(A[0]+B[0])/2,y:(A[1]+B[1])/2,k:kB},close:{x:B[0],y:B[1],k:kGJ*2.3}};
+  }
+  const e5=t=>t*t*t*(t*(6*t-15)+10),sg=(p,a,b)=>sm(seg(p,a,b));
+  const mix=(a,b,t,bump)=>{t=e5(t);return{x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),k:Math.exp(lerp(Math.log(a.k),Math.log(b.k),t)-(bump||0)*Math.sin(Math.PI*t))}};
+  const sc=(c,m)=>({x:c.x,y:c.y,k:c.k*m});
+  let tr={x:A[0],y:A[1]};
+  function camAt(p){
+    const k=K;
+    if(p<.075)return sc(k.full,1+.04*sg(p,0,.075));
+    if(p<.15)return mix(sc(k.full,1.04),k.up,seg(p,.075,.15));
+    if(p<.215)return mix(k.up,k.ali,seg(p,.15,.215));
+    if(p<.4)return sc(k.ali,1+.06*sg(p,.215,.4));
+    if(p<.465)return mix(sc(k.ali,1.06),k.ahm,seg(p,.4,.465),.9);
+    if(p<.63)return sc(k.ahm,1+.06*sg(p,.465,.63));
+    if(p<.7)return mix(sc(k.ahm,1.06),k.both,seg(p,.63,.7),.25);
+    if(p<.8)return sc(k.both,1+.04*sg(p,.7,.8));
+    const F={x:tr.x,y:tr.y,k:k.both.k*1.5};
+    if(p<.86)return mix(sc(k.both,1.04),F,seg(p,.8,.86));
+    if(p<.935)return F;
+    return mix(F,k.close,seg(p,.935,.99));
+  }
+  function upd(p,t,dt,s){
+    const intro=Math.max(Intro.v,seg(p,0,.05));
+    oL.style.setProperty('--dash',(1-ease(intro)).toFixed(4));
+    $('#mLand').style.opacity=seg(intro,.4,1);$('#mGlow').style.opacity=seg(intro,.3,1);gS.style.opacity=seg(intro,.55,1);
+    cue.style.setProperty('--cue',seg(p,0,.06).toFixed(3));
+    // train position (needed by camera)
+    const rt=e5(seg(p,.84,.93));
+    const tp=route.getPointAtLength(rLen*rt);tr={x:tp.x,y:tp.y};
+    const cam=camAt(p),z=fitZ*cam.k,vw=W/z,vh=H/z,vx=cam.x-vw*.5,vy=cam.y-vh*fy;
+    svg.setAttribute('viewBox',`${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+    svg.style.setProperty('--u',(1/z).toFixed(5)+'px');
+    const put=(el,m,dx,dy)=>el.style.transform=`translate3d(${((m[0]-vx)*z+(dx||0)).toFixed(1)}px,${((m[1]-vy)*z+(dy||0)).toFixed(1)}px,0)`;
+    stE['Uttar Pradesh']&&stE['Uttar Pradesh'].classList.toggle('a',p>.1);
+    stE['Gujarat']&&stE['Gujarat'].classList.toggle('p',p>.4);
+    const tg=1-seg(p,.6,.64);
+    const dX=(P.delhi[0]-vx)*z;put(pinD,P.delhi);pinD.style.setProperty('--v',(win(p,.1,.4,.04)*clamp((dX-26)/50,0,1)*clamp((W-26-dX)/50,0,1)).toFixed(3));
+    put(pinA,A);pinA.style.setProperty('--v',seg(p,.165,.19).toFixed(3));pinA.style.setProperty('--t',tg.toFixed(3));
+    put(pinP,B);pinP.style.setProperty('--v',seg(p,.435,.46).toFixed(3));pinP.style.setProperty('--t',tg.toFixed(3));
+    // birth clocks
+    clk(cardA,utc(2003,6,15),-30,15,ease(seg(p,.19,.275)));
+    clk(cardP,utc(2005,4,21),1245,1305,ease(seg(p,.465,.55)));
+    // air line + km
+    mAir.style.setProperty('--dash',(1-ease(seg(p,.62,.7))).toFixed(4));
+    $('#mAir0').style.opacity=seg(p,.62,.64);
+    kmNum.textContent=Math.round(KM*ease(seg(p,.645,.72)));
+    put(kmTag,[(A[0]+B[0])/2,(A[1]+B[1])/2],0,-4);kmTag.style.setProperty('--v',(seg(p,.7,.73)*(1-seg(p,.8,.83))).toFixed(3));
+    // 2008 route + train
+    mRoute0.style.opacity=seg(p,.81,.83);mRoute.style.setProperty('--dash',(1-rt).toFixed(4));
+    const arr=seg(p,.93,.96);
+    put(pinT,[tr.x,tr.y],-20*arr,4*arr);pinT.style.setProperty('--v',seg(p,.835,.85).toFixed(3));
+    tTag.textContent=p>.935?'Aman':'2008';
+    kmLeft.textContent=Math.round(KM*(1-rt));
+  }
+  scene('sc-map',upd,lay);
+})();
+
+/* ===== 2 · school, 2011 ===== */
+(function(){
+  const room=$('#room'),spot=$('#spot'),gz=$('#gazeP'),hp=$('#hpop'),kids=[],N=24,HER=9,ME=20;
+  for(let i=0;i<N;i++){const k=document.createElement('div');k.className='kid'+(i===HER?' her':'')+(i===ME?' me':'');k.innerHTML='<i class="hd"></i><i class="bd"></i>';room.appendChild(k);kids.push(k)}
+  let her={x:0,y:0},me={x:0,y:0};
+  function lay(s){
+    const sr=s.stage.getBoundingClientRect(),rr=room.getBoundingClientRect();
+    const c=k=>({x:rr.left-sr.left+k.offsetLeft+k.offsetWidth/2,y:rr.top-sr.top+k.offsetTop+k.offsetHeight*.28});
+    her=c(kids[HER]);me=c(kids[ME]);
+    gz.setAttribute('d',`M${me.x},${me.y-6} Q${(me.x+her.x)/2},${Math.min(me.y,her.y)-46} ${her.x},${her.y+4}`);
+    hp.style.left=me.x+'px';hp.style.top=me.y+'px';
+    spot.style.setProperty('--sx',her.x+'px');spot.style.setProperty('--sy',(her.y+14)+'px');
+  }
+  function upd(p){
+    kids.forEach((k,i)=>{if(i!==ME)k.style.setProperty('--ko',ease(seg(p,i*.0025,.045+i*.0025)).toFixed(3))});
+    kids[ME].style.setProperty('--mo',ease(seg(p,.12,.2)).toFixed(3));
+    const dk=ease(seg(p,.47,.6));
+    spot.style.setProperty('--dk',dk.toFixed(3));spot.style.setProperty('--r',lerp(1100,96,dk).toFixed(1)+'px');
+    room.classList.toggle('blur',dk>0);room.style.setProperty('--bl',dk.toFixed(3));
+    kids[HER].classList.toggle('lit',p>.5);
+    gz.style.setProperty('--dash',(1-ease(seg(p,.67,.74))).toFixed(4));
+    hp.classList.toggle('on',p>.74);
+  }
+  scene('sc-school',upd,lay);
+})();
+
+/* ===== 3 · class 3 to 10: parallel lanes ===== */
+(function(){
+  const ticks=$('#ticks'),dA=$('#ldA'),dP=$('#ldP'),trA=$('#trA'),trP=$('#trP'),meet=$('#meet'),bbs=$$('.bb');
+  const yA=x=>28+22*sm(seg(x,62,90)),yP=x=>72-22*sm(seg(x,62,90));
+  let ra='',rp='';for(let x=0;x<=100;x+=2){ra+=(x?'L':'M')+x+','+yA(x).toFixed(2);rp+=(x?'L':'M')+x+','+yP(x).toFixed(2)}
+  $('#railA').setAttribute('d',ra);$('#railP').setAttribute('d',rp);
+  const labels=['3rd','4th','5th','6th','7th','8th','9th','10th'],TX=labels.map((_,i)=>10+i*9.4);
+  ticks.innerHTML=labels.map((l,i)=>`<i class="tick" style="left:${TX[i]}%"><span>${l}</span></i>`).join('');
+  const tk=$$('.tick',ticks);
+  function upd(p){
+    const x=6+84*ease(seg(p,.03,.9));
+    dA.style.left=dP.style.left=x+'%';dA.style.top=yA(x)+'%';dP.style.top=yP(x)+'%';
+    let a='',b='';for(let u=6;u<x;u+=2){a+=(u>6?'L':'M')+u+','+yA(u).toFixed(2);b+=(u>6?'L':'M')+u+','+yP(u).toFixed(2)}
+    a+=(a?'L':'M')+x+','+yA(x).toFixed(2);b+=(b?'L':'M')+x+','+yP(x).toFixed(2);
+    trA.setAttribute('d',a);trP.setAttribute('d',b);
+    tk.forEach((e,i)=>e.classList.toggle('lit',x>=TX[i]));
+    bbs.forEach(e=>{const bx=+e.dataset.bx,v=clamp((x-(bx-2))/3,0,1)*clamp(((bx+9)-x)/3,0,1);e.style.setProperty('--v',v.toFixed(3));e.style.left=bx+'%';e.style.top=(e.dataset.lane==='a'?yA(bx):yP(bx))+(e.classList.contains('dn')?4:-4)+'%'});
+    const lb=1-seg(x,72,82);dA.firstChild.style.opacity=dP.firstChild.style.opacity=lb;
+    meet.style.left=x+'%';meet.style.top='50%';meet.style.setProperty('--m',seg(x,86,90).toFixed(3));
+  }
+  scene('sc-silence',upd);
+})();
+
+/* ===== 4 · 21 Oct 2020: the first message ===== */
+(function(){
+  const chat=$('#chat'),phone=$('#phone'),stat=$('#phStat'),sDt=$('#sDt'),sWd=$('#sWd'),dayNum=$('#dayNum');
+  const pat=['me','her','her','me','me','her','me','her','her','me','her','me','me','her','me','her'],bars=[[78,52],[60],[88,64,40],[70],[55,80],[66],[84,48],[72,58],[50],[90,62],[64],[76,44],[58],[86,66,38],[68],[54]];
+  const bub=pat.map((w,i)=>{const d=document.createElement('div');d.className='bub '+w;d.innerHTML=bars[i].map(b=>`<i class="sk" style="width:${b*1.3}px;max-width:100%"></i>`).join('');chat.appendChild(d);return d});
+  const typ=document.createElement('div');typ.className='typing';typ.innerHTML='<i></i><i></i><i></i>';chat.appendChild(typ);
+  const base=utc(2020,9,21);
+  function upd(p){
+    phone.style.setProperty('--pv',ease(seg(p,0,.07)).toFixed(3));
+    const f=seg(p,.07,.62)*bub.length,n=Math.floor(f);
+    bub.forEach((b,i)=>b.classList.toggle('show',i<n));
+    const typing=p>.07&&p<.66&&(f-n)>.55&&n<bub.length;
+    typ.classList.toggle('show',typing);stat.textContent=typing?'typing…':'active now';
+    const days=Math.round(73*ease(seg(p,.7,.95))),ms=base+days*DAY;
+    sDt.textContent=fmtDate(ms);sWd.textContent=wdOf(ms);dayNum.textContent=days;
+  }
+  scene('sc-snap',upd);
+})();
+
+/* ===== 5 · 2 Jan 2021: two heartbeats become one ===== */
+(function(){
+  const cv=$('#ecg'),hug=$('#hug');let c,W=0,H=0;
+  const A={phi:0,buf:[],acc:0},Bt={phi:.37,buf:[],acc:0};let fired=false;
+  const STEP=3,Nn=()=>Math.ceil(W/STEP)+2;
+  function lay(s){W=s.W;H=Math.round(s.H*.46);c=sizeCanvas(cv,W,H);A.buf.length=0;Bt.buf.length=0}
+  function upd(p,t,dt,s){
+    const sync=ease(seg(p,.3,.57)),sep=1-sm(seg(p,.3,.57));
+    A.acc+=dt;Bt.acc+=dt;
+    while(A.acc>=1/60){A.acc-=1/60;Bt.acc-=1/60;A.phi+=64/3600;
+      const bpmB=lerp(92,64,sync);Bt.phi+=bpmB/3600+sync*.06*wrapD(A.phi-Bt.phi);if(sync>.985)Bt.phi=A.phi;
+      A.buf.push(ecgWave(A.phi%1));Bt.buf.push(ecgWave(((Bt.phi%1)+1)%1));if(A.buf.length>Nn()){A.buf.shift();Bt.buf.shift()}}
+    const fade=1-seg(p,.7,.78);cv.style.opacity=fade.toFixed(3);
+    if(fade>0){
+      c.clearRect(0,0,W,H);
+      const amp=H*.2,yA=H*(.5-.17*sep),yB=H*(.5+.17*sep);
+      c.lineJoin='round';c.lineCap='round';
+      const one=sep<.03;
+      if(!one){
+        for(const [tr,y,col,gl] of [[A,yA,'242,196,127',1],[Bt,yB,'185,167,238',1]]){
+          ecgPath(c,tr.buf,W,y,amp,STEP);c.strokeStyle=`rgba(${col},.22)`;c.lineWidth=7;c.stroke();
+          ecgPath(c,tr.buf,W,y,amp,STEP);c.strokeStyle=`rgba(${col},1)`;c.lineWidth=2.2;c.stroke();
+          const n=tr.buf.length,hx=W,hy=y-amp*tr.buf[n-1];c.fillStyle='#fff';c.beginPath();c.arc(hx-2,hy,3.4,0,6.283);c.fill();
+        }
+        c.font='400 16px Kalam,cursive';c.textAlign='left';const la=clamp(sep*1.6,0,1);
+        c.fillStyle=`rgba(242,196,127,${la})`;c.fillText('Aman',16,yA-amp*.9);c.fillStyle=`rgba(185,167,238,${la})`;c.fillText('Prachi',16,yB+amp*1.25);
+      }
+      if(sep<.4){
+        const al=1-sep/.4;ecgPath(c,A.buf,W,H*.5,amp,STEP);c.strokeStyle=`rgba(228,96,127,${(.28*al).toFixed(3)})`;c.lineWidth=11;c.stroke();
+        ecgPath(c,A.buf,W,H*.5,amp,STEP);c.strokeStyle=`rgba(255,214,222,${al.toFixed(3)})`;c.lineWidth=2.6;c.stroke();
+      }
+    }
+    // "Haan." moment
+    if(p>.6&&!fired){fired=true;Sky.burst(s.W/2,s.H*.4,54);Music.chime()}else if(p<.52)fired=false;
+    // hug
+    const hv=ease(seg(p,.7,.76));hug.style.setProperty('--hv',hv.toFixed(3));
+    const gap=lerp(Math.min(s.W*.3,150),18,ease(seg(p,.72,.85)));hug.style.setProperty('--hx',gap.toFixed(1)+'px');
+    hug.style.setProperty('--core',ease(seg(p,.8,.9)).toFixed(3));
+  }
+  scene('sc-yes',upd,lay);
+})();
+
+/* ===== 6 · 2021: the roller-coaster ===== */
+(function(){
+  const svg=$('#cstSvg'),car=$('#car'),armA=$('#armA'),armP=$('#armP'),far=$('#far'),hudD=$('#hudD'),hudN=$('#hudN'),hud=$('#hud');
+  const L=7600,STEP=10,NPT=L/STEP;
+  const ty=x=>{const r=sm(clamp(x/700,0,1));return -.03*x-r*(150*Math.sin(x/240)+62*Math.sin(x/97+1.7))};
+  let d='',d2='',ties='',sups='';
+  for(let i=0;i<=NPT;i++){const x=i*STEP,y=ty(x);d+=(i?'L':'M')+x+','+y.toFixed(1);d2+=(i?'L':'M')+x+','+(y+9).toFixed(1)}
+  for(let x=0;x<=L;x+=20){const y=ty(x);ties+=`M${x},${(y+3).toFixed(1)}L${x},${(y+11).toFixed(1)}`}
+  for(let x=0;x<=L;x+=60)sups+=`<line class="sup" x1="${x}" y1="${(ty(x)+10).toFixed(1)}" x2="${x}" y2="340"/>`;
+  $('#cst').setAttribute('d',d);$('#cst2').setAttribute('d',d2);$('#sups').innerHTML=sups;
+  const tp=document.createElementNS(NS,'path');tp.setAttribute('class','tie');tp.setAttribute('d',ties);$('#ties').appendChild(tp);
+  $('#gnd').setAttribute('d',`M-400,300L${L+800},340L${L+800},1600L-400,1600Z`);
+  const XMAX=L-80,T=[0];const speed=x=>clamp(1+.9*((ty(x+5)-ty(x-5))/10),.55,2);
+  for(let i=1;i<=NPT;i++){const xm=(i-.5)*STEP;T.push(T[i-1]+STEP/speed(xm))}
+  const TMAX=T[Math.floor(XMAX/STEP)];
+  const carX=f=>{const tt=f*TMAX;let lo=0,hi=NPT;while(hi-lo>1){const m=(lo+hi)>>1;T[m]<=tt?lo=m:hi=m}const u=(tt-T[lo])/((T[lo+1]-T[lo])||1);return Math.min(XMAX,(lo+u)*STEP)};
+  const sts=$$('#stations .st'),SF=[.055,.18,.31,.44,.57,.7,.83].map(f=>f*L);
+  let W=0,H=0,camY=null;
+  function lay(s){W=s.W;H=s.H;camY=null}
+  const base=utc(2021,0,2);
+  function upd(p,t,dt){
+    const f=ease(seg(p,.04,.93)),x=carX(f),y=ty(x);
+    if(camY===null)camY=y;camY+=(y-camY)*(RM?1:.12);
+    const vh=860,vw=vh*W/H,vx=x-vw*.33,vy=camY-vh*.5;
+    svg.setAttribute('viewBox',`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    const sl=(ty(x+12)-ty(x-12))/24,ang=clamp(Math.atan(sl),-.75,.75);
+    car.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(ang*57.3).toFixed(1)})`);
+    const down=clamp(sl*2.2,0,1),wob=Math.sin(t*9)*4*down;
+    armA.setAttribute('transform',`rotate(${(55*(1-down)+wob).toFixed(1)} -12 -8)`);armP.setAttribute('transform',`rotate(${(-55*(1-down)-wob).toFixed(1)} 12 -8)`);
+    far.style.setProperty('--fx',(-vx*.12).toFixed(1));
+    sts.forEach((el,i)=>el.style.setProperty('--v',clamp((440-Math.abs(x-SF[i]))/120,0,1).toFixed(3)));
+    const days=Math.round(324*f);hudD.textContent=fmtDate(base+days*DAY);hudN.textContent='din '+days;
+    hud.style.setProperty('--hv',(seg(p,.02,.06)*(1-seg(p,.9,.95))).toFixed(3));
+  }
+  scene('sc-year',upd,lay);
+})();
+
+/* ===== 7 · 22 Nov & 28 Dec 2021 ===== */
+(function(){
+  const pair=$('#pair'),th=$('#th'),nmA=$('#nmA'),nmP=$('#nmP'),fog=$('#fog'),sp=$$('.spark',pair);
+  const dirs=sp.map((_,i)=>({a:i/sp.length*6.283+rnd(-.3,.3),r:rnd(50,130)}));
+  function upd(p,t,dt,s){
+    const W=s.W,H=s.H,sep1=lerp(40,Math.min(W*.4,200),ease(seg(p,.1,.55))),sep2=lerp(sep1,Math.min(W*.46,230),ease(seg(p,.55,.72)));
+    const D=p<.55?sep1:sep2,gone=ease(seg(p,.74,.97));
+    const ax=-D/2,pxx=D/2+gone*W*.34,py=-gone*H*.2;
+    pair.style.setProperty('--ax',ax.toFixed(1)+'px');pair.style.setProperty('--ay','0px');pair.style.setProperty('--as',lerp(1,.92,gone).toFixed(3));pair.style.setProperty('--ao',lerp(1,.8,gone).toFixed(3));
+    pair.style.setProperty('--px',pxx.toFixed(1)+'px');pair.style.setProperty('--py',py.toFixed(1)+'px');
+    pair.style.setProperty('--ps',lerp(1,.12,gone).toFixed(3));pair.style.setProperty('--po',lerp(1,.12,gone).toFixed(3));pair.style.setProperty('--pb',(gone*3).toFixed(2)+'px');
+    // the thread stretches, thins, snaps
+    const snap=seg(p,.5,.56),alive=p<.52;
+    const len=D,thick=lerp(4,.8,seg(p,.14,.5));
+    th.style.left=ax+'px';th.style.width=len+'px';th.style.height=thick.toFixed(2)+'px';th.style.marginTop=(-thick/2)+'px';th.style.opacity=alive?(1-seg(p,.46,.52)*.6):0;
+    th.style.transform=`scaleX(${alive?1:0})`;
+    sp.forEach((e,i)=>{const q=dirs[i],k=ease(snap),o=(snap>0&&snap<1)||snap>=1?clamp(1.15-seg(p,.52,.66),0,1):0;
+      e.style.opacity=snap>0?o:0;e.style.transform=`translate(${(Math.cos(q.a)*q.r*k+(ax+D/2)).toFixed(1)}px,${(Math.sin(q.a)*q.r*k+k*k*60).toFixed(1)}px)`});
+    const nv=seg(D,60,110);nmA.style.left=ax+'px';nmA.style.opacity=nv;nmP.style.left=pxx+'px';nmP.style.top=(34+py)+'px';nmP.style.opacity=nv*clamp(1-gone*1.6,0,1);
+    fog.style.setProperty('--fg',seg(p,.72,.98).toFixed(3));
+  }
+  scene('sc-apart',upd);
+})();
+
+/* ===== 8 · 28 Dec 2021 -> 17 Aug 2026: star trails ===== */
+(function(){
+  const cv=$('#trails'),yrB=$('#yrB'),yrS=$('#yrS');let c,W=0,H=0,cx=0,cy=0,R=0,stars=[];
+  const t0=utc(2021,11,28),t1=utc(2026,7,17),TOT=Math.round((t1-t0)/DAY);
+  function lay(s){W=s.W;H=s.H;c=sizeCanvas(cv,W,H);cx=W/2;cy=H*.34;R=Math.min(W*.46,H*.3);
+    stars=Array.from({length:150},()=>({r:Math.sqrt(Math.random())*R*1.9+6,a:rnd(0,6.283),l:rnd(.5,1.3),al:rnd(.35,.9),s:rnd(.6,1.6)}))}
+  function upd(p,t){
+    const f=seg(p,.02,.98),th=f*Math.PI*2*4.64;
+    c.clearRect(0,0,W,H);c.lineCap='round';
+    for(const st of stars){const a0=st.a-th;
+      for(let i=0;i<6;i++){c.beginPath();c.arc(cx,cy,st.r,a0+st.l*i/6,a0+st.l*(i+1)/6);c.strokeStyle=`rgba(205,220,255,${(st.al*(1-(i+.5)/6)*.8).toFixed(3)})`;c.lineWidth=st.s;c.stroke()}
+      c.fillStyle=`rgba(235,242,255,${st.al})`;c.beginPath();c.arc(cx+Math.cos(a0)*st.r,cy+Math.sin(a0)*st.r,st.s*.9,0,6.283);c.fill()}
+    const aA=-th+.4;
+    for(const [ang,col,glow] of [[aA,'242,196,127','#f2c47f'],[aA+Math.PI,'185,167,238','#b9a7ee']]){
+      const Rm=R*.82;
+      for(let i=0;i<14;i++){c.beginPath();c.arc(cx,cy,Rm,ang+2.6*i/14,ang+2.6*(i+1)/14);c.strokeStyle=`rgba(${col},${(.85*(1-(i+.5)/14)).toFixed(3)})`;c.lineWidth=3;c.stroke()}
+      const hx=cx+Math.cos(ang)*Rm,hy=cy+Math.sin(ang)*Rm,g=c.createRadialGradient(hx,hy,0,hx,hy,22);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,`rgba(${col},.9)`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.beginPath();c.arc(hx,hy,22,0,6.283);c.fill()}
+    // the pole star both of them keep looking at
+    const pg=c.createRadialGradient(cx,cy,0,cx,cy,16);pg.addColorStop(0,'rgba(255,255,255,1)');pg.addColorStop(.3,'rgba(255,240,200,.7)');pg.addColorStop(1,'rgba(255,240,200,0)');c.fillStyle=pg;c.beginPath();c.arc(cx,cy,16,0,6.283);c.fill();
+    c.strokeStyle='rgba(255,245,215,.6)';c.lineWidth=1;c.beginPath();c.moveTo(cx-20,cy);c.lineTo(cx+20,cy);c.moveTo(cx,cy-20);c.lineTo(cx,cy+20);c.stroke();
+    const ms=t0+f*(t1-t0),d=new Date(ms);yrB.textContent=d.getUTCFullYear();yrS.textContent=MONTHS[d.getUTCMonth()]+' · din '+Math.round(f*TOT);
+  }
+  scene('sc-years',upd,lay);
+})();
+
+/* ===== 9 · 17 Aug 2026: storm, then the one constant ===== */
+(function(){
+  const cv=$('#storm'),fl=$('#flash');let c,W=0,H=0;const tr={phi:0,buf:[],acc:0};let flash=0,next=2.2;
+  function lay(s){W=s.W;H=s.H;c=sizeCanvas(cv,W,H)}
+  function upd(p,t,dt,s){
+    const calm=sm(seg(p,.4,.62)),on=seg(p,.06,.16);
+    c.clearRect(0,0,W,H);
+    if(on>0){const A=lerp(H*.075,H*.012,calm);
+      for(let i=0;i<8;i++){const by=H*(.46+i*.05);c.beginPath();
+        for(let x=0;x<=W;x+=6){const y=by+A*(Math.sin(x*.012+t*2.2*(1-.6*calm)+i)+.5*(1-calm)*Math.sin(x*.031-t*3.1+i*2)+.3*Math.pow(1-calm,2)*Math.sin(x*.07+t*5+i));x?c.lineTo(x,y):c.moveTo(x,y)}
+        const r=Math.round(lerp(140,242,calm)),g=Math.round(lerp(165,196,calm)),b=Math.round(lerp(225,127,calm));
+        c.strokeStyle=`rgba(${r},${g},${b},${((.42-i*.035)*on).toFixed(3)})`;c.lineWidth=1.4;c.stroke()}}
+    // the constant heartbeat
+    const ea=seg(p,.6,.68);
+    tr.acc+=dt;while(tr.acc>=1/60){tr.acc-=1/60;tr.phi+=64/3600;tr.buf.push(ecgWave(tr.phi%1));if(tr.buf.length>Math.ceil(W/3)+2)tr.buf.shift()}
+    if(ea>0){ecgPath(c,tr.buf,W,H*.3,H*.07,3);c.strokeStyle=`rgba(228,96,127,${(.28*ea).toFixed(3)})`;c.lineWidth=9;c.stroke();ecgPath(c,tr.buf,W,H*.3,H*.07,3);c.strokeStyle=`rgba(255,214,200,${ea.toFixed(3)})`;c.lineWidth=2.4;c.stroke()}
+    // soft lightning, only while the anger is being heard
+    if(!RM&&p>.14&&p<.34){next-=dt;if(next<=0){flash=.3;next=rnd(2.6,4.2)}}
+    flash*=Math.pow(.02,dt);fl.style.setProperty('--fl',flash.toFixed(3));
+    if(s.center)Sky.setMood(p<.45?'rain':p<.62?'cool':'glow');
+  }
+  scene('sc-aug',upd,lay);
+})();
+
+/* ===== 10 · aaj: a slow sunrise ===== */
+(function(){
+  const st=$('#todayStage'),sun=$('#sun');let H=0;
+  const mixc=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],t)));
+  const TOP=[[10,13,36],[33,30,86],[86,66,140],[120,100,170]],MID=[[10,13,36],[60,36,98],[184,92,120],[246,154,128]],HOR=[[10,13,36],[110,52,104],[240,140,108],[255,206,150]];
+  const pick=(arr,q)=>{const x=q*(arr.length-1),i=Math.min(arr.length-2,Math.floor(x));return mixc(arr[i],arr[i+1],x-i)};
+  function lay(s){H=s.H}
+  function upd(p){
+    const q=sm(seg(p,.05,.86)),a=pick(TOP,q),b=pick(MID,q),c=pick(HOR,q);
+    st.style.background=`linear-gradient(180deg,rgb(${a}) 0%,rgb(${b}) 54%,rgb(${c}) 100%)`;
+    sun.style.setProperty('--sy',lerp(H*.92,H*.2,q).toFixed(1)+'px');
+    Sky.over.star=1-q*.9;
+  }
+  scene('sc-today',upd,lay);
+})();
+
+/* ===== 11 · the heart that mends (kintsugi) ===== */
+(function(){
+  const svg=$('#heart');let W=0,H=0,P=[],n=24,C0=15,C1=16,els={};
+  function lay(s){
+    W=s.W;H=Math.round(s.H*.62);const sc=Math.min(W*.34,H*.3)/16,cx=W/2,cy=H*.5-2.5*sc;
+    P=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;P.push([cx+sc*16*Math.pow(Math.sin(t),3),cy-sc*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    let h=`<defs><radialGradient id="hf" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#e4607f" stop-opacity=".5"/><stop offset="1" stop-color="#e4607f" stop-opacity="0"/></radialGradient></defs><path id="hFill" fill="url(#hf)" opacity="0"/><path id="hLn0" class="ln" pathLength="1"/><path id="hLn" class="ln" pathLength="1"/><path id="hGold" class="gold" pathLength="1"/>`;
+    for(let i=0;i<n;i++)h+=`<circle class="st2" id="hs${i}" r="2.4"/>`;
+    h+=`<circle id="hsA" r="7" fill="#f2c47f"/><circle id="hsP" r="7" fill="#b9a7ee"/><text id="hTA">Aman</text><text id="hTP">Prachi</text><text id="hTT" y="${H-6}" x="${cx}">Aman &middot; Prachi</text>`;
+    svg.innerHTML=h;els={fill:$('#hFill'),l0:$('#hLn0'),l:$('#hLn'),g:$('#hGold'),sA:$('#hsA'),sP:$('#hsP'),tA:$('#hTA'),tP:$('#hTP'),tT:$('#hTT'),s:P.map((_,i)=>$('#hs'+i))};
+    els.fill.setAttribute('d','M'+P.map(q=>q.join(',')).join('L')+'Z');
+    const iA=21,iP=3;els.tA.setAttribute('x',P[iA][0]-8);els.tA.setAttribute('y',P[iA][1]-16);els.tP.setAttribute('x',P[iP][0]+8);els.tP.setAttribute('y',P[iP][1]-16);
+  }
+  function upd(p,t){
+    const g=ease(seg(p,.04,.3)),gap=sm(seg(p,.28,.4))*(1-sm(seg(p,.52,.62)))*Math.min(W,520)*.05;
+    const ux=P[C1][0]-P[C0][0],uy=P[C1][1]-P[C0][1],ul=Math.hypot(ux,uy)||1,dx=ux/ul,dy=uy/ul;
+    const Q=P.map((q,i)=>i===C0?[q[0]-dx*gap,q[1]-dy*gap]:i===C1?[q[0]+dx*gap,q[1]+dy*gap]:q);
+    let d='';for(let k=0;k<n;k++){const q=Q[(C1+k)%n];d+=(k?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)}
+    els.l.setAttribute('d',d);els.l.style.setProperty('--dash',(1-clamp(g*n/(n-1),0,1)).toFixed(4));
+    els.l0.setAttribute('d',`M${P[C0]}L${P[C1]}`);els.l0.style.setProperty('--dash',(1-clamp(g*n-(n-1),0,1)).toFixed(4));els.l0.style.opacity=1-seg(p,.28,.31);
+    // kintsugi: gold fills the crack
+    els.g.setAttribute('d',`M${P[C0]}Q${(P[C0][0]+P[C1][0])/2-6},${(P[C0][1]+P[C1][1])/2+4} ${P[C1]}`);
+    els.g.style.setProperty('--dash',(1-ease(seg(p,.58,.68))).toFixed(4));
+    P.forEach((q,i)=>{const o=(i-C1+n)%n,e=els.s[i],pos=(i===C0||i===C1)?Q[i]:q;e.setAttribute('cx',pos[0].toFixed(1));e.setAttribute('cy',pos[1].toFixed(1));
+      const vis=clamp(g*n-o,0,1),tw=.65+.35*Math.sin(t*2+i),hurt=(i===C0||i===C1)?1-.7*sm(seg(p,.28,.4))*(1-sm(seg(p,.58,.68))):1;e.style.opacity=(vis*tw*hurt).toFixed(3)});
+    const sa=seg(p,.1,.3);els.sA.setAttribute('cx',P[21][0]);els.sA.setAttribute('cy',P[21][1]);els.sA.style.opacity=sa;els.sP.setAttribute('cx',P[3][0]);els.sP.setAttribute('cy',P[3][1]);els.sP.style.opacity=sa;
+    els.tA.style.opacity=els.tP.style.opacity=seg(p,.2,.34);
+    els.fill.style.opacity=seg(p,.64,.8)*(.8+.2*Math.sin(t*1.6));
+    els.tT.style.opacity=seg(p,.78,.88);
+  }
+  scene('sc-stars',upd,lay);
+})();
+
+/* ===== map autoplay: hands-free, pace follows text length; any touch/scroll pauses it ===== */
+const Auto=(()=>{
+  const s=byId['sc-map'],btn=$('#autoBtn'),N=400,cov=new Float32Array(N+1).fill(Infinity);
+  let on=!RM,idle=0,y=null;
+  s.items.forEach(i=>{if(!i.e.classList.contains('beat'))return;const v=(i.b-i.a)/(2.6+i.e.textContent.trim().split(/\s+/).length*.28);for(let k=Math.round(i.a*N);k<=Math.round(i.b*N);k++)cov[k]=Math.min(cov[k],v)});
+  const speed=p=>Math.min(.022,cov[Math.round(p*N)]);
+  ['wheel','touchstart','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,e=>{if(!(e.target.closest&&e.target.closest('#autoBtn')))idle=performance.now()},{passive:true}));
+  const label=()=>{btn.setAttribute('aria-pressed',on);btn.innerHTML=on?'Auto &middot; chalu':'&#9654; Auto chalao'};
+  btn.addEventListener('click',()=>{on=!on;idle=0;y=null;label()});label();
+  return{tick(dt){
+    const r=s.el.getBoundingClientRect(),vh=innerHeight,span=r.height-vh,pinned=r.top<=1&&r.bottom>=vh-1&&Intro.t0>=0;
+    btn.classList.toggle('show',pinned&&!veil.hidden===false);
+    if(!on||!pinned||Intro.v<1||document.hidden||!$('#hide').hidden||performance.now()-idle<3200){y=null;return}
+    const top0=scrollY+r.top;if(y===null||Math.abs(scrollY-y)>3)y=scrollY;
+    const p=(y-top0)/span;if(p>=.9995)return;
+    y=Math.min(top0+span,y+speed(p)*span*dt);scrollTo(0,y);
+  }}
+})();
+
+/* ===== main loop ===== */
+let lastT=0;
+const bar=$('#bar');
+function frame(ms){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  const t=ms/1000,dt=Math.min(.05,t-lastT||0);lastT=t;
+  if(Intro.t0>=0&&Intro.v<1)Intro.v=clamp((ms-Intro.t0)/2400,0,1);
+  const vh=innerHeight,rects=SC.map(s=>s.el.getBoundingClientRect());
+  SC.forEach((s,i)=>{
+    const r=rects[i];if(!(r.bottom>-vh*.3&&r.top<vh*1.3)){s.act=false;s.center=false;return}
+    const raw=clamp(-r.top/Math.max(1,r.height-vh),0,1);s.raw=raw;
+    if(!s.act){s.cur=raw;s.act=true}
+    if(RM)s.cur=raw;else if(s.id==='sc-map'){const w=4.6;s.v=s.v||0;s.v+=(w*w*(raw-s.cur)-2*w*s.v)*dt;s.cur+=s.v*dt}else s.cur+=(raw-s.cur)*(1-Math.exp(-dt*7));if(Math.abs(raw-s.cur)<.0003){s.cur=raw;s.v=0}
+    s.center=r.top<=vh/2&&r.bottom>=vh/2;
+    const p=s.cur;for(const it of s.items)it.e.style.setProperty('--v',win(p,it.a,it.b,it.f).toFixed(3));
+    s.upd&&s.upd(p,t,dt,s);
+  });
+  if(!byId['sc-today'].act)Sky.over.star=1;
+  Auto.tick(dt);
+  Sky.draw(t,dt);
+  const max=document.documentElement.scrollHeight-vh;bar.style.transform='scaleX('+(max>0?clamp(scrollY/max,0,1):0).toFixed(4)+')';
+}
+addEventListener('resize',layoutAll);
+layoutAll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layoutAll);
+requestAnimationFrame(frame);
+
+})();
+</script>
+
+</body></html>
