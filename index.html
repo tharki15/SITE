@@ -361,6 +361,85 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
 #sapSvg .fl{animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
 
+/* =====================================================================
+   ADDITIONS: saat wajah, slow dance, barish ki chhatri, chitthi, blush meter
+   ===================================================================== */
+.rs-ico{display:block;width:26px;height:26px;color:var(--gold);filter:drop-shadow(0 0 8px rgba(242,196,127,.6))}
+.nsvg{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 40px);width:100%;height:60%;overflow:visible}
+
+/* ---------- saat wajah ---------- */
+#sc-reasons .stage{background:radial-gradient(100% 70% at 50% 30%,#2b1450 0,#150f38 58%,#0a0a22 100%)}
+#rsSvg{position:absolute;left:0;top:calc(env(safe-area-inset-top,0px) + 30px);width:100%;height:56%;overflow:visible}
+#rsHG{transform-box:fill-box;transform-origin:50% 55%}
+#rsSvg .hb{fill:rgba(228,96,127,.07);stroke:rgba(242,196,127,.45);stroke-width:1.6;stroke-linejoin:round}
+#rsSvg .hl{fill:none;stroke:#ffe7b3;stroke-width:1.8;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(242,196,127,.8))}
+#rsSvg .os{color:rgba(185,167,238,.38);transition:color .7s,filter .7s}
+#rsSvg .os.on{color:#f2c47f;filter:drop-shadow(0 0 7px rgba(242,196,127,.95))}
+#rsSvg .rn{font:italic 300 50px var(--f-display);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(10,8,30,.55);stroke-width:5px;stroke-linejoin:round}
+#rsSvg .rl{font:500 10px var(--f-body);letter-spacing:.34em;text-transform:uppercase;fill:#ffe7b3;text-anchor:middle;paint-order:stroke;stroke:rgba(10,8,30,.55);stroke-width:3px}
+
+/* ---------- slow dance ---------- */
+#sc-dance .stage{background:linear-gradient(180deg,#060919 0,#12113a 52%,#2c1a54 100%)}
+#dnSvg .gnd{fill:#0a0a26}
+#dnSvg .tw1{animation:tw 2.6s ease-in-out infinite}
+#dnSvg .tw2{animation:tw 2.6s ease-in-out -1.3s infinite}
+
+/* ---------- barish + chhatri ---------- */
+#sc-rain .stage{background:linear-gradient(180deg,#080e22 0%,#0e1834 55%,#142446 100%)}
+#rnBow path{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--dash,1);opacity:.62}
+#rnRain{fill:none;stroke:rgba(170,200,255,.6);stroke-width:1.3;stroke-linecap:round}
+#rnSpl{fill:none;stroke:rgba(205,222,255,.85);stroke-width:2.2;stroke-linecap:round}
+#rnRip ellipse{fill:none;stroke:rgba(190,215,255,.75);stroke-width:.8}
+
+/* ---------- chitthi ---------- */
+.env{display:block;margin:2.4rem auto 0;padding:0;border:0;background:none;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
+.env-in{position:relative;display:block;width:min(78vw,300px);height:min(50vw,192px);margin:0 auto;perspective:700px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.env:hover .env-in{transform:translateY(-4px) rotate(-1deg)}
+.env-bk{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#e8d3b3,#d6bb93)}
+.env-ltr{position:absolute;left:8%;right:8%;top:10%;bottom:8%;z-index:2;border-radius:4px;background:linear-gradient(180deg,#fffaf0,#f6ead3);box-shadow:0 0 0 1px rgba(155,47,87,.08);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .35s}
+.env-ltr::before{content:"";position:absolute;left:16%;right:16%;top:22%;height:3px;border-radius:3px;background:rgba(155,47,87,.22);box-shadow:0 12px 0 rgba(155,47,87,.16),0 24px 0 rgba(155,47,87,.12)}
+.env.open .env-ltr{transform:translateY(-46%)}
+.env-pk{position:absolute;inset:0;z-index:3;border-radius:8px;background:linear-gradient(160deg,#f6ead6,#e4cca7);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-fl{position:absolute;inset:0;z-index:4;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#efdcbd,#d9c098);clip-path:polygon(0 0,100% 0,50% 56%);transform-origin:50% 0}
+.env.open .env-fl{animation:flapO .9s cubic-bezier(.4,.1,.2,1) forwards}
+.env-seal{position:absolute;left:50%;top:56%;z-index:5;width:34px;height:34px;margin:-17px 0 0 -17px;color:#e4607f;filter:drop-shadow(0 2px 6px rgba(155,47,87,.6));animation:bhb 1.6s ease-in-out infinite;transition:opacity .5s}
+.env.open .env-seal{opacity:0;animation:none}
+.env-hint{display:block;margin-top:1.1rem;font:400 1.2rem/1.3 var(--f-hand);color:var(--gold);animation:bobh 2.2s ease-in-out infinite}
+.env.open .env-hint{animation:none;color:var(--lav-soft)}
+.pw{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows 1.8s cubic-bezier(.2,.7,.2,1),margin-top 1s ease}
+.pw.open{grid-template-rows:1fr;margin-top:2.4rem}
+.paper{min-height:0;overflow:hidden;padding-inline:1.2rem}
+.paper-in{position:relative;max-width:34rem;margin:0 auto 2.6rem;padding:clamp(1.5rem,5vw,2.4rem) clamp(1.2rem,5vw,2.2rem) 1.6rem;text-align:left;color:#3a2a4a;background:linear-gradient(170deg,#fbf3e4,#f1e2c8);border-radius:6px;box-shadow:0 30px 60px -24px rgba(0,0,0,.85),inset 0 0 40px rgba(155,47,87,.08);transform:rotate(-.6deg);font:400 clamp(1.1rem,3.7vw,1.3rem)/1.85 var(--f-hand)}
+.paper-in::before{content:"";position:absolute;left:clamp(.7rem,2.6vw,1.2rem);top:0;bottom:0;width:1px;background:rgba(228,96,127,.28)}
+.stamp{position:absolute;right:1rem;top:.9rem;width:42px;height:42px;display:grid;place-items:center;border:1.5px dashed rgba(155,47,87,.5);border-radius:6px;color:#e4607f;transform:rotate(7deg)}
+.stamp svg{width:20px;height:20px}
+.pl{margin:0 0 1rem;opacity:0;transform:translateY(12px);filter:blur(3px)}
+.pw.open .pl{opacity:1;transform:none;filter:none;transition:opacity 1.3s ease calc(var(--i)*.8s + 1s),transform 1.3s ease calc(var(--i)*.8s + 1s),filter 1.3s ease calc(var(--i)*.8s + 1s)}
+.pl em{font-style:normal;color:#9b2f57}
+.pl mark{background:linear-gradient(transparent 52%,rgba(228,96,127,.3) 52%);color:inherit;padding:0 .1em}
+.pl.sg{margin-top:1.4rem;font-size:1.15em;color:#6b2142}
+
+/* ---------- blush meter ---------- */
+.blush{margin:5rem auto 0;max-width:30rem}
+.title.sm{font-size:clamp(1.6rem,4.4vw,2.3rem)}
+.bheart{position:relative;display:grid;place-items:center;width:132px;height:132px;margin:1.4rem auto 1.4rem;border:0;border-radius:50%;cursor:pointer;color:var(--rose);background:radial-gradient(circle,rgba(228,96,127,.24),transparent 70%);-webkit-tap-highlight-color:transparent}
+.bheart svg{position:relative;width:76px;height:76px;filter:drop-shadow(0 0 16px rgba(228,96,127,.8));animation:bhb 1.5s ease-in-out infinite}
+.bheart.hit svg{animation:bhit .5s ease-out}
+.bheart .ring{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:1.5px solid var(--rose);animation:ringp 2.8s ease-out infinite}
+.bheart .ring+.ring{animation-delay:1.4s}
+.bmeta{display:flex;justify-content:space-between;margin:0 0 .5rem;font:500 .74rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--lav-soft)}
+.bmeter{height:10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);overflow:hidden}
+.bmeter i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#f4a7b8,var(--rose),var(--gold));box-shadow:0 0 18px rgba(228,96,127,.7);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bmsg{min-height:3.4em;margin:1.2rem auto 0;font:italic 300 clamp(1.1rem,3.6vw,1.4rem)/1.5 var(--f-display);color:#fff;text-wrap:balance}
+.blushfx{position:fixed;inset:0;z-index:62;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 62%,rgba(255,110,150,.42),rgba(228,96,127,.16) 55%,transparent 80%)}
+.blushfx.on{animation:blushp 2.8s ease}
+
+@keyframes flapO{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{transform:rotateX(90deg);z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes bhb{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.08)}70%{transform:scale(1)}}
+@keyframes bhit{0%{transform:scale(.82)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes bobh{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes blushp{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none;filter:none}
@@ -389,20 +468,20 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
 
 <div id="veil" role="dialog" aria-modal="true" aria-label="Shuruaat">
   <div class="veil-in">
-    <p class="v-eyebrow">For You 😘</p>
-    <h2 class="v-name" id="vname" aria-label="Prachi 😘">&nbsp;</h2>
-    <p class="v-line">A beautiful story, of Our</p>
-    <p class="v-hint">Andhere mein, bluetooth ke saath, aaram se, dheere-dheere scroll karte hue dekhna</p>
-    <button id="open" class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Click Here Prachu 😘</button>
-    <p class="v-fine">Halka sa music chalega, upar-right ke button se band ho jaata hai. And agar koi paas aa jaaye, toh upar-left ka button, website ko ek tap mein chhupa deta hai.</p>
+    <p class="v-eyebrow">For You Only</p>
+    <h2 class="v-name" id="vname" aria-label="Prachu,">&nbsp;</h2>
+    <p class="v-line">Kuch baatein thi jo main bas chat mein likh ke bhejna nahi chahta tha. Isliye ye banaya.</p>
+    <p class="v-hint">Headphones laga le, aur aaram se dekh</p>
+    <button id="open" class="btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Dikha</button>
+    <p class="v-fine">Music ka button upar right side pe hai. Koi paas aa jaaye, toh upar left pe tap kar dena, page chhup jaayega.</p>
   </div>
 </div>
-<div id="hide" hidden role="button" tabindex="0" aria-label="Page wapas kholo">click there again</div>
+<div id="hide" hidden role="button" tabindex="0" aria-label="Wapas aaja">Wapas aaja</div>
 
 <main id="story">
 
 <!-- 1 · BHARAT, 2003, 2005, distance, 2008 -->
-<section class="scene" id="sc-map" style="--len:12" data-mood="warm" data-nav="Bharat" aria-label="Bharat ka naksha: Aliganj, Ahmedabad aur dono ke beech ka faasla">
+<section class="scene" id="sc-map" style="--len:12" data-mood="warm" data-nav="Shuruaat" aria-label="Bharat ka naksha: Aliganj, Ahmedabad aur dono ke beech ka faasla">
   <div class="stage">
     <svg id="mapsvg" class="layer" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs><linearGradient id="airg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2c47f"/><stop offset=".5" stop-color="#f4a7b8"/><stop offset="1" stop-color="#b9a7ee"/></linearGradient></defs>
@@ -425,97 +504,48 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       <div class="kmtag" id="kmTag"><span>&asymp; 1034 km</span></div>
     </div>
     <div class="capzone">
-      <div class="beat" data-a="0" data-b=".075" data-f=".02">
-        <h2 class="t-head">Our <em>India</em></h2>
-        <p class="t-line">140+ crore se zyada logo ki stories hai yahan... Hum sirf do ki story dekhte hai, my Love 😘</p>
-      </div>
-      <div class="beat" data-a=".175" data-b=".375">
-        <div class="birth g" id="cardA">
+      <div class="beat" data-a="0" data-b="0.075" data-f=".02"><h2 class="t-head">Tab hum ek doosre ko <em>jaante bhi nahi</em> the.</h2></div>
+      <div class="beat" data-a="0.175" data-b="0.375"><div class="birth g" id="cardA">
           <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle class="face" cx="50" cy="50" r="46"/><g class="tks"></g><line class="h" x1="50" y1="50" x2="50" y2="29"/><line class="m" x1="50" y1="50" x2="50" y2="14"/><circle class="pivot" cx="50" cy="50" r="3.4"/></svg>
-          <div class="bt"><div class="d">15 July 2003</div><div class="tm"><span>12:15</span><small>AM</small></div><div class="pl">Etah &middot; Uttar Pradesh</div></div>
-        </div>
-        <p class="t-line">raat ke 12:15 par, UP me I was born & Naam mila,<em>Aman.</em> Matlab: sukoon & peace</p>
-        <p class="t-small">Us raat chaand lagbhag poora tha.</p>
-      </div>
-      <div class="beat" data-a=".445" data-b=".63">
-        <div class="birth p" id="cardP">
+          <div class="bt"><div class="d">15 July 2003</div><div class="tm"><span>12:15</span><small>AM</small></div><div class="pl">Etah &middot; Uttar Pradesh</div></div><p class="t-line">I was born. Naam rakha <em>Aman,</em> matlab sukoon&hellip;</p><p class="t-hand">but mere sukoon ka toh paida hona bhi baaki tha</p></div>
+      <div class="beat" data-a="0.445" data-b="0.63"><div class="birth p" id="cardP">
           <svg class="clock" viewBox="0 0 100 100" aria-hidden="true"><circle class="face" cx="50" cy="50" r="46"/><g class="tks"></g><line class="h" x1="50" y1="50" x2="50" y2="29"/><line class="m" x1="50" y1="50" x2="50" y2="14"/><circle class="pivot" cx="50" cy="50" r="3.4"/></svg>
-          <div class="bt"><div class="d">21 May 2005</div><div class="tm"><span>9:45</span><small>PM</small></div><div class="pl">Ahmedabad &middot; Gujarat</div></div>
-        </div>
-        <p class="t-line">Lagbhag do saal baad, Ahmedabad mein, raat ke 9:45 par you were born & Naam mila,<em>Prachi.</em> Matlab: poorab, jahan se subah hoti hai.</p>
-        <p class="t-small">Us raat bhi chaand lagbhag poora tha.</p>
-      </div>
-      <div class="beat" data-a=".665" data-b=".745">
-        <p class="t-date">Dono ke beech</p>
-        <p class="t-num"><span id="kmNum">0</span><small>km</small></p>
-        <p class="t-small">ka distance lagbhag 1000+ km</p>
-      </div>
-      <div class="beat" data-a=".755" data-b=".805">
-        <h2 class="t-head">Aur hum dono ek doosre ke existance se <em>bilkul anjaan.</em></h2>
-        <p class="t-line">Beech mein Chambal ke beehad, Aravalli ki pahaadiyaan, aur ek poora &lsquo;different family environment&rsquo;.</p>
-        <p class="t-small">Light yeh distance 0.003 second mein paar kar leti hai, lekin Hamein ek-doosre tak pahunchne mein saalon lage</p>
-      </div>
-      <div class="beat" data-a=".81" data-b=".86" data-f=".02">
-        <p class="t-date">In 2008</p>
-        <h2 class="t-head">Ek train, Ek naya shehar <em>I came to Ahmedabad</em></h2>
-      </div>
-      <div class="beat" data-a=".865" data-b=".935" data-f=".02">
-        <p class="t-num"><span id="kmLeft">1034</span><small>km baaki</small></p>
-        <p class="t-line">Kismat ne beech ke raaste ek-ek karke chhote kar diye.</p>
-      </div>
-      <div class="beat" data-a=".945" data-b="1">
-        <h2 class="t-head">Ab hum <em>ek hi shehar</em> mein the.</h2>
-        <p class="t-line">Par alag school, alag class, aur ab bhi, ek doosre se bekhabar</p>
-        <p class="t-hand">Kismat ko bas thoda aur waqt chahiye tha, humein milwane ke liye</p>
-      </div>
+          <div class="bt"><div class="d">21 May 2005</div><div class="tm"><span>9:45</span><small>PM</small></div><div class="pl">Ahmedabad &middot; Gujarat</div></div><p class="t-line">U were born. Naam rakha <em>Prachi&hellip;</em> Aaj ye naam mujhe sabse apna lagta hai.</p><p class="t-small">Aur pata hai, hum dono ki raat ko chaand almost full tha. Mujhe ye baat bahut achhi lagi.</p></div>
+      <div class="beat" data-a="0.665" data-b="0.745"><p class="t-date">Dono ke beech</p><p class="t-num"><span id="kmNum">0</span><small>km</small></p><p class="t-small">Itni door the hum.</p></div>
+      <div class="beat" data-a="0.755" data-b="0.805"><h2 class="t-head">Tu apni duniya mein, <em>main apni.</em></h2></div>
+      <div class="beat" data-a="0.81" data-b="0.86" data-f=".02"><h2 class="t-head">2008 mein main <em>Ahmedabad</em> aa gaya.</h2></div>
+      <div class="beat" data-a="0.865" data-b="0.935" data-f=".02"><p class="t-num"><span id="kmLeft">1034</span><small>km baaki</small></p></div>
+      <div class="beat" data-a="0.945" data-b="1"><h2 class="t-head">Ab shehar ek tha, <em>bas school do the&hellip;</em></h2><p class="t-hand">par kismat hamein aur paas lane wali thi</p></div>
     </div>
     <div class="cue" id="cue" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
 <!-- 2 · 2011 · same school -->
-<section class="scene" id="sc-school" style="--len:8" data-mood="warm" data-nav="2011" aria-label="2011: Prachi ke school mein">
+<section class="scene" id="sc-school" style="--len:8" data-mood="warm" data-nav="School" aria-label="2011: Prachi ke school mein">
   <div class="stage">
     <div class="spot" id="spot" aria-hidden="true"></div>
     <div class="board" aria-hidden="true">
-      <div class="chalk" data-a=".05" data-b=".2" data-f=".03">Class 2<small>pehli baar &middot; purana school</small></div>
-      <div class="chalk" data-a=".2" data-b=".47" data-f=".03">Class 2<small>&hellip;phir se tere sath! &middot; tera school</small></div>
+      <div class="chalk" data-a=".05" data-b=".2" data-f=".03">Class 2<small>purana school</small></div>
+      <div class="chalk" data-a=".2" data-b=".47" data-f=".03">Class 2<small>tere school mein</small></div>
       <div class="chalk" data-a=".47" data-b="1" data-f=".03">Class 3</div>
     </div>
     <div class="room" id="room" aria-hidden="true"></div>
     <svg class="gaze" id="gaze" aria-hidden="true"><path id="gazeP" pathLength="1"/></svg>
     <div class="hpop" id="hpop" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
     <div class="capzone">
-      <div class="beat" data-a="0" data-b=".1" data-f=".02">
-        <p class="t-date">2011</p>
-        <h2 class="t-head">Ek new school <em>Wahi school, jahan tu thi</em></h2>
-      </div>
-      <div class="beat" data-a=".12" data-b=".3">
-        <h2 class="t-head">Mujhe <em>second class</em> mein dobara admission mila</h2>
-        <p class="t-line">Pehli baar purane school mein 2nd class khatam karke hi aaya tha par Doosri baar, tere sath same school mein firse repeat kiya</p>
-        <p class="t-hand">Shayad kismat mein hi likha tha</p>
-      </div>
-      <div class="beat" data-a=".32" data-b=".46">
-        <p class="t-line">Par second class mein, maine tujhe <strong>notice hi nahi kiya</strong></p>
-        <p class="t-small">Meri nazar mein, bheed ke beech tu bas ek aur chehra thi</p>
-      </div>
-      <div class="beat" data-a=".5" data-b=".64">
-        <h2 class="t-head">Phir <em>third class</em> me aaye hum Aur achanak se teri complaint wali harkat ki wajh&hellip; tu notice hui mujhe</h2>
-        <p class="t-small">Fir baaki sab girls dheere-dheere dhundhli lagne lagi mujhe</p>
-      </div>
-      <div class="beat" data-a=".66" data-b=".82">
-        <p class="t-line">Phir dheere-dheere&hellip; ek <strong>crush develop hua tere liye</strong></p>
-        <p class="t-small">Chhota sa. Masoom sa. Bina kisi naam ka crush</p>
-      </div>
-      <div class="beat" data-a=".84" data-b="1">
-        <h2 class="t-head">Log kehte hain ek saal <em>waste</em> hua mera 2nd class repeat karne mai<br>Main kehta hoon  us ek saal ne mujhe <em>tujh tak</em> pahuncha diya, Prachu</h2>
-      </div>
+      <div class="beat" data-a="0" data-b="0.1" data-f=".02"><p class="t-date">2011</p><h2 class="t-head">Main <em>tere school</em> mein aaya.</h2></div>
+      <div class="beat" data-a="0.12" data-b="0.3"><h2 class="t-head">Second class mujhe <em>dobara</em> padhni padi.</h2><p class="t-line">Tab ye koi achhi baat nahi lagi thi.</p><p class="t-hand">Ab lagta hai, achha hi hua.</p></div>
+      <div class="beat" data-a="0.32" data-b="0.46"><p class="t-line">Pehle saal toh maine tujhe <strong>notice bhi nahi kiya&hellip;</strong></p><p class="t-small">Bheed mein bas ek aur chehre jaisi thi tab tu.</p></div>
+      <div class="beat" data-a="0.5" data-b="0.64"><h2 class="t-head">Phir <em>third class</em> mein tune meri ek complaint ki,</h2><p class="t-small">aur tu meri nazar mein aa gayi.</p></div>
+      <div class="beat" data-a="0.66" data-b="0.82"><p class="t-line">Dheere dheere <strong>crush</strong> ho gaya.</p><p class="t-small">Bachpan wala tha, par sachcha tha.</p></div>
+      <div class="beat" data-a="0.84" data-b="1"><h2 class="t-head">Complaint ke liye <em>thank you,</em> waise</h2></div>
     </div>
   </div>
 </section>
 
 <!-- 3 · class 3 to 10 -->
-<section class="scene" id="sc-silence" style="--len:6" data-mood="cool" data-nav="Class 3&ndash;10" aria-label="Teesri se dasvin class tak: ek hi school, lagbhag koi baat nahi">
+<section class="scene" id="sc-silence" style="--len:6" data-mood="cool" data-nav="Saat saal" aria-label="Teesri se dasvin class tak: ek hi school, lagbhag koi baat nahi">
   <div class="stage">
     <div class="lanebox" id="lanebox" aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="rail" id="railA"/><path class="rail" id="railP"/><path class="trail a" id="trA"/><path class="trail p" id="trP"/></svg>
@@ -528,29 +558,17 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       <i class="meet" id="meet"></i>
     </div>
     <div class="capzone">
-      <div class="beat" data-a="0" data-b=".12" data-f=".02">
-        <p class="t-date">Class 3 &rarr; Class 10</p>
-        <h2 class="t-head">7 saal. <em>Ek hi school.</em></h2>
-      </div>
-      <div class="beat" data-a=".14" data-b=".4">
-        <p class="t-line">Ek hi corridor, ek hi assembly&hellip; par baat <strong>lagbhag naa ke barabar.</strong></p>
-      </div>
-      <div class="beat" data-a=".42" data-b=".66">
-        <p class="t-line">I think kuch rishte shuru hone se pehle <em>bahut lamba intezaar</em> karte hain.</p>
-        <p class="t-small">Aur kabhi-kabhi ek adhoori si &lsquo;hi, hello&rsquo;  ki wish mann mein hi reh jaati hai.</p>
-      </div>
-      <div class="beat" data-a=".7" data-b=".9">
-        <h2 class="t-head">Phir 11th class tak aate-aate&hellip; <em>hamare raaste paas aane lage</em></h2>
-      </div>
-      <div class="beat" data-a=".92" data-b="1">
-        <p class="t-date">October 2020</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.12" data-f=".02"><p class="t-date">Class 3 &rarr; Class 10</p><h2 class="t-head">Saat saal, <em>ek hi school.</em></h2></div>
+      <div class="beat" data-a="0.14" data-b="0.4"><p class="t-line">Hum mushkil se baat karte the. Main bas tujhe dekh leta tha, aur <em>din thoda achha ho jaata tha.</em></p></div>
+      <div class="beat" data-a="0.42" data-b="0.66"><p class="t-line">Kayi baar socha <em>&ldquo;hi&rdquo;</em> bol doon.</p><p class="t-small">Har baar kal pe chhod diya.</p></div>
+      <div class="beat" data-a="0.7" data-b="0.9"><h2 class="t-head">11th mein jaake finally <em>hamari baat shuru hui</em> achhe se.</h2></div>
+      <div class="beat" data-a="0.92" data-b="1"><p class="t-date">October 2020</p></div>
     </div>
   </div>
 </section>
 
 <!-- 4 · 21 Oct 2020 -->
-<section class="scene" id="sc-snap" style="--len:7" data-mood="glow" data-nav="21 Oct 2020" aria-label="21 October 2020: Snap par pehli baat">
+<section class="scene" id="sc-snap" style="--len:7" data-mood="glow" data-nav="Pehli baat" aria-label="21 October 2020: Snap par pehli baat">
   <div class="stage">
     <div class="datebig" aria-hidden="true"><div class="wd" id="sWd">Wednesday</div><div class="dt" id="sDt">21 October 2020</div></div>
     <div class="phone" id="phone" aria-hidden="true">
@@ -561,54 +579,26 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       </div>
     </div>
     <div class="capzone">
-      <div class="beat" data-a="0" data-b=".14" data-f=".02">
-        <h2 class="t-head">Phir us din,hamari baat hui<em> Tune text kiya tha ke tu mujhe us najar se nhi dekhti</em></h2>
-        <p class="t-small">But we kept talking, and came close to each other</p>
-      </div>
-      <div class="beat" data-a=".16" data-b=".42">
-        <p class="t-line">Message se pehle ham dono ne nahi socha tha ki itni jldi ek dusre se itna jyada close ho jayege & hadd se jyada pyar kar bethege <em>Thanks for being my support System and caring for me always</em></p>
-      </div>
-      <div class="beat" data-a=".46" data-b=".65">
-        <p class="t-small">Yahin se shuru hui&hellip;</p>
-        <h2 class="t-head">humari sabse <em>unique, roller-coaster</em> type relationship.</h2>
-      </div>
-      <div class="beat" data-a=".69" data-b="1">
-        <p class="t-num"><span id="dayNum">0</span><small>din</small></p>
-        <p class="t-line">baad&hellip; ek &lsquo;haan&rsquo; ne sab badal diya.</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.14" data-f=".02"><h2 class="t-head">Snapchat pe humari <em>pehli baat</em> hui.</h2></div>
+      <div class="beat" data-a="0.16" data-b="0.42"><p class="t-line">Mujhe laga tha do chaar messages honge bas, kyunki tu boli thi ki tu mujhe waise nahi dekhti&hellip;</p><p class="t-hand">Phir main roz tere reply ka wait karne laga.</p></div>
+      <div class="beat" data-a="0.46" data-b="0.65"><h2 class="t-head">Tu sunti thi, <em>samajhti thi.</em></h2><p class="t-small">Tere saath mujhe kuch aur banne ki acting nahi karni padti thi.</p></div>
+      <div class="beat" data-a="0.69" data-b="1"><p class="t-num"><span id="dayNum">0</span><small>din</small></p><p class="t-line">baad tune <em>haan</em> kar di.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 5 · 2 Jan 2021 -->
-<section class="scene" id="sc-yes" style="--len:7" data-mood="glow" data-nav="2 Jan 2021" aria-label="2 January 2021: tune haan kaha">
+<section class="scene" id="sc-yes" style="--len:7" data-mood="glow" data-nav="Haan" aria-label="2 January 2021: tune haan kaha">
   <div class="stage">
     <canvas id="ecg" aria-hidden="true"></canvas>
     <div class="hug" id="hug" aria-hidden="true"><i class="ga"></i><i class="gp"></i><b class="core"></b></div>
     <div class="capzone soft">
-      <div class="beat" data-a="0" data-b=".13" data-f=".02">
-        <p class="t-date">Saturday</p>
-        <h2 class="t-head">2 January 2021</h2>
-        <p class="t-small">73 din ka intezaar.</p>
-      </div>
-      <div class="beat" data-a=".14" data-b=".36">
-        <p class="t-line">Do dil... Dono mai alag-alag rhythm & apni-apni dhadkan </p>
-      </div>
-      <div class="beat" data-a=".38" data-b=".56">
-        <p class="t-line">Us din tune <em>kuch kaha&hellip;</em></p>
-        <p class="t-small">aur dono dhadkanein ek-doosre ko sunne lag.</p>
-      </div>
-      <div class="beat mid" data-a=".57" data-b=".7">
-        <p class="t-huge">Yes, to me along with I Love You</p>
-        <p class="t-line">Tere ek &lsquo;haan&rsquo; mein meri poori duniya samaa gayi.</p>
-      </div>
-      <div class="beat" data-a=".72" data-b=".88">
-        <h2 class="t-head">Aur usi din, humne <em>pehli baar hug kiya</em></h2>
-        <p class="t-small">Duniya ek pal ke liye ruk si gayi.. <em>for me it was like dream became True and got lot of butterflies in stomach</em></p>
-      </div>
-      <div class="beat" data-a=".9" data-b="1">
-        <p class="t-line">Ek &lsquo;haan&rsquo;. Ek hug.... Aur ek poora saal.</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.13" data-f=".02"><p class="t-date">Saturday</p><h2 class="t-head">2 January 2021</h2></div>
+      <div class="beat" data-a="0.14" data-b="0.36"><p class="t-line">Main <em>nervous</em> bhi tha, aur bahut khush bhi.</p></div>
+      <div class="beat" data-a="0.38" data-b="0.56"><p class="t-line">Tune <em>haan</em> bola&hellip;</p></div>
+      <div class="beat mid" data-a="0.57" data-b="0.7"><p class="t-huge">I love you bhi bola.</p><p class="t-line">Mujhe samajh nahi aa raha tha kya karun, toh bas smile karta raha.</p></div>
+      <div class="beat" data-a="0.72" data-b="0.88"><h2 class="t-head">Phir humne <em>pehli baar hug</em> kiya.</h2><p class="t-small">Thodi der ka hi tha. Mujhe aaj tak yaad hai, aur hamesha yaad rahega.</p></div>
+      <div class="beat" data-a="0.9" data-b="1"><p class="t-line">Us din ke baad kaafi der tak <em>meri smile gayi nahi.</em></p></div>
     </div>
   </div>
 </section>
@@ -631,33 +621,25 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       </g>
     </svg>
     <div id="stations" aria-hidden="true">
-      <div class="st"><div class="in"><svg><use href="#i-heart"/></svg><b>2 January</b><span>Teri Haan... Aur ek hug jis se saal shuru kiya.</span></div></div>
-      <div class="st"><div class="in"><svg><use href="#i-phone"/></svg><b>Regular calling</b><span>Din bhar baatein. Teri awaaz hi mera fav song ban gayi.</span></div></div>
-      <div class="st"><div class="in"><svg><use href="#i-chat"/></svg><b>Texting</b><span>Ek message ka intezaar... Phir poora din mere chehre par smile</span></div></div>
-      <div class="st"><div class="in"><svg><use href="#i-book"/></svg><b>School mein milna</b><span>Bheed mein bhi, ek nazar sirf tere liye tarasti thi</span></div></div>
-      <div class="st pol" style="--rot:-3deg"><div class="in"><img src="img/field-dance.jpg" width="736" height="869" alt="" loading="lazy" decoding="async"><b>Garden mein milna</b><span>Ek bench. Aur hum.</span></div></div>
-      <div class="st pol" style="--rot:3deg"><div class="in"><img src="img/holding-hands.jpg" width="736" height="1239" alt="" loading="lazy" decoding="async"><b>Pehli-pehli baatein</b><span>Jo sirf hum jaante hain.</span></div></div>
-      <div class="st pol" style="--rot:-2deg"><div class="in"><img src="img/rooftop-moon.jpg" width="688" height="1223" alt="" loading="lazy" decoding="async"><b>Kabhi Kabhi sath me ghumna, pakodi khana</b><span>Tere saath, sab kuch beautiful tha </span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-heart"/></svg><b>2 January</b><span>Yahin se shuru hua.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-phone"/></svg><b>Calls</b><span>&ldquo;Chal bye&rdquo; bolne ke baad bhi call chalti rehti thi.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-chat"/></svg><b>Messages</b><span>Tera naam screen pe aata tha, aur mood theek ho jaata tha.</span></div></div>
+      <div class="st"><div class="in"><svg><use href="#i-book"/></svg><b>School</b><span>Itne logon mein bhi meri aankhein tujhe hi dhoondhti thi.</span></div></div>
+      <div class="st pol" style="--rot:-3deg"><div class="in"><img src="img/field-dance.jpg" width="736" height="869" alt="" loading="lazy" decoding="async"><b>Garden</b><span>Bas ek bench pe baithte the, aur uthne ka mann nahi hota tha.</span></div></div>
+      <div class="st pol" style="--rot:3deg"><div class="in"><img src="img/holding-hands.jpg" width="736" height="1239" alt="" loading="lazy" decoding="async"><b>Baatein</b><span>Kuch words hain jinka matlab aaj bhi sirf hum dono jaante hain.</span></div></div>
+      <div class="st pol" style="--rot:-2deg"><div class="in"><img src="img/rooftop-moon.jpg" width="688" height="1223" alt="" loading="lazy" decoding="async"><b>Pakodi</b><span>Taste shayad bhool jaaun&hellip; par tere saath khaayi thi, wo moment khaas hai.</span></div></div>
     </div>
     <div class="hud" id="hud" aria-hidden="true"><b id="hudD">2 January 2021</b><span id="hudN">din 0</span></div>
     <div class="capzone soft">
-      <div class="beat" data-a="0" data-b=".09" data-f=".02">
-        <p class="t-date">2021</p>
-        <h2 class="t-head">Hamari Beautiful Relationship <em>Like Roller Coaster</em></h2>
-      </div>
-      <div class="beat" data-a=".46" data-b=".58">
-        <p class="t-line">Kabhi ladaai, kabhi manaana. Kabhi hansi, kabhi aankhein nam. Par <em>har mod par tu thi mere liye...</em></p>
-      </div>
-      <div class="beat" data-a=".9" data-b="1" data-f=".025">
-        <p class="t-num">324<small>din</small></p>
-        <h2 class="t-head">Meri zindagi ka <em>sabse achha saal.</em></h2>
-      </div>
+      <div class="beat" data-a="0" data-b="0.09" data-f=".02"><p class="t-date">2021</p><h2 class="t-head">Meri life ka <em>sabse achha saal.</em></h2></div>
+      <div class="beat" data-a="0.46" data-b="0.58"><p class="t-line">Us saal ke <em>chhote chhote din</em> mujhe sabse zyada yaad aate hain.</p></div>
+      <div class="beat" data-a="0.9" data-b="1" data-f=".025"><p class="t-num">&infin;<small>yaadein</small></p></div>
     </div>
   </div>
 </section>
 
 <!-- 7 · 22 Nov & 28 Dec 2021 -->
-<section class="scene" id="sc-apart" style="--len:8" data-mood="rain" data-nav="22 Nov 2021" aria-label="22 November 2021: hum alag ho gaye. 28 December 2021: aakhri baar dekha">
+<section class="scene" id="sc-apart" style="--len:6" data-mood="cool" data-nav="Beech ke saal" aria-label="Beech ke saal: hum apni apni life mein rahe">
   <div class="stage">
     <div class="pair" id="pair" aria-hidden="true">
       <i class="th" id="th"></i>
@@ -667,94 +649,38 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
     </div>
     <div class="fog" id="fog" aria-hidden="true"></div>
     <div class="capzone">
-      <div class="beat" data-a="0" data-b=".14" data-f=".02">
-        <p class="t-date">Monday</p>
-        <h2 class="t-head">22 November 2021.</h2>
-        <p class="t-line">Aur phir&hellip; <em>hum alag ho gaye.</em></p>
-      </div>
-      <div class="beat" data-a=".16" data-b=".34">
-        <p class="t-line">Families ko pata chal gaya... Main apne parents ko convince nahi kar paaya aur tere liye woh stand nahi le paaya, jo mujhe lena chahiye tha.</p>
-      </div>
-      <div class="beat" data-a=".36" data-b=".52">
-        <p class="t-line">Is judaai ka asar hum dono par pada. Par tune <strong>zyada jhela</strong> family ka dabaav, sawaal, aur woh akelapan.</p>
-      </div>
-      <div class="beat" data-a=".54" data-b=".72">
-        <p class="t-line">Meri taraf regret raha. Aur ek guilt ki jab tujhe meri sabse zyada zaroorat thi, main tere saath poori tarah nahi tha.</p>
-      </div>
-      <div class="beat" data-a=".75" data-b=".89">
-        <p class="t-date">Tuesday</p>
-        <h2 class="t-head">28 December 2021.</h2>
-        <p class="t-line">Tujhe <em>aakhri baar</em> dekha.</p>
-      </div>
-      <div class="beat" data-a=".91" data-b="1">
-        <p class="t-line">Us din shayad pata nahi tha. Phir tu door&hellip; aur door ho jayegi&hellip;</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.45" data-f=".02"><h2 class="t-head">Phir kuch saal hum <em>apni apni life</em> mein rahe.</h2></div>
+      <div class="beat" data-a="0.5" data-b="1"><p class="t-line">Main bhi bada hua, <em>tu bhi.</em></p></div>
     </div>
   </div>
 </section>
 
 <!-- 8 · the long quiet -->
-<section class="scene" id="sc-years" style="--len:8" data-mood="cool" data-nav="Paanch saal" aria-label="28 December 2021 se 17 August 2026 tak: lagbhag paanch saal">
+<section class="scene" id="sc-years" style="--len:6" data-mood="cool" aria-label="28 December 2021 se 17 August 2026 tak: lagbhag paanch saal">
   <div class="stage">
     <canvas id="trails" aria-hidden="true"></canvas>
     <div class="yr" aria-hidden="true"><b id="yrB">2022</b><span id="yrS">din 0</span></div>
     <div class="capzone soft">
-      <div class="beat" data-a="0" data-b=".1" data-f=".02">
-        <p class="t-date">28 December 2021 ke baad</p>
-        <h2 class="t-head">Na ek call. <em>Na ek message.</em></h2>
-      </div>
-      <div class="beat" data-a=".12" data-b=".3">
-        <p class="t-line">we were not ready for that,hum aana chahte the 1 dusre ke paas, but things weren't in our favour</p>
-      </div>
-      <div class="beat" data-a=".32" data-b=".5">
-        <p class="t-line">Par meri feelings <em>kabhi khatam nahi hui tere liye naa hi kabhi hogi, feelings just became more stronger</em></p>
-      </div>
-      <div class="beat" data-a=".52" data-b=".7">
-        <p class="t-line">Tere saath judi yaadein, aur dobara baat kar paane ki ek chhoti si hope <em>kahin na kahin rahi and poora yakeen tha ki baat to hogi hamari</em></p>
-      </div>
-      <div class="beat" data-a=".72" data-b=".88">
-        <p class="t-line">Hum door the, ek dusre ke bare me sochte the</p>
-      </div>
-      <div class="beat" data-a=".9" data-b="1">
-        <p class="t-num"><span>1693</span><small>din</small></p>
-        <p class="t-line">Lagbhag 5 saal.</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.45" data-f=".02"><p class="t-line">Kuch achha hota tha, toh <em>mann karta tha tujhe bataun.</em></p></div>
+      <div class="beat" data-a="0.52" data-b="1"><p class="t-num"><span>1693</span><small>din</small></p><p class="t-hand">Tu yaad rahi.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 9 · 17 Aug 2026 -->
-<section class="scene" id="sc-aug" style="--len:9" data-mood="rain" data-nav="17 Aug 2026" aria-label="17 August 2026: paanch saal baad pehli baat">
+<section class="scene" id="sc-aug" style="--len:9" data-mood="rain" data-nav="Hello again" aria-label="17 August 2026: paanch saal baad pehli baat">
   <div class="stage">
     <canvas id="storm" aria-hidden="true"></canvas>
     <div class="flash" id="flash" aria-hidden="true"></div>
     <div class="msg" data-a=".02" data-b=".24" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div><small>17 August 2026</small></div>
     <div class="capzone soft">
-      <div class="beat" data-a="0" data-b=".13" data-f=".02">
-        <p class="t-date">Monday</p>
-        <h2 class="t-head">17 August 2026.</h2>
-        <p class="t-line">1693 din baad hum <em>phir baat kar rahe the.</em></p>
-      </div>
-      <div class="beat" data-a=".15" data-b=".3">
-        <p class="t-line">Tujhme <strong>bahut gussa</strong> tha. Bahut frustration.</p>
-      </div>
-      <div class="beat" data-a=".32" data-b=".44">
-        <h2 class="t-head">Aur woh <em>tera haq tha and rahega</em></h2>
-        <p class="t-small">Main chahta hoon ki tu bina rok-tok, jo bhi mehsoos karti hai, keh sake.</p>
-      </div>
-      <div class="beat" data-a=".46" data-b=".58">
-        <p class="t-line">Hum dono <em>bahut badal gaye</em> hain.</p>
-      </div>
-      <div class="beat" data-a=".6" data-b=".72">
-        <p class="t-line">Par ek cheez&hellip; <em>wahi rahi.</em></p>
-      </div>
-      <div class="beat" data-a=".74" data-b=".9">
-        <h2 class="t-head">Ek doosre ke liye <em>pyaar.</em></h2>
-        <p class="t-line">Meri taraf se, aakhri saans tak waisa hi rehne wala hai</p>
-      </div>
-      <div class="beat" data-a=".92" data-b="1">
-        <p class="t-small">I hope U R liking it, Prachu 😘😘😘</p>
-      </div>
+      <div class="beat" data-a="0" data-b="0.13" data-f=".02"><p class="t-date">Monday</p><h2 class="t-head">17 August 2026.</h2><p class="t-line">Itne time baad <em>tera naam screen pe</em> dekha.</p></div>
+      <div class="beat" data-a="0.15" data-b="0.3"><p class="t-line">Kuch der toh main bas <strong>naam hi dekhta raha.</strong></p></div>
+      <div class="beat" data-a="0.32" data-b="0.44"><h2 class="t-head">Tune <em>bahut kuch</em> kaha.</h2><p class="t-small">Mujhe achha laga ki tune mujhse kaha, apni shikayatein batayi.</p></div>
+      <div class="beat" data-a="0.46" data-b="0.58"><p class="t-line">Hum dono <em>thode badal gaye</em> hain.</p><p class="t-small">Mujhe ye wali Prachi bhi jaanni hai.</p></div>
+      <div class="beat" data-a="0.6" data-b="0.72"><p class="t-line">Par ek cheez&hellip; <em>waisi hi hai.</em></p></div>
+      <div class="beat" data-a="0.74" data-b="0.9"><h2 class="t-head">Mere liye tu aaj bhi <em>utni hi apni</em> hai.</h2></div>
+      <div class="beat" data-a="0.92" data-b="1"><p class="t-small">Yahan tak padhte hue ek baar bhi smile aayi ho, toh mera kaam ho gaya waise 😊</p></div>
     </div>
   </div>
 </section>
@@ -769,60 +695,64 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       <path d="M0 178 C90 156 170 176 250 166 C320 158 370 164 400 172 L400 200 L0 200 Z" fill="#0b0a26"/>
     </svg>
     <div class="capzone none">
-      <div class="beat" data-a="0" data-b=".1" data-f=".02">
-        <p class="t-date">Aaj</p>
-        <h2 class="t-head">Hum ek <em>khoobsurat mod</em> par khade hain.</h2>
-      </div>
-      <div class="beat" data-a=".12" data-b=".28">
-        <p class="t-line">Main ab bhi teri <em>genuinely care</em> karta hoon. Aur tera ideal life partner banna chahta hoon, hamesha tere saath rehna chahta hoon.</p>
-      </div>
-      <div class="beat" data-a=".3" data-b=".46">
-        <h2 class="t-head">Hum ek <em>perfect couple</em> hain.</h2>
-        <p class="t-small">Bas situation abhi perfect nahi. Aur situation toh waqt ke saath badal jaati hai.</p>
-      </div>
-      <div class="beat" data-a=".66" data-b=".92">
-        <p class="t-date">Meri wish bas itni</p>
-        <div class="lantern" data-a=".66" data-b=".92"><svg><use href="#i-lantern"/></svg>Hum hamesha honestly baat karein sab kuch ke bare me</div>
-        <div class="lantern" data-a=".72" data-b=".92"><svg><use href="#i-lantern"/></svg>Ek doosre ko pyaar se samjhein</div>
-        <div class="lantern" data-a=".78" data-b=".92"><svg><use href="#i-lantern"/></svg>Har chhoti khushi saath mein manayein and dukh baantein</div>
-      </div>
-      <div class="beat" data-a=".94" data-b="1">
-        <h2 class="t-head">Aur aage jo bhi hoga, <em>sab theek hi hoga.</em></h2>
-      </div>
+      <div class="beat" data-a="0" data-b="0.1" data-f=".02"><p class="t-date">Aaj</p><h2 class="t-head">Aur ab, <em>aaj.</em></h2></div>
+      <div class="beat" data-a="0.12" data-b="0.28"><p class="t-line">Mera pyaar 2021 pe ruka nahi hai. <em>Aaj tu jaisi hai, mujhe waisi pasand hai.</em></p></div>
+      <div class="beat" data-a="0.3" data-b="0.46"><p class="t-line">Abhi hum door hain, toh main <em>chhoti chhoti cheezon</em> se tere paas rehna chahta hoon.</p></div>
+      <div class="beat" data-a="0.66" data-b="0.92"><p class="t-date">Meri wish</p><div class="lantern" data-a="0.66" data-b="0.92"><svg><use href="#i-lantern"/></svg>Teri baat poori sununga, beech mein gyaan diye bina.</div><div class="lantern" data-a="0.72" data-b="0.92"><svg><use href="#i-lantern"/></svg>Tera din lamba ho toh bas saath rahunga. Advice tab, jab tu maange.</div><div class="lantern" data-a="0.78" data-b="0.92"><svg><use href="#i-lantern"/></svg>Tu kuch achha kare, toh sabse zyada khush main hoon.</div></div>
+      <div class="beat" data-a="0.94" data-b="1"><h2 class="t-head">Aur ye sab bolne se zyada <em>karke dikhana</em> hai.</h2></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10b · saat wajah -->
+<section class="scene" id="sc-reasons" style="--len:13" data-mood="glow" data-nav="Saat wajah" aria-label="Saat wajah: mujhe Prachi se pyaar kyun hai">
+  <div class="stage">
+    <svg id="rsSvg" viewBox="0 0 400 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <clipPath id="rsClip"><path id="rsClipP"/></clipPath>
+        <linearGradient id="rsGrad" gradientUnits="userSpaceOnUse" x1="0" y1="246" x2="0" y2="30"><stop offset="0" stop-color="#e4607f"/><stop offset=".6" stop-color="#f08aa5"/><stop offset="1" stop-color="#f2c47f"/></linearGradient>
+        <radialGradient id="rsHalo"><stop offset="0" stop-color="#e4607f" stop-opacity=".35"/><stop offset="1" stop-color="#e4607f" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="130" r="170" fill="url(#rsHalo)"/>
+      <g id="rsHG">
+        <path id="rsHB" class="hb"/>
+        <g clip-path="url(#rsClip)"><path id="rsWave" fill="url(#rsGrad)" opacity=".85"/></g>
+        <path id="rsHL" class="hl"/>
+      </g>
+      <g id="rsNodes"></g>
+      <text id="rsNum" class="rn" x="200" y="132">00</text>
+      <text id="rsLab" class="rl" x="200" y="156">wajah</text>
+    </svg>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b="0.065" data-f=".02"><p class="t-date">Saat wajah</p><h2 class="t-head">Tu itni <em>special kyun</em> hai?</h2><p class="t-small">Likhne ki koshish ki hai.</p></div>
+      <div class="beat" data-a="0.08" data-b="0.185"><svg class="rs-ico" aria-hidden="true"><use href="#i-star"/></svg><p class="t-date">Wajah 01</p><h2 class="t-head">Teri <em>smile</em></h2><p class="t-line">Tu khul ke hasti hai na, toh main bhi hasne lagta hoon, baat samajh aayi ho ya nahi.</p></div>
+      <div class="beat" data-a="0.205" data-b="0.31"><svg class="rs-ico" aria-hidden="true"><use href="#i-music"/></svg><p class="t-date">Wajah 02</p><h2 class="t-head">Teri <em>awaaz</em></h2><p class="t-line">Sunke dimaag shaant ho jaata hai. Tu kuch bhi bol, sabzi ki list bhi chalegi.</p></div>
+      <div class="beat" data-a="0.33" data-b="0.435"><svg class="rs-ico" aria-hidden="true"><use href="#i-lantern"/></svg><p class="t-date">Wajah 03</p><h2 class="t-head">Tere <em>nakhre</em></h2><p class="t-line">Haan, ye bhi pasand hain. Likh ke dene mein risk hai, pata hai.</p></div>
+      <div class="beat" data-a="0.455" data-b="0.56"><svg class="rs-ico" aria-hidden="true"><use href="#i-chat"/></svg><p class="t-date">Wajah 04</p><h2 class="t-head">Teri <em>care</em></h2><p class="t-line">Tu chhoti baatein yaad rakhti hai. Mera mood sahi nahi hota toh tu bina bole samajh jaati hai. I love that.</p></div>
+      <div class="beat" data-a="0.58" data-b="0.685"><svg class="rs-ico" aria-hidden="true"><use href="#i-hands"/></svg><p class="t-date">Wajah 05</p><h2 class="t-head">Pehla <em>hug</em></h2><p class="t-line">Iske baare mein kya hi bolun&hellip; your hug relaxes me, and gives comfort and peace.</p></div>
+      <div class="beat" data-a="0.705" data-b="0.81"><svg class="rs-ico" aria-hidden="true"><use href="#i-book"/></svg><p class="t-date">Wajah 06</p><h2 class="t-head">Tera <em>naam</em></h2><p class="t-line">Prachi. Sunna bhi achha lagta hai, likhna bhi.</p></div>
+      <div class="beat" data-a="0.83" data-b="0.935"><svg class="rs-ico" aria-hidden="true"><use href="#i-heart"/></svg><p class="t-date">Wajah 07</p><h2 class="t-head">Bas <em>tu</em></h2><p class="t-line">Teri shararat, teri zid, tera dimaag, tera soft side. Sab.</p></div>
+      <div class="beat" data-a="0.945" data-b="1"><p class="t-line">Saat pe isliye ruka, warna tu bolti <em>&ldquo;kitna likhta hai&rdquo;.</em></p></div>
     </div>
   </div>
 </section>
 
 <!-- 11 · the heart that mends -->
-<section class="scene" id="sc-stars" style="--len:7" data-mood="glow" data-nav="Ek sawaal" aria-label="Aman, Prachi se ek sawaal poochta hai">
+<section class="scene" id="sc-stars" style="--len:7" data-mood="glow" data-nav="Sawaal" aria-label="Aman, Prachi se ek sawaal poochta hai">
   <div class="stage">
     <svg id="heart" aria-hidden="true"></svg>
     <div class="capzone soft">
-      <div class="beat" data-a=".04" data-b=".2" data-f=".025">
-        <h2 class="t-head">Do naam. Do shehar. <em>Ek hi dil.</em></h2>
-      </div>
-      <div class="beat" data-a=".22" data-b=".38">
-        <p class="t-line">Mohabbat woh nahi jo pal bhar mein ho jaaye <em>mohabbat woh hai jo 5 saal baad bhi wahin khadi mile.</em></p>
-        <p class="t-hand">Aur hum  wahin the, Betu 😘😘</p>
-      </div>
-      <div class="beat" data-a=".4" data-b=".6">
-        <p class="t-date">Prachi,</p>
-        <h2 class="t-head">kya tu meri <em>life partner</em> banegi?</h2>
-        <p class="t-hand">Poori zindagi, ek-ek din, tere saath bitana chahta hoon</p>
-      </div>
-      <div class="beat" data-a=".62" data-b=".8">
-        <h2 class="t-head">Apna time le <em> achhe se, shanti se.</em></h2>
-        <p class="t-small">Koi jaldi nahi hai main yahin hoon.</p>
-      </div>
-      <div class="beat" data-a=".82" data-b="1">
-        <p class="t-line">100 janam bhi mile agar toh bhi, <em>har baar tera hi haath maangunga.</em></p>
-      </div>
+      <div class="beat" data-a="0.04" data-b="0.2" data-f=".025"><h2 class="t-head">Do shehar, ek school, <em>aur itne saal.</em></h2></div>
+      <div class="beat" data-a="0.22" data-b="0.38"><p class="t-line">Itne saal mein bahut kuch badla.</p><p class="t-hand">Meri choice wahi hai.</p></div>
+      <div class="beat" data-a="0.4" data-b="0.6"><p class="t-date">Prachu,</p><h2 class="t-head">will you <em>marry me?</em></h2><p class="t-hand">Mujhe tere saath bade din bhi chahiye, aur bilkul normal wale bhi.</p></div>
+      <div class="beat" data-a="0.62" data-b="0.8"><h2 class="t-head">Jawab jab tera mann ho. <em>Aaram se.</em></h2></div>
+      <div class="beat" data-a="0.82" data-b="1"><p class="t-line">School wapas jaane ko mile, toh is baar <em>pehle din hi &ldquo;hi&rdquo; bol dunga.</em></p></div>
     </div>
   </div>
 </section>
 
 <!-- 11b · ek sapna: proposal, hug, kiss, saat phere -->
-<section class="scene" id="sc-sapna" style="--len:14" data-mood="glow" data-nav="Ek sapna" aria-label="Ek sapna: ghutno par baithkar proposal, hug, kiss aur saat phere">
+<section class="scene" id="sc-sapna" style="--len:14" data-mood="glow" data-nav="Sapna" aria-label="Ek sapna: ghutno par baithkar proposal, hug, kiss aur saat phere">
   <div class="stage">
     <svg id="sapSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs><radialGradient id="sg"><stop offset="0" stop-color="#f6c07a" stop-opacity=".55"/><stop offset="1" stop-color="#e4607f" stop-opacity="0"/></radialGradient></defs>
@@ -846,17 +776,45 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       </g>
     </svg>
     <div class="capzone soft">
-      <div class="beat" data-a="0" data-b=".08" data-f=".02"><p class="t-date">Ek sapna</p><h2 class="t-head">Agar kabhi tu <em>haan</em> kahe&hellip;</h2></div>
-      <div class="beat" data-a=".1" data-b=".25"><p class="t-line">Main tere saamne <em>Kneel Down hoke</em> baith jaaunga.</p><p class="t-small">Haath mein ek angoothi, and meri aankhon mein bas tu.</p></div>
-      <div class="beat" data-a=".3" data-b=".47"><h2 class="t-head">Aur tu bina kuch kahe, <em>meri baahon mein</em> aa jaayegi.</h2><p class="t-small">Ek hug, aur paanch saal ki saari doori <em>pighal jaayegi.</em></p></div>
-      <div class="beat" data-a=".52" data-b=".7"><p class="t-line">Phir ek halki si <em>kiss karege (ofc lips pe)</em> aur pin drop silence hogi, saanso ki awaj sunege ek dusre ki</p></div>
-      <div class="beat" data-a=".78" data-b="1" data-f=".02"><p class="t-date" id="phn">Saat phere &middot; saat vachan</p><p class="t-line" id="vow">&nbsp;</p></div>
+      <div class="beat" data-a="0" data-b="0.08" data-f=".02"><p class="t-date">Ek sapna</p><h2 class="t-head">Ye maine <em>kayi baar</em> socha hai.</h2></div>
+      <div class="beat" data-a="0.1" data-b="0.25"><p class="t-line">Main <em>ghutne pe</em> baithunga, aur jo bhi bolne ka socha hoga, bhool jaaunga.</p><p class="t-small">Shayad bas &ldquo;Prachu&rdquo; nikle.</p></div>
+      <div class="beat" data-a="0.3" data-b="0.47"><h2 class="t-head">Tu hug karegi, toh main <em>jaldi chhodne wala nahi</em> hoon.</h2></div>
+      <div class="beat" data-a="0.52" data-b="0.7"><p class="t-line">Phir forehead pe ek kiss. Aur ek aur kiss <em>lips pe,</em> jiske baad kuch bolna na pade.</p></div>
+      <div class="beat" data-a="0.78" data-b="1" data-f=".02"><p class="t-date" id="phn">Saat phere &middot; saat vachan</p><p class="t-line" id="vow">&nbsp;</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11c · chaand ke neeche, ek slow dance -->
+<section class="scene" id="sc-dance" style="--len:12" data-mood="glow" data-nav="Dance" aria-label="Ek sapna: chaand ke neeche Aman aur Prachi ka slow dance">
+  <div class="stage">
+    <svg id="dnSvg" class="nsvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs><radialGradient id="dnHaloG"><stop offset="0" stop-color="#fff1cf" stop-opacity=".55"/><stop offset=".5" stop-color="#f2c47f" stop-opacity=".18"/><stop offset="1" stop-color="#f2c47f" stop-opacity="0"/></radialGradient></defs>
+      <circle id="dnHalo" cx="300" cy="62" r="70" fill="url(#dnHaloG)"/>
+      <circle cx="300" cy="62" r="30" fill="#f6eee3"/>
+      <circle cx="291" cy="55" r="5" fill="#e4d8c6" opacity=".7"/><circle cx="310" cy="71" r="3.6" fill="#e4d8c6" opacity=".7"/><circle cx="307" cy="50" r="2.4" fill="#e4d8c6" opacity=".6"/>
+      <path d="M-160 4Q200 64 560 4" fill="none" stroke="rgba(255,231,179,.3)" stroke-width="1"/>
+      <path class="tw1" d="M-160 4Q200 64 560 4" fill="none" stroke="#ffe7b3" stroke-width="4.5" stroke-dasharray=".1 20" stroke-linecap="round"/>
+      <path class="tw2" d="M-160 4Q200 64 560 4" fill="none" stroke="#f4a7b8" stroke-width="4" stroke-dasharray=".1 20" stroke-dashoffset="10" stroke-linecap="round"/>
+      <rect class="gnd" x="-800" y="222" width="2000" height="500"/>
+      <ellipse cx="300" cy="238" rx="46" ry="3" fill="#f6eee3" opacity=".13"/>
+      <g id="dnSp"></g>
+      <g id="dnCouple" style="filter:drop-shadow(0 0 5px rgba(242,196,127,.35))"></g>
+      <g id="dnHearts"></g>
+    </svg>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b="0.07" data-f=".02"><p class="t-date">Dance</p><h2 class="t-head">Moon, ek slow gaana, <em>aur hum.</em></h2></div>
+      <div class="beat" data-a="0.09" data-b="0.27"><p class="t-line">Mujhe dance aata nahi hai. Phir bhi <em>tera haath pakad ke</em> khada ho jaaunga.</p></div>
+      <div class="beat" data-a="0.3" data-b="0.46"><h2 class="t-head">Tu <em>ghoomegi,</em> aur main step bhool jaaunga.</h2><p class="t-small">Waise yaad tha bhi nahi.</p></div>
+      <div class="beat" data-a="0.49" data-b="0.62"><p class="t-line">Tu paas aayegi, toh main <em>kuch nahi bolunga.</em></p></div>
+      <div class="beat" data-a="0.65" data-b="0.8"><h2 class="t-head">Bas apna maatha <em>tere maathe</em> se laga dunga.</h2></div>
+      <div class="beat" data-a="0.84" data-b="1"><p class="t-line">Aur upar, <em>wahi Moon.</em></p></div>
     </div>
   </div>
 </section>
 
 <!-- 12 · hamara kal -->
-<section class="scene" id="sc-future" style="--len:8" data-mood="glow" data-nav="Hamara kal" aria-label="Hamari aane wali zindagi">
+<section class="scene" id="sc-future" style="--len:8" data-mood="glow" data-nav="Aage" aria-label="Hamari aane wali zindagi">
   <div class="stage">
     <svg id="lifeSvg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <path id="lifeP0" d="M60 30 C340 70 340 190 200 240 S50 360 190 410 S350 480 300 540"/>
@@ -864,18 +822,52 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       <g id="lifeM"></g><circle id="lifeD" r="7"/>
     </svg>
     <div class="capzone soft">
-      <div class="beat" data-a=".03" data-b=".17" data-f=".02"><p class="t-date">Hamara kal</p><h2 class="t-head">Har subah <em>mere hath ki chai, aur teri smile.</em></h2><p class="t-small">Balcony, halki dhoop, aur bina jaldi ki baatein.</p></div>
-      <div class="beat" data-a=".19" data-b=".34"><h2 class="t-head">Bina plan ki <em>long drives,</em></h2><p class="t-line">aur ek playlist jisme sirf hamare gaane hon.</p></div>
-      <div class="beat" data-a=".36" data-b=".5"><h2 class="t-head">Hamara Pyara sa ghar <em>deewaron se zyada pyaar se bhara hua</em></h2></div>
-      <div class="beat" data-a=".52" data-b=".66"><p class="t-line">Pahaadon ki thandi hawa, samundar ki lehrein <em>poori duniya, tere saath.</em></p></div>
-      <div class="beat" data-a=".68" data-b=".82"><p class="t-line">Jab tu thak jaaye, <em>mera kandha.</em> Jab main ruk jaaun, <em>tera haath.</em></p></div>
-      <div class="beat" data-a=".84" data-b="1"><h2 class="t-head">Budhape mein bhi, haath mein haath, <em>wahi purani baatein.</em></h2><p class="t-hand">Yahi hai mera sapna hamara future.</p></div>
+      <div class="beat" data-a="0.03" data-b="0.17" data-f=".02"><p class="t-date">Aage</p><h2 class="t-head">Subah ki <em>chai.</em></h2><p class="t-small">Tu aadhi neend mein, baal bikhre hue, aur mujhe sabse pretty wahi lagegi.</p></div>
+      <div class="beat" data-a="0.19" data-b="0.34"><h2 class="t-head">Lambi <em>drive.</em></h2><p class="t-line">Gaane tu chalana, main bas sununga&hellip; tujhe aur gaane dono ko.</p></div>
+      <div class="beat" data-a="0.36" data-b="0.5"><h2 class="t-head">Ek ghar, jo hum <em>pyaar se banayenge,</em></h2><p class="t-line">jahan hum dono ki hasi goonjegi.</p></div>
+      <div class="beat" data-a="0.52" data-b="0.66"><p class="t-line">Kabhi pahaad, kabhi beach. <em>Photos mein zyada tu.</em></p></div>
+      <div class="beat" data-a="0.68" data-b="0.82"><p class="t-line">Lamba din, aur phir <em>tera sir mere kandhe pe.</em></p></div>
+      <div class="beat" data-a="0.84" data-b="1"><h2 class="t-head">Boodhe ho jaayenge, <em>tab bhi tujhe chhedunga.</em></h2></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12b · barish wali ek shaam -->
+<section class="scene" id="sc-rain" style="--len:11" data-mood="cool" data-nav="Baarish" aria-label="Ek sapna: ek chhatri ke neeche Aman aur Prachi, aur barish ke baad rainbow">
+  <div class="stage">
+    <svg id="rnSvg" class="nsvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="rnSunG"><stop offset="0" stop-color="#fff1cf" stop-opacity=".9"/><stop offset=".45" stop-color="#f6c07a" stop-opacity=".35"/><stop offset="1" stop-color="#f6c07a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rnCg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08aa5"/><stop offset="1" stop-color="#9b2f57"/></linearGradient>
+      </defs>
+      <circle id="rnSun" cx="200" cy="222" r="150" fill="url(#rnSunG)" opacity="0"/>
+      <g id="rnBow"></g>
+      <rect id="rnGnd" x="-800" y="222" width="2000" height="500" fill="#0b1226"/>
+      <g id="rnRip"></g>
+      <path id="rnRain"/>
+      <g id="rnCouple" style="filter:drop-shadow(0 0 5px rgba(242,196,127,.3))"></g>
+      <line id="rnPole" stroke="#e9d4b6" stroke-width="2.2" stroke-linecap="round"/>
+      <g id="rnUmb">
+        <path d="M-68 0A68 40 0 0 1 68 0Q51 9 34 0Q17 9 0 0Q-17 9 -34 0Q-51 9 -68 0Z" fill="url(#rnCg)" stroke="#ffe7b3" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M0 -40L-34 -1M0 -40L0 -1M0 -40L34 -1" stroke="rgba(255,255,255,.3)" stroke-width="1" fill="none"/>
+        <rect x="-1.3" y="-48" width="2.6" height="9" rx="1.3" fill="#f2c47f"/>
+      </g>
+      <path id="rnSpl"/>
+      <use id="rnHeart" href="#i-heart" x="-8" y="-8" width="16" height="16" style="color:#f08aa5" opacity="0"/>
+    </svg>
+    <div class="capzone soft">
+      <div class="beat" data-a="0" data-b="0.07" data-f=".02"><p class="t-date">Ek aur sapna</p><h2 class="t-head">Baarish wali <em>shaam</em></h2></div>
+      <div class="beat" data-a="0.09" data-b="0.24"><p class="t-line"><em>Ek hi umbrella.</em></p><p class="t-small">Doosra maine jaan boojh ke nahi liya 😉</p></div>
+      <div class="beat" data-a="0.27" data-b="0.43"><h2 class="t-head">Umbrella <em>teri taraf</em> rahega.</h2></div>
+      <div class="beat" data-a="0.46" data-b="0.62"><p class="t-line">Tu bolegi, <em>&ldquo;tu bheeg raha hai.&rdquo;</em></p><p class="t-hand">Main bolunga, &ldquo;toh thoda paas aa ja.&rdquo;</p></div>
+      <div class="beat" data-a="0.65" data-b="0.78"><p class="t-line">Phir <em>chai aur pakode.</em></p><p class="t-small">Last wala tera.</p></div>
+      <div class="beat" data-a="0.82" data-b="1"><h2 class="t-head">Rainbow nikle toh achha hai.</h2><p class="t-small">Mera dhyaan waise bhi tujh pe hoga.</p></div>
     </div>
   </div>
 </section>
 
 <!-- 13 · saath chalte hue -->
-<section class="scene" id="sc-walk" style="--len:16" data-mood="glow" data-nav="Saath chalte hue" aria-label="Ek shaam: Aman aur Prachi haath mein haath daalkar chalte hue apne pyaar aur future ki baatein karte hain">
+<section class="scene" id="sc-walk" style="--len:16" data-mood="glow" data-nav="Saath" aria-label="Ek shaam: Aman aur Prachi haath mein haath daalkar chalte hue apne pyaar aur future ki baatein karte hain">
   <div class="stage">
     <div class="wdawn" aria-hidden="true"></div>
     <svg id="walkSvg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -904,33 +896,65 @@ body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;back
       <g id="wH" transform="translate(190 172)" style="color:#f08aa5"><use href="#i-heart" x="-6" y="-6" width="12" height="12"/></g>
     </svg>
     <div class="capzone soft">
-      <div class="beat" data-a=".02" data-b=".095" data-f=".02"><p class="t-date">Ek shaam, jo main roz sochta hoon</p><h2 class="t-head">Hum dono, <em>haath mein haath,</em> bas chal rahe hain.</h2></div>
-      <div class="beat say" data-a=".1" data-b=".175" data-f=".02"><p class="t-date">Aman</p><p class="t-line">Prachu, tu saath hai na, toh yeh raasta bhi <em>swarg jaisa</em> lagta hai.</p></div>
-      <div class="beat say p" data-a=".18" data-b=".255" data-f=".02"><p class="t-date">Prachi</p><p class="t-line">Aman, tu itna jyada romanticise  kaise kar deta hai sab?</p><p class="t-hand">(fir tu, mera haath thoda aur kass ke pakad leti hai)</p></div>
-      <div class="beat say" data-a=".26" data-b=".335" data-f=".02"><p class="t-date">Aman</p><p class="t-line">Main tujhe sabse zyada pyaar karunga <em>iss duniya mein sabse zyada,</em> sabse gehra.</p></div>
-      <div class="beat say p" data-a=".34" data-b=".415" data-f=".02"><p class="t-date">Prachi</p><p class="t-line">Aur hamara romance? <em>Intense, hadd se jyada,</em> har din pichle din se jyada</p></div>
-      <div class="beat" data-a=".59" data-b=".83" data-f=".02">
-        <p class="t-date">Hamare plans, hamare sapne</p>
-        <div class="lantern" data-a=".59" data-b=".83"><svg><use href="#i-lantern"/></svg>Aaj &mdash; aise hi khush, bina jaldi ke</div>
-        <div class="lantern" data-a=".65" data-b=".83"><svg><use href="#i-lantern"/></svg>Kal &mdash; ek-doosre ke sapno ka saath</div>
-        <div class="lantern" data-a=".71" data-b=".83"><svg><use href="#i-lantern"/></svg>Phir &mdash; ek ghar, jahan teri hasi goonje</div>
-        <div class="lantern" data-a=".77" data-b=".83"><svg><use href="#i-lantern"/></svg>Hamesha &mdash; meri shaam mein tu, teri subah mein main</div>
-      </div>
-      <div class="beat" data-a=".94" data-b="1" data-f=".02"><p class="t-hand">Forever Yours, Aman &#128155;</p></div>
+      <div class="beat" data-a="0.02" data-b="0.095" data-f=".02"><p class="t-date">Saath saath</p><h2 class="t-head">Ek shaam, <em>haath mein haath,</em> kahin pahunchne ki jaldi nahi.</h2></div>
+      <div class="beat say" data-a="0.1" data-b="0.175" data-f=".02"><p class="t-date">Aman</p><p class="t-line">Prachu, ek baat bataun?</p></div>
+      <div class="beat say p" data-a="0.18" data-b="0.255" data-f=".02"><p class="t-date">Prachi</p><p class="t-line">Bol. Waise bhi <em>tu bolega hi.</em></p></div>
+      <div class="beat say" data-a="0.26" data-b="0.335" data-f=".02"><p class="t-date">Aman</p><p class="t-line">Tere saath chalna <em>bahut achha</em> lagta hai.</p></div>
+      <div class="beat say p" data-a="0.34" data-b="0.415" data-f=".02"><p class="t-date">Prachi</p><p class="t-line">Bas chalna?</p></div>
+      <div class="beat say" data-a="0.42" data-b="0.5" data-f=".02"><p class="t-date">Aman</p><p class="t-line">Nahi. Par <em>shuru kahin se toh</em> karna tha.</p><p class="t-hand">(aur tu haath thoda tight pakad leti hai)</p></div>
+      <div class="beat" data-a="0.59" data-b="0.83" data-f=".02"><p class="t-date">Hamare plans</p><div class="lantern" data-a="0.59" data-b="0.83"><svg><use href="#i-lantern"/></svg>Aaj &mdash; baat karte rehna</div><div class="lantern" data-a="0.65" data-b="0.83"><svg><use href="#i-lantern"/></svg>Kal &mdash; ek doosre ke sapne poore karne mein saath dena</div><div class="lantern" data-a="0.71" data-b="0.83"><svg><use href="#i-lantern"/></svg>Phir &mdash; apna ghar</div><div class="lantern" data-a="0.77" data-b="0.83"><svg><use href="#i-lantern"/></svg>Hamesha &mdash; main, aur tu</div></div>
+      <div class="beat" data-a="0.94" data-b="1" data-f=".02"><p class="t-hand">Forever yours, Aman &#128155;</p></div>
     </div>
   </div>
 </section>
 
-<!-- reply -->
-<section class="after" id="s-jawab" data-mood="glow" data-nav="Shukriya">
+<!-- chitthi + blush meter -->
+<section class="after" id="s-letter" data-mood="glow" data-nav="Khat">
   <div class="wrap">
-    <p class="eyebrow rv">Aman &rarr; Prachi</p>
-    <h2 class="title rv">Meri life mein aane ke liye, <em>thank you so much.</em></h2>
-    <p class="lead rv" style="--d:.1s">Tu muskuraye toh mera din ban jata hai.. Tere saath har mod khoobsurat, aur har raasta ghar.</p>
-    <p class="lead rv" style="--d:.2s">Aur jis din tu <em>haan</em> kahegi, woh din meri zindagi ka sabse khoobsurat din hoga.</p>
-    <p class="love rv" style="--d:.3s">I Love You a lot meri Prachu &#128536;&#128536;&#128536;</p>
+    <h2 class="title rv">Ek letter, <em>sirf tere liye</em></h2>
+    <button class="env rv" id="env" type="button" aria-expanded="false" aria-controls="pw" style="--d:.2s">
+      <span class="env-in" aria-hidden="true">
+        <i class="env-bk"></i><i class="env-ltr"></i><i class="env-pk"></i><i class="env-fl"></i>
+        <svg class="env-seal"><use href="#i-heart"/></svg>
+      </span>
+      <span class="env-hint" id="envHint">yaha tap kariye betu ji 💌</span>
+    </button>
+    <div class="pw" id="pw">
+      <div class="paper">
+        <article class="paper-in">
+          <div class="stamp" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+          <p class="pl" style="--i:0">Meri Prachu,</p>
+          <p class="pl" style="--i:1">Mujhe bade words likhne nahi aate, toh seedha bolta hoon. Tu mujhe <mark>bahut apni</mark> lagti hai. Teri hasi, baat karte karte has dena, chhoti si cheez pe excited ho jaana, mujhe ye sab yaad rehta hai&hellip; I don&rsquo;t know pyaar kya hota hai, par dil <mark>tujhe khone se darta hai.</mark> Tu dukhi hoti hai toh main bhi ho jaata hoon.</p>
+          <p class="pl" style="--i:2">School mein tujhe door se dekhta tha. Phir baat hui, phir tune haan boli, aur wo saal aaj bhi mera favourite hai. Ab tu phir se meri zindagi mein hai, aur main isko halke mein nahi le raha, na kabhi lunga&hellip; <mark>I want to marry you</mark> and spend my whole life with you.</p>
+          <p class="pl" style="--i:3">Har baar sahi words mujhe nahi milte. Par tujhe sunna chahta hoon, samajhna chahta hoon, aur jab tujhe zaroorat ho toh saath rehna chahta hoon.</p>
+          <p class="pl" style="--i:4">Mujhe tere saath normal cheezein chahiye. Chai, drive, faltu baatein, &ldquo;kya khayein&rdquo; wali lambi behes. Aur beech beech mein tujhe batana ki tu <mark>pretty and cute</mark> lag rahi hai.</p>
+          <p class="pl" style="--i:5"><mark>I love you.</mark> Itna sab bas yahi bolne ke liye banaya hai.</p>
+          <p class="pl sg" style="--i:6">Tera hone wala pati,<br>Aman 💛</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="blush rv">
+      <h3 class="title sm">Ab thodi <em>shararat</em></h3>
+      <button class="bheart" id="bheart" type="button" aria-label="Dil ko touch karo"><i class="ring"></i><i class="ring"></i><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <div class="bmeta"><span>Blush meter</span><span id="bmv">0%</span></div>
+      <div class="bmeter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Blush meter"><i id="bfill"></i></div>
+      <p class="bmsg" id="bmsg" aria-live="polite">Dekhte hain kitni der serious rehti hai. Tap kar 🫶</p>
+    </div>
+  </div>
+  <div class="blushfx" id="blushfx" aria-hidden="true"></div>
+</section>
+
+<!-- reply -->
+<section class="after" id="s-jawab" data-mood="glow" data-nav="Thank you">
+  <div class="wrap">
+    <p class="eyebrow rv">Aman se, Prachu ko</p>
+    <h2 class="title rv">Yahan tak aane ke liye <em>thank you.</em></h2>
+    <p class="lead rv" style="--d:.1s">Aur meri life mein aane ke liye bhi.</p>
+    <p class="lead rv" style="--d:.2s">Jo bhi yahan likha hai, usse roz thoda thoda karke dikhana chahta hoon.</p>
+    <p class="love rv" style="--d:.3s">I love you, Prachu &#128155;</p>
     <div class="sign" id="sign">&mdash; Aman</div>
-    <div class="again"><button class="btn" id="again" type="button">Phir se Padhna ho to</button></div>
+    <div class="again"><button class="btn" id="again" type="button">Phir se dekhna hai?</button></div>
   </div>
 </section>
 
@@ -1052,7 +1076,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&Music.on)M
 /* ---------- veil + hide ---------- */
 const veil=$('#veil'),Intro={t0:-1,v:RM?1:0};
 (function(){
-  const vn=$('#vname'),full='Prachi,';
+  const vn=$('#vname'),full='Prachu,';
   if(RM){vn.textContent=full}else{let i=0;(function type(){if(i<=full.length){vn.textContent=full.slice(0,i);i++;setTimeout(type,i===1?900:140)}})()}
   document.body.classList.add('locked');
   $('#open').addEventListener('click',()=>{
@@ -1523,7 +1547,7 @@ function ecgPath(c,buf,W,base,amp,step){c.beginPath();const n=buf.length;for(let
   const KB=[[0,BS],[.09,BS],[.17,BK],[.27,BK],[.34,BS],[.4,BH],[.5,BH],[.58,BL],[.74,BL]],KG=[[0,GS],[.15,GS],[.19,GX],[.23,GX],[.27,GE],[.31,GE],[.4,GH],[.5,GH],[.58,GL],[.74,GL]];
   const XB=[[0,[140]],[.27,[140]],[.4,[190]],[.5,[190]],[.58,[192]],[.74,[192]]],XG=[[0,[252]],[.16,[252]],[.27,[214]],[.4,[210]],[.5,[210]],[.58,[209]],[.74,[209]]];
   const wp=(w,g)=>{const s=Math.sin(w),c=Math.cos(w),q=g?.93:1,P=(g?GS:BS).slice();P[10]=3+4*s;P[12]=9*s*q;P[13]=-5*Math.max(0,c);P[14]=-3-4*s;P[16]=-9*s*q;P[17]=-5*Math.max(0,-c);P[6]=-15;P[7]=-62;return P};
-  const V=['Pehla phera: ghar mein hamesha pyaar aur barkat rahe.','Doosra phera: mushkil mein ek-doosre ki himmat banenge.','Teesra phera: saath milkar sapne sajayenge, aur poore karenge.','Chautha phera: ek-doosre ki izzat aur khushi sabse upar.','Paanchva phera: apne parivaar ko pyaar aur sanskaar denge.','Chhatha phera: sehat aur sukoon mein, hamesha saath.','Saatva phera: dost bhi, humsafar bhi, har janam mein.'],FIN='Ab tu meri, main tera. Saat janam ka saath.';
+  const V=['Tujhse sach bolunga, chhoti baat mein bhi.','Tere sapne utne hi important honge jitne mere.','Tu chup ho toh puchunga, phir wait karunga.','Har zaroori time pe tere saath khada rahunga.','Flirt karna band nahi karunga. Isse warning samajh.','Ghoomenge bhi, aur Sunday ko ghar pe aalsi bhi banenge.','Tujhe roz thoda aur jaanunga, samjhunga, aur khud ko improve karunga.'],FIN='Bas, ab hum.';
   const hs=[...Array(6)].map(()=>E('use',{href:'#i-heart',x:-6,y:-6,width:12,height:12,style:'color:#f08aa5'},ge('hts')));
   const B=rig(cpl,0),G=rig(cpl,1),B2=rig(oBk,0),G2=rig(oBk,1),bf=[0,0,0],T=[[.255,.2],[.63,.55],[.975,.9]];
   function pl(R,ang,girl,th){const s=Math.sin(ang),d=s<0?1:-1,S=.62+.1*(s+1),X=200+86*Math.cos(ang),Y=214+20*s,F=girl?-d:d,par=s<0?oBk:oFr;
@@ -1553,6 +1577,216 @@ function ecgPath(c,buf,W,base,amp,step){c.beginPath();const n=buf.length;for(let
   scene('sc-sapna',upd);
 })();
 
+
+/* =====================================================================
+   ADDITIONS: couple rig, saat wajah, slow dance, barish, chitthi, blush
+   ===================================================================== */
+const mkE=(n,a,par)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(par)par.appendChild(e);return e};
+const mixc=(a,b,t)=>a.map((v,i)=>Math.round(lerp(v,b[i],t)));
+
+/* ---------- shared silhouette couple (Aman gold, Prachi rose) ---------- */
+const CP=(()=>{
+  // arm = [elbowX, elbowY, handX, handY] in each person's own frame (feet at 0,0; +x towards partner)
+  const POSE={
+    hold:{A:[[16,-90,32,-84],[-4,-76,-3,-58]],P:[[16,-86,32,-84],[-3,-70,-2,-52]]},
+    emb:{A:[[12,-80,26,-64],[8,-74,30,-58]],P:[[10,-96,28,-99],[8,-92,31,-93]]},
+    side:{A:[[14,-97,27,-90],[-10,-112,-8,-134]],P:[[10,-74,25,-63],[-3,-70,-2,-52]]}
+  };
+  const KEYS=['hold','emb','side'];
+  const mix=w=>{
+    const o={A:[[0,0,0,0],[0,0,0,0]],P:[[0,0,0,0],[0,0,0,0]]};
+    for(let k=0;k<3;k++){
+      const q=w[k];if(!q)continue;const ps=POSE[KEYS[k]];
+      for(const who of ['A','P'])for(let a=0;a<2;a++)for(let i=0;i<4;i++)o[who][a][i]+=ps[who][a][i]*q;
+    }
+    return o;
+  };
+  const make=par=>{
+    const at=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
+    const mk=(n,a)=>mkE(n,a,par);
+    const ln=(c,w)=>({fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'});
+    const fx=n=>n.toFixed(1),pt=a=>fx(a[0])+','+fx(a[1]);
+    const GOLD='#f2c47f',ROSE='#e4607f',HAIR='#9b2f57';
+    const aLeg=[mk('line',ln('#5a4fa8',5.4)),mk('line',ln('#5a4fa8',5.4))];
+    const pLeg=[mk('line',ln('#f6d3b8',3.8)),mk('line',ln('#f6d3b8',3.8))];
+    const aTor=mk('line',ln(GOLD,15));
+    const pDress=mk('path',{fill:ROSE});
+    const aArm=[mk('polyline',ln(GOLD,4.8)),mk('polyline',ln(GOLD,4.8))];
+    const pArm=[mk('polyline',ln(ROSE,4.2)),mk('polyline',ln(ROSE,4.2))];
+    const pHair=mk('path',ln(HAIR,4));
+    const aHead=mk('circle',{r:8,fill:'#f8dca8'});
+    const aCap=mk('path',{fill:'#2b2338'});
+    const pHead=mk('circle',{r:7.4,fill:'#ffd2dc'});
+    const pCap=mk('path',{fill:HAIR});
+    const pBl=mk('circle',{r:2.6,fill:'#ff5c86',opacity:0});
+    const cap=(h,r)=>'M'+fx(h[0]-r)+' '+fx(h[1]-.5)+'A'+r+' '+r+' 0 0 1 '+fx(h[0]+r)+' '+fx(h[1]-.5)+'Q'+fx(h[0]+1)+' '+fx(h[1]-r-.5)+' '+fx(h[0]-r)+' '+fx(h[1]-.5)+'Z';
+    return{
+      set(s){
+        const t=s.t||0,tw=s.tw||0,xa=s.x-s.d/2,xp=s.x+s.d/2,y0=s.y;
+        const cA=Math.cos(s.thA),sA=Math.sin(s.thA),cP=Math.cos(s.thP),sP=Math.sin(s.thP);
+        const TA=(lx,ly)=>[xa+lx*cA-ly*sA,y0+lx*sA+ly*cA];
+        const TP=(lx,ly,kk)=>{if(kk!==undefined)lx*=kk;return[xp-(lx*cP-ly*sP),y0+lx*sP+ly*cP]};
+        const k=Math.max(.28,Math.abs(Math.cos(tw)));
+        // Aman
+        const hip=TA(0,-54),sh=TA(0,-96),hd=TA(0,-111),ash=TA(0,-93);
+        at(aTor,{x1:fx(hip[0]),y1:fx(hip[1]),x2:fx(sh[0]),y2:fx(sh[1])});
+        [-5,5].forEach((dx,i)=>{const f=TA(dx,0);at(aLeg[i],{x1:fx(hip[0]),y1:fx(hip[1]),x2:fx(f[0]),y2:fx(f[1])})});
+        at(aHead,{cx:fx(hd[0]),cy:fx(hd[1])});at(aCap,{d:cap(hd,8)});
+        // Prachi
+        const fl=15+10*Math.abs(Math.sin(tw))+1.4*Math.sin(t*2);
+        const ds=[TP(-5,-90,k),TP(5,-90,k),TP(fl,-28,k),TP(-fl,-28,k)];
+        at(pDress,{d:'M'+pt(ds[0])+'L'+pt(ds[1])+'L'+pt(ds[2])+'L'+pt(ds[3])+'Z'});
+        const hp=TP(0,-28);
+        [-3,3].forEach((dx,i)=>{const f=TP(dx,0);at(pLeg[i],{x1:fx(hp[0]),y1:fx(hp[1]),x2:fx(f[0]),y2:fx(f[1])})});
+        const hdP=TP(0,-100),sw=4*Math.sin(t*1.6)+9*Math.sin(tw);
+        at(pHead,{cx:fx(hdP[0]),cy:fx(hdP[1])});at(pCap,{d:cap(hdP,7.4)});
+        at(pHair,{d:'M'+pt(TP(-3,-103,k))+'Q'+pt(TP(-16+sw,-96))+' '+pt(TP(-10+sw*.6,-72))});
+        const cb=TP(3.4,-97.5);at(pBl,{cx:fx(cb[0]),cy:fx(cb[1]),opacity:(s.bl||0).toFixed(2)});
+        // arms
+        const m=mix(s.w),ps=TP(0,-88);
+        for(let i=0;i<2;i++){
+          const a=m.A[i],b=m.P[i];
+          at(aArm[i],{points:pt(ash)+' '+pt(TA(a[0],a[1]))+' '+pt(TA(a[2],a[3]))});
+          at(pArm[i],{points:pt(ps)+' '+pt(TP(b[0],b[1]))+' '+pt(TP(b[2],b[3]))});
+        }
+        return{uh:TA(m.A[1][2],m.A[1][3])};
+      }
+    };
+  };
+  return{make};
+})();
+
+/* ===== saat wajah: dil bhar jaata hai ===== */
+(function(){
+  const CX=200,CY=120,K=7.2,A0=[.08,.205,.33,.455,.58,.705,.83];
+  let hd='';
+  for(let i=0;i<=72;i++){const t=i/72*Math.PI*2;hd+=(i?'L':'M')+(CX+K*16*Math.pow(Math.sin(t),3)).toFixed(1)+','+(CY-K*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))).toFixed(1)}
+  hd+='Z';
+  ['rsClipP','rsHB','rsHL'].forEach(id=>document.getElementById(id).setAttribute('d',hd));
+  const hg=$('#rsHG'),wave=$('#rsWave'),num=$('#rsNum'),lab=$('#rsLab'),nodes=[];
+  for(let i=0;i<7;i++){const a=-Math.PI/2+i*Math.PI*2/7;nodes.push(mkE('use',{href:'#i-star',x:-7,y:-7,width:14,height:14,class:'os',transform:'translate('+(200+178*Math.cos(a)).toFixed(1)+' '+(132+118*Math.sin(a)).toFixed(1)+')'},$('#rsNodes')))}
+  const waveD=(lv,t)=>{const y=lerp(250,28,lv),A=3.4*(1-.5*lv);let d='M-10 290L-10 '+y.toFixed(1);for(let x=-10;x<=410;x+=10)d+='L'+x+' '+(y+A*Math.sin(x*.045+t*2.4)+A*.6*Math.sin(x*.09-t*1.7)).toFixed(1);return d+'L410 290Z'};
+  let last=0,pop=0;
+  function upd(p,t,dt){
+    const f=seg(p,.07,.935);
+    let n=0;for(let i=0;i<7;i++)if(p>=A0[i])n=i+1;
+    if(n>last){pop=1;Sky.burst(innerWidth/2,innerHeight*.3,18)}
+    last=n;
+    pop=Math.max(0,pop-dt*2.2);
+    wave.setAttribute('d',waveD(f,t));
+    const beat=Math.pow(Math.max(0,Math.sin(t*4.4)),8);
+    hg.style.transform='scale('+(1+.022*beat+.07*pop).toFixed(4)+')';
+    const inf=p>.945;
+    num.textContent=inf?'∞':String(n).padStart(2,'0');
+    lab.textContent=inf?'aur bhi':'wajah';
+    nodes.forEach((e,i)=>e.classList.toggle('on',i<n));
+  }
+  scene('sc-reasons',upd);
+})();
+
+/* ===== chaand ke neeche, ek slow dance ===== */
+(function(){
+  const rig=CP.make($('#dnCouple')),halo=$('#dnHalo'),hz=$('#dnHearts'),spk=$('#dnSp'),hs=[],ss=[];
+  for(let i=0;i<7;i++)hs.push(mkE('use',{href:'#i-heart',x:-6,y:-6,width:12,height:12,style:'color:#f08aa5',opacity:0},hz));
+  for(let i=0;i<12;i++)ss.push(mkE('circle',{r:1.7,fill:'#ffe7b3',opacity:0},spk));
+  const cpl=$('#dnCouple');
+  let b0=0,b1=0;
+  function upd(p,t){
+    const eE=ease(seg(p,.48,.62)),wE=sm(seg(p,.48,.62)),d=lerp(64,30,eE);
+    const lean=sm(seg(p,.6,.76)),tw=ease(seg(p,.3,.46))*Math.PI*4;
+    const sway=Math.sin(t*1.1)*6*(1-.5*wE),cx=200+sway;
+    rig.set({x:cx,y:222,d,thA:lean*.085+.015*Math.sin(t*1.1)*(1-wE),thP:lean*.06,tw,w:[1-wE,wE,0],t,bl:sm(seg(p,.5,.72))*(.62+.3*Math.sin(t*2))});
+    cpl.style.opacity=seg(p,0,.05).toFixed(3);
+    halo.setAttribute('r',(70+36*sm(seg(p,.5,.85))).toFixed(1));
+    const tv=Math.sin(Math.PI*seg(p,.3,.46));
+    ss.forEach((e,i)=>{const a=i/12*6.283+t*2.4,r=18+10*Math.sin(t*3+i);
+      e.setAttribute('cx',(cx+d/2+Math.cos(a)*r).toFixed(1));e.setAttribute('cy',(222-62+Math.sin(a)*r*1.4).toFixed(1));
+      e.setAttribute('opacity',(tv*(.4+.6*Math.abs(Math.sin(t*6+i)))).toFixed(2))});
+    const hv=seg(p,.6,.68);
+    hs.forEach((h,i)=>{const q=(t*.28+i/7)%1;
+      h.setAttribute('transform','translate('+(cx+Math.sin(t*1.5+i*1.7)*16+(i-3)*5).toFixed(1)+' '+(100-q*70).toFixed(1)+') scale('+(.8+(i%3)*.25)+')');
+      h.setAttribute('opacity',(Math.sin(q*Math.PI)*hv).toFixed(2))});
+    if(p>.63&&!b0){b0=1;Sky.burst(innerWidth/2,innerHeight*.3,50)}else if(p<.55)b0=0;
+    if(p>.86&&!b1){b1=1;Sky.burst(innerWidth/2,innerHeight*.3,60)}else if(p<.78)b1=0;
+  }
+  scene('sc-dance',upd);
+})();
+
+/* ===== barish, chhatri, aur rainbow ===== */
+(function(){
+  const stage=$('#sc-rain .stage'),rig=CP.make($('#rnCouple')),umb=$('#rnUmb'),pole=$('#rnPole'),rainP=$('#rnRain'),splP=$('#rnSpl'),ripG=$('#rnRip'),bowG=$('#rnBow'),sunE=$('#rnSun'),gnd=$('#rnGnd'),ht=$('#rnHeart');
+  const COLS=['#ff6b6b','#ffa24c','#ffe27a','#7ee0a3','#6bb8ff','#7a7cf0','#b98cf5'],bp=[];
+  COLS.forEach((c,i)=>{const r=236-i*4.6;bp.push(mkE('path',{d:'M'+(200-r)+' 222A'+r+' '+r+' 0 0 1 '+(200+r)+' 222',pathLength:1,stroke:c},bowG))});
+  const rips=Array.from({length:16},()=>({e:mkE('ellipse',{cx:0,cy:0,rx:1,ry:1,opacity:0},ripG),life:0}));
+  const ripple=(x,y)=>{const q=rips.find(r=>r.life<=0);if(!q)return;q.life=1;q.e.setAttribute('cx',x.toFixed(1));q.e.setAttribute('cy',y.toFixed(1))};
+  const WIND=-34,N=120;
+  const nd=init=>({x:rnd(-300,700),y:init?rnd(-260,230):rnd(-280,-20),v:rnd(300,460),l:rnd(9,17),gy:rnd(226,254)});
+  const dr=Array.from({length:N},()=>nd(true)),sp=[];
+  const TOP0=[8,14,34],MID0=[14,24,52],BOT0=[20,36,70],TOP1=[66,54,128],MID1=[188,104,134],BOT1=[250,178,136];
+  function upd(p,t,dt){
+    const inten=seg(p,.01,.12)*(1-seg(p,.72,.84)),n=Math.floor(N*inten);
+    const r=rig.set({x:200+Math.sin(t*.9)*2.5,y:222,d:lerp(36,26,ease(seg(p,.18,.55))),thA:lerp(0,.03,ease(seg(p,.3,.6))),thP:lerp(0,.1,ease(seg(p,.3,.62))),tw:0,w:[0,0,1],t,bl:sm(seg(p,.4,.7))*.8});
+    const sh=sm(seg(p,.26,.5))*26,cx=r.uh[0]+sh,by=r.uh[1]-32,rx=68,ry=40;
+    umb.setAttribute('transform','translate('+cx.toFixed(1)+' '+by.toFixed(1)+') rotate('+(sh*.2).toFixed(1)+')');
+    pole.setAttribute('x1',r.uh[0].toFixed(1));pole.setAttribute('y1',(r.uh[1]+2).toFixed(1));pole.setAttribute('x2',cx.toFixed(1));pole.setAttribute('y2',(by-2).toFixed(1));
+    let rd='',sd='';
+    for(let i=0;i<N;i++){
+      const d=dr[i];
+      if(i>=n){d.y=rnd(-300,-20);continue}
+      d.y+=d.v*dt;d.x+=WIND*dt;
+      const dx=d.x-cx;
+      if(Math.abs(dx)<rx){
+        const sy=by-ry*Math.sqrt(1-dx*dx/(rx*rx));
+        if(d.y>=sy){
+          if(d.y<by+10&&sp.length<46&&Math.random()<.5)sp.push({x:d.x,y:sy,vx:(dx>0?1:-1)*rnd(8,46)+rnd(-8,8),vy:rnd(-70,-24),life:1});
+          dr[i]=nd(false);continue;
+        }
+      }
+      if(d.y>=d.gy){ripple(d.x,d.gy);dr[i]=nd(false);continue}
+      rd+='M'+(d.x-WIND/d.v*d.l).toFixed(1)+' '+(d.y-d.l).toFixed(1)+'L'+d.x.toFixed(1)+' '+d.y.toFixed(1);
+    }
+    for(let i=sp.length-1;i>=0;i--){const q=sp[i];q.vy+=300*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt*2.2;if(q.life<=0){sp.splice(i,1);continue}sd+='M'+q.x.toFixed(1)+' '+q.y.toFixed(1)+'h.1'}
+    rainP.setAttribute('d',rd);splP.setAttribute('d',sd);
+    rips.forEach(q=>{if(q.life<=0){q.e.setAttribute('opacity','0');return}q.life-=dt*1.1;const k=1-Math.max(0,q.life);q.e.setAttribute('rx',(2+k*14).toFixed(1));q.e.setAttribute('ry',(.6+k*3.2).toFixed(1));q.e.setAttribute('opacity',(Math.max(0,q.life)*.5).toFixed(2))});
+    bp.forEach((e,i)=>e.style.setProperty('--dash',(1-ease(seg(p,.78+i*.012,.92))).toFixed(3)));
+    const q=sm(seg(p,.74,.96));
+    sunE.setAttribute('opacity',sm(seg(p,.78,.95)).toFixed(2));
+    gnd.setAttribute('fill','rgb('+mixc([11,18,38],[60,34,72],q)+')');
+    stage.style.background='linear-gradient(180deg,rgb('+mixc(TOP0,TOP1,q)+') 0%,rgb('+mixc(MID0,MID1,q)+') 55%,rgb('+mixc(BOT0,BOT1,q)+') 100%)';
+    ht.setAttribute('transform','translate('+cx.toFixed(1)+' '+(by-ry-22+Math.sin(t*2)*3).toFixed(1)+')');
+    ht.setAttribute('opacity',seg(p,.84,.9).toFixed(2));
+  }
+  scene('sc-rain',upd);
+})();
+
+/* ===== chitthi + blush meter ===== */
+(function(){
+  const env=$('#env'),pw=$('#pw'),hint=$('#envHint');
+  env.addEventListener('click',()=>{
+    const open=env.classList.toggle('open');
+    pw.classList.toggle('open',open);env.setAttribute('aria-expanded',open?'true':'false');
+    hint.textContent=open?'Ab aaram se padh 💌':'yaha tap kariye betu ji 💌';
+    if(open){
+      Sky.burst(innerWidth/2,Math.max(80,env.getBoundingClientRect().top),30);
+      setTimeout(()=>window.scrollTo({top:Math.max(0,pw.getBoundingClientRect().top+scrollY-90),behavior:RM?'auto':'smooth'}),350);
+    }
+  });
+  const bh=$('#bheart'),fill=$('#bfill'),bmv=$('#bmv'),bmsg=$('#bmsg'),fx=$('#blushfx'),bar_=$('.bmeter',document.getElementById('s-letter'));
+  const MS=['Dekhte hain kitni der serious rehti hai. Tap kar 🫶','Ye toh warm up tha.','Tu bohot zyada sundar hai. Seedhi baat.','Smile rok rahi hai na? Dikh raha hai 🙈','Sharmati hai toh aur achhi lagti hai.','Ek aur tap? Himmat hai.','Tera “chup kar” bhi cute lagta hai.'];
+  const AF=['Pakdi gayi, badmaash kanya blush karte hue 😘','Ab ek hug udhaar raha, theek hai betu 🤗'];
+  const TOT=7;let n=0;
+  bh.addEventListener('click',()=>{
+    n++;
+    const pc=Math.round(Math.min(n,TOT)/TOT*100);
+    fill.style.width=pc+'%';bmv.textContent=pc+'%';bar_.setAttribute('aria-valuenow',pc);
+    bmsg.textContent=n<TOT?MS[n]:n===TOT?AF[0]:AF[1+((n-TOT-1)%(AF.length-1))];
+    bh.classList.remove('hit');void bh.offsetWidth;bh.classList.add('hit');
+    const r=bh.getBoundingClientRect();
+    Sky.burst(r.left+r.width/2,r.top+r.height/2,n===TOT?60:10);
+    if(n===TOT){fx.classList.remove('on');void fx.offsetWidth;fx.classList.add('on')}
+    try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
+  });
+})();
 
 /* ===== main loop ===== */
 let lastT=0;
